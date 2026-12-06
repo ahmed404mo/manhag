@@ -484,6 +484,41 @@ form.card>.t2{margin-bottom:12px}
   .tbl-acc td:last-child .add,.tbl-acc td:last-child .del{margin:2px 0}
 }
 
+/* ---------- book viewer ---------- */
+.bv{position:fixed;inset:0;z-index:140;display:none;flex-direction:column;background:var(--bg)}
+.bv.on{display:flex}
+.bv-bar{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--surface);border-bottom:1px solid var(--line);flex:none}
+.bv-bar b{flex:1;min-width:0;font-size:13.5px;font-weight:600;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bv-x{width:40px;height:40px;border-radius:13px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.bv-ext{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:8px 12px;text-decoration:none;flex:none}
+.bv-body{flex:1;min-height:0;position:relative;background:#0b0d12}
+.bv-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* لوحة كتاب الفصل داخل المنصة */
+.cp{position:fixed;top:0;bottom:0;left:0;z-index:130;width:min(470px,100%);display:none;flex-direction:column;background:var(--surface);border-right:1px solid var(--line);box-shadow:0 0 40px rgba(0,0,0,.18)}
+.cp.on{display:flex}
+.cp-bar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);flex:none;background:var(--surface2)}
+.cp-bar .cp-t2{flex:1;min-width:0}
+.cp-bar b{display:block;font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp-bar small{display:block;font-size:11px;color:var(--ink2);margin-top:1px}
+.cp-x{width:40px;height:40px;border-radius:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.cp-pdf{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 12px;cursor:pointer;flex:none;font-family:inherit}
+.cp-b{flex:1;min-height:0;overflow:auto;padding:18px 18px 70px;-webkit-overflow-scrolling:touch}
+.cp-txt{font-size:16.5px;line-height:2;color:var(--ink);text-align:start}
+.cp-txt p{margin:0 0 14px}
+.cp-empty{margin:26px 4px;font-size:14px;color:var(--ink2);line-height:1.9}
+@media(max-width:600px){
+  .cp-bar{flex-wrap:wrap}
+  .cp-bar .cp-t2{order:2;flex:1 1 120px}
+  .cp-x{order:1}
+  .cp-bar b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cp-pdf{order:3;flex:1 0 100%;justify-content:center;margin-top:8px}
+}
+@media(min-width:900px){
+  body.cp-on .main{margin-left:470px}
+  .cp-txt{font-size:15.5px;line-height:1.95}
+}
+body.bv-lock{overflow:hidden}
+
 /* ---------- toast ---------- */
 .toast{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));inset-inline:16px;max-width:420px;margin-inline:auto;background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 20px;font-size:14px;font-weight:500;text-align:center;z-index:120;opacity:0;transform:translateY(12px) scale(.97);transition:.3s var(--ease);pointer-events:none;box-shadow:var(--sh2)}
 .toast.on{opacity:1;transform:none}
@@ -577,9 +612,103 @@ form.card>.t2{margin-bottom:12px}
 /* مجلد الكتب على Google Drive. لو عندك رابط لكل كتاب لوحده حطه في BOOK_LINKS تحت */
 const BOOKS_FOLDER = "https://drive.google.com/drive/folders/1-k8Dzhjmkls-hsegjLKB6pMwJ4nSf80W?usp=sharing";
 const BOOK_LINKS = {
-  /* مثال:  mobile: "https://drive.google.com/file/d/FILE_ID/view", */
+  mobile:"https://drive.google.com/file/d/1FIjy1pOKLbG2DRgYdLX6D2ozNLKGFDgG/view",
+  elearn:"https://drive.google.com/file/d/1ExcYeZweSuFU9NfBNBRAllQaIsLeAQkO/view",
+  psych: "https://drive.google.com/file/d/1kcgVRc-tDLx3ZnP63_219n3XApKFojCZ/view",
+  group: "https://drive.google.com/file/d/1USMiMeBhfnaqAAQm1twbKtsDdfucU_CV/view",
+  ld:    "https://drive.google.com/file/d/1CMSRZGgqjxL4jLYLNCN5xsaG-vOtMLPn/view",
+  media: "https://drive.google.com/file/d/1uXS-h-Pa9LQGscrmllmFJEjtCh7RLHEU/view",
+  smart: "https://drive.google.com/file/d/1bcgS5sxh8H9k6PF8cGs38ndSlteDbJSy/view"
+};
+const BOOK_FILE = {
+  mobile:"1FIjy1pOKLbG2DRgYdLX6D2ozNLKGFDgG",
+  elearn:"1ExcYeZweSuFU9NfBNBRAllQaIsLeAQkO",
+  psych: "1kcgVRc-tDLx3ZnP63_219n3XApKFojCZ",
+  group: "1USMiMeBhfnaqAAQm1twbKtsDdfucU_CV",
+  ld:    "1CMSRZGgqjxL4jLYLNCN5xsaG-vOtMLPn",
+  media: "1uXS-h-Pa9LQGscrmllmFJEjtCh7RLHEU",
+  smart: "1bcgS5sxh8H9k6PF8cGs38ndSlteDbJSy"
 };
 const bookUrl = id => BOOK_LINKS[id] || BOOKS_FOLDER;
+const bookPreview = id => BOOK_FILE[id] ? "https://drive.google.com/file/d/"+BOOK_FILE[id]+"/preview" : "";
+function chapterPanel(){
+  return `<aside class="cp" id="cp" aria-hidden="true" aria-label="كتاب الفصل">
+    <div class="cp-bar"><button class="cp-x" data-act="textclose" aria-label="إغلاق كتاب الفصل">${I("x",18)}</button>
+      <span class="cp-t2"><b id="cp-t">كتاب الفصل</b><small id="cp-s"></small></span>
+      <button class="cp-pdf" data-act="bookopen" id="cp-pdf">${I("ext",14)} الكتاب الأصلي (PDF)</button></div>
+    <div class="cp-b" id="cp-b"></div>
+  </aside>`;
+}
+const TEXT_CACHE = {};
+function textHtml(t){
+  let s = String(t).replace(/\r/g,"").replace(/[ \t]+\n/g,"\n").replace(/^\s+|\s+$/g,"");
+  s = s.replace(/\n(?=[\u25cf\u2022\-\u2013\u2014])/g, "\n\n");
+  const blocks = s.split(/\n{2,}/)
+    .map(b => b.replace(/\n/g," ").replace(/[ \t]{2,}/g," ").trim())
+    .filter(Boolean);
+  return blocks.map(b => `<p>${esc(b)}</p>`).join("");
+}
+async function openChapterText(id, i){
+  const c = course(id); if(!c) return;
+  const p = document.getElementById("cp"); if(!p) return;
+  const ch = (i===undefined||i===null||i==="") ? null : Number(i);
+  p.dataset.id = id; p.dataset.i = (ch===null?"":String(ch));
+  const pdf = document.getElementById("cp-pdf");
+  if(pdf){ pdf.dataset.id = id; pdf.dataset.i = (ch===null?"":String(ch)); }
+  document.getElementById("cp-t").textContent = (ch!==null && c.chapters[ch]) ? c.chapters[ch] : c.name;
+  document.getElementById("cp-s").textContent = esc(c.short) + (ch!==null ? " · الفصل " + (ch+1) : "");
+  p.classList.add("on"); p.setAttribute("aria-hidden","false");
+  document.body.classList.add("cp-on");
+  const body = document.getElementById("cp-b");
+  if(ch===null || !c.chapters[ch]){
+    body.innerHTML = `<p class="cp-empty">افتح الفصل من صفحته عشان تقرا نصه هنا. تقدر كمان تقرا الكتاب الأصلي من الزرار اللي فوق.</p>`;
+    return;
+  }
+  const key = id + "#" + ch;
+  if(TEXT_CACHE[key]){ body.innerHTML = `<div class="cp-txt">${TEXT_CACHE[key]}</div>`; body.scrollTop = 0; return; }
+  body.innerHTML = `<p class="cp-empty">بنجيب نص الفصل…</p>`;
+  const j = await api("chapter.text", {courseId:id, idx:ch});
+  const cur = document.getElementById("cp");
+  if(!cur || cur.dataset.id !== id || cur.dataset.i !== String(ch)) return;
+  if(!j || !j.ok || !j.text){
+    body.innerHTML = `<p class="cp-empty">نص الفصل ده مش موجود في قاعدة البيانات. تقدر تقرا الكتاب الأصلي بالزرار اللي فوق «الكتاب الأصلي (PDF)».</p>`;
+    return;
+  }
+  TEXT_CACHE[key] = textHtml(j.text);
+  body.innerHTML = `<div class="cp-txt">${TEXT_CACHE[key]}</div>`;
+  body.scrollTop = 0;
+}
+function closeChapterText(){
+  const p = document.getElementById("cp"); if(!p) return;
+  p.classList.remove("on"); p.setAttribute("aria-hidden","true");
+  document.body.classList.remove("cp-on");
+}
+function bookViewer(){
+  return `<div class="bv" id="bv" aria-hidden="true">
+    <div class="bv-bar"><button class="bv-x" data-act="bookclose" aria-label="إغلاق الكتاب">${I("x",18)}</button>
+      <b id="bv-t">الكتاب</b>
+      <a class="bv-ext" id="bv-ext" href="#" target="_blank" rel="noopener">${I("ext",15)} تاب جديد</a></div>
+    <div class="bv-body"><iframe id="bv-f" title="الكتاب" allow="autoplay" referrerpolicy="no-referrer"></iframe></div>
+  </div>`;
+}
+function openBook(id, i){
+  const c = course(id); if(!c) return;
+  const v = document.getElementById("bv"); if(!v) return;
+  const ch = (i===undefined || i===null || i==="") ? null : Number(i);
+  document.getElementById("bv-t").textContent = (ch!==null && c.chapters[ch]) ? (c.chapters[ch] + " · " + c.short) : c.name;
+  document.getElementById("bv-ext").href = bookUrl(id);
+  const f = document.getElementById("bv-f");
+  const src = bookPreview(id);
+  if(f && src && f.getAttribute("src") !== src) f.src = src;
+  v.classList.add("on"); v.setAttribute("aria-hidden","false");
+  document.body.classList.add("bv-lock");
+}
+function closeBook(){
+  const v = document.getElementById("bv"); if(!v) return;
+  v.classList.remove("on"); v.setAttribute("aria-hidden","true");
+  const f = document.getElementById("bv-f"); if(f) f.src = "about:blank";
+  document.body.classList.remove("bv-lock");
+}
 
 const COURSES = [
  {id:"mobile", name:"تصميم وتطوير تطبيقات الهواتف", short:"تطبيقات الهواتف", color:"#0B3B63",
@@ -866,7 +995,9 @@ function shell(inner, active, extra){
       </div>` : ''}
       <main class="wrap page ${extra||''}">${inner}</main>
     </div>
-    <nav class="bnav" aria-label="التنقل">${items.map(link).join("")}</nav>`;
+    <nav class="bnav" aria-label="التنقل">${items.map(link).join("")}</nav>
+    ${chapterPanel()}
+    ${bookViewer()}`;
 }
 function bumpPoints(){
   document.querySelectorAll('.js-pts').forEach(c=>{ c.textContent = S.points; });
@@ -998,7 +1129,7 @@ function viewCourse(id){
     <div class="card"><div class="h"><b>الفصول</b><span class="num">${p}%</span></div>${rows}</div>
     <div>
       <a class="btn g" href="#/read/${id}/${nextChapterOf(id)}">${chaptersDone(id)?"كمّل من حيث وقفت":"ابدأ المذاكرة"} ${I("arrow",16)}</a>
-      <a class="btn ghost" href="${bookUrl(id)}" target="_blank" rel="noopener">${I("ext",16)} افتح الكتاب</a>
+      <button class="btn ghost" data-act="bookopen" data-id="${id}">${I("books",16)} افتح الكتاب جوه المنصة</button>
       <a class="btn ghost" href="#/quiz/${id}">${I("quiz",16)} اختبر نفسك في المقرر</a>
     </div>`;
 }
@@ -1010,7 +1141,7 @@ function viewRead(id,i){
   const next = i<c.chapters.length-1 ? `<a class="btn ghost" href="#/read/${id}/${i+1}">التالي ${I("arrow",16)}</a>` : "";
   return `<div class="cbanner" style="--cc:${c.color}"><h1>${esc(c.chapters[i])}</h1><p>${esc(c.name)} · الفصل ${i+1} من ${c.chapters.length}</p>${progBar(progressOf(id))}</div>
     <div class="card"><div class="h"><b>مذاكرة الفصل</b><span>${d?"تم ✓":"لسه"}</span></div>
-      <div class="step"><span class="sn">1</span><div class="t2"><b>اقرا الفصل من الكتاب</b><span>الكتاب بيتفتح في Google Drive</span></div><a class="chip" href="${bookUrl(id)}" target="_blank" rel="noopener">افتح</a></div>
+      <div class="step"><span class="sn">1</span><div class="t2"><b>اقرا الفصل هنا</b><span>نص الفصل يفتح جوه المنصة · والـ PDF جوه اللوحة</span></div><button class="chip" data-act="textopen" data-id="${id}" data-i="${i}">افتح</button></div>
       <div class="step"><span class="sn">2</span><div class="t2"><b>حل أسئلة الفصل</b><span>${chapterQs(id,i).length} سؤال${chapterQs(id,i).length!==qs.length?" من "+qs.length:""}</span></div><a class="chip" href="#/quiz/${id}/${i}">ابدأ</a></div>
       <div class="step"><span class="sn">3</span><div class="t2"><b>علّمه كمقروء</b><span>بتاخد 5 نقاط أول مرة</span></div></div>
       <div style="padding:6px 18px 18px"><button class="btn ${d?'ghost':'g'}" style="margin:0" data-act="mark" data-id="${id}" data-i="${i}">${d?"رجّعه لغير مقروء":"✓ خلصت الفصل ده"}</button></div>
@@ -1057,6 +1188,7 @@ function drawQ(){
   const q = QZ.qs[QZ.i];
   box.innerHTML = `<div class="qhead"><a class="iconbtn" href="#/quiz" aria-label="إنهاء الاختبار">${I("x",18)}</a>
       <div class="segs">${QZ.qs.map((_,k)=>`<i class="${k<QZ.i?'d':k===QZ.i?'c':''}"></i>`).join("")}</div>
+      ${QZ.ch!=null && c.chapters[QZ.ch] ? `<button class="iconbtn" data-act="textopen" data-id="${QZ.id}" data-i="${QZ.ch}" aria-label="كتاب الفصل">${I("books",18)}</button>` : ""}
       <span class="chip num">${QZ.i+1}/${total}</span></div>
     <p class="qcourse" style="color:${c.color}">${esc(c.short)}${QZ.ch!=null && c.chapters[QZ.ch] ? " · "+esc(c.chapters[QZ.ch]) : ""}</p>
     <div class="qcard"><div class="qt">${esc(q.q)}</div>
@@ -1611,6 +1743,10 @@ document.addEventListener('click', e=>{
   else if(a==="auth"){ e.preventDefault(); openAuth(t.dataset.m||"login"); }
   else if(a==="scroll"){ e.preventDefault(); const el=document.getElementById(t.dataset.t); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }
   else if(a==="avopen") openAvSheet();
+  else if(a==="bookopen"){ e.preventDefault(); openBook(t.dataset.id, t.dataset.i); }
+  else if(a==="bookclose"){ e.preventDefault(); closeBook(); }
+  else if(a==="textopen"){ e.preventDefault(); openChapterText(t.dataset.id, t.dataset.i); }
+  else if(a==="textclose"){ e.preventDefault(); closeChapterText(); }
   else if(a==="avpick") pickAv(Number(t.dataset.i));
   else if(a==="avclose") closeAvSheet();
   else if(a==="avsign"){ AUTH.av = Number(t.dataset.i); document.querySelectorAll('[data-act="avsign"]').forEach(b=>b.classList.toggle('on',Number(b.dataset.i)===AUTH.av)); }
