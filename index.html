@@ -432,16 +432,24 @@ a.chip:hover{border-color:var(--brand);color:var(--brand-ink)}
 .adm-tabs::-webkit-scrollbar{display:none}
 .adm-tabs a{flex:none;font-size:13px;font-weight:500;padding:8px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink2);transition:all .2s}
 .adm-tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.adm-panel{grid-column:1/-1;width:100%;max-width:940px;margin-inline:auto}
+.adm-panel>.card.full{max-width:650px;margin-inline:0 auto}
+.adm-panel .adm-tabs{scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14px);mask-image:linear-gradient(to right,transparent 0,#000 14px)}
+.adm-panel .adm-tabs a{scroll-snap-align:start}
 .tbl{width:100%;border-collapse:collapse;font-size:13px}
 .tbl th{text-align:right;font-size:11.5px;color:var(--mute);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap}
 .tbl td{padding:11px 10px;border-bottom:1px solid var(--line2);font-weight:500;vertical-align:middle}
+.tbl td.num{text-align:center}
+.tbl-stu th:nth-child(2),.tbl-stu th:nth-child(3),.tbl-stu th:nth-child(4){text-align:center}
+.tbl-res th:nth-child(3),.tbl-res th:nth-child(4),.tbl-res th:nth-child(5),.tbl-res th:nth-child(6){text-align:center}
 .tbl tr:last-child td{border-bottom:0}
 .tbl .mini{display:block;font-size:11.5px;color:var(--mute);font-weight:400;margin-top:2px}
-.card>.tbl,.card>.adm-f,.card>.chp,.card>.t2,.card>.empty{margin-inline:0}
+.card>.tbl,.card>.adm-f,.card>.t2,.card>.empty{margin-inline:0}
 #adm-stu-tbl,.card>.tbl{margin:0 8px 8px;width:calc(100% - 16px)}
-.chp{display:flex;gap:8px;align-items:center;margin:0 18px 8px}
-.chp input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;font-family:inherit;font-size:13.5px;color:var(--ink);background:var(--surface2)}
+.chp{display:flex;gap:9px;align-items:center;margin:0 14px 6px;min-height:34px}
+.chp input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-family:inherit;font-size:13.5px;color:var(--ink);background:var(--surface2)}
 .chp input:focus{outline:none;border-color:var(--brand)}
+.chp .del,.chp .add{min-height:34px;min-width:54px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center}
 .del{background:var(--danger-soft);color:var(--danger);border:0;border-radius:11px;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;flex:none}
 .add{background:var(--mint-soft);color:var(--mint);border:0;border-radius:11px;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;flex:none}
 .card>.adm-f{padding:0 18px 4px}
@@ -455,6 +463,26 @@ form.card>.t2{margin-bottom:12px}
 .opt-r{display:flex;align-items:center;gap:8px;font-size:13px}
 .opt-r input[type=radio]{width:auto;flex:none;accent-color:var(--brand)}
 .card.full>.row:has(+ .tbl),.card.full>.row:has(+ .chp){border-top:0}
+.card.full>.row+.chp{margin-top:4px}
+.card.full>.chp+.chp{margin-top:0}
+@media(max-width:560px){
+  .adm-panel{padding-inline:3px}
+  .adm-panel>.card.full{margin-bottom:14px}
+  .chp{flex-wrap:wrap;row-gap:8px;margin-bottom:12px}
+  .chp input{flex:1 1 100%;max-width:100%;font-size:14px;padding:10px 12px}
+  .chp .del,.chp .add{min-height:44px;min-width:66px;padding:0 16px}
+  .chp-add{gap:8px}
+  .chp-add input,.chp-add .add{flex:1 1 100%;width:100%}
+  .chp-add .add{min-height:46px}
+  .adm-panel .tbl th,.adm-panel .tbl td{padding:10px 5px}
+  .adm-panel .tbl{font-size:12.5px}
+  .adm-panel>.card.full:has(>.tbl){overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .adm-panel>.card.full>.tbl,.adm-panel>.card.full>#adm-stu-tbl{width:100%;margin-inline:0}
+  .tbl-stu th:nth-child(4),.tbl-stu td:nth-child(4){display:none}
+  .tbl-res th:nth-child(5),.tbl-res td:nth-child(5){display:none}
+  .tbl-acc td:last-child{white-space:normal!important}
+  .tbl-acc td:last-child .add,.tbl-acc td:last-child .del{margin:2px 0}
+}
 
 /* ---------- toast ---------- */
 .toast{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));inset-inline:16px;max-width:420px;margin-inline:auto;background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 20px;font-size:14px;font-weight:500;text-align:center;z-index:120;opacity:0;transform:translateY(12px) scale(.97);transition:.3s var(--ease);pointer-events:none;box-shadow:var(--sh2)}
@@ -1782,7 +1810,7 @@ function admTabs(cur){
   return `<div class="adm-tabs">`+t.map(x=>`<a href="${x[0]}" class="${cur===x[1]?'on':''}">${x[2]}</a>`).join("")+`</div>`;
 }
 function admWrap(inner,cur){
-  return `<h1>لوحة الإدارة</h1><p class="sub">إدارة المحتوى والطلبة والنتائج.</p>`+admTabs(cur)+inner;
+  return `<div class="adm-panel"><h1>لوحة الإدارة</h1><p class="sub">إدارة المحتوى والطلبة والنتائج.</p>`+admTabs(cur)+inner+`</div>`;
 }
 function viewAdmin(sub, sub2){
   if(!isAdmin()){
@@ -1842,7 +1870,7 @@ function admStudents(){
   if(!list.length) return `<div class="card full"><div class="empty">لسه مفيش طلبة مسجلين. أول حساب جديد بيبقى أدمن تلقائيًا.</div></div>`;
   return `<div class="card full">
     <div class="adm-f" style="margin-bottom:10px"><input id="adm-search" data-admf="search" placeholder="دوّر بالاسم أو البريد…"></div>
-    <table class="tbl" id="adm-stu-tbl"><thead><tr><th>الطالب</th><th>التقدم</th><th>النقاط</th><th>اختبارات</th><th></th></tr></thead><tbody>
+    <table class="tbl tbl-stu" id="adm-stu-tbl"><thead><tr><th>الطالب</th><th>التقدم</th><th>النقاط</th><th>اختبارات</th><th></th></tr></thead><tbody>
     ${list.map(a=>`<tr data-row="${esc(a.email)}"><td>${esc(a.name)}<span class="mini" dir="ltr">${esc(a.email)}</span></td><td class="num">${progOfDone(a.done)}%</td><td class="num">${a.points}</td><td class="num">${a.quizzes}</td><td style="text-align:left"><button class="del" data-adm="delacc" data-m="${esc(a.email)}">حذف</button></td></tr>`).join("")}
     </tbody></table>
   </div>`;
@@ -1851,7 +1879,7 @@ function admCourses(){
   return COURSES.map(c=>`<div class="card full">
     <div class="row" style="border:0;padding-bottom:8px"><div class="t2"><b>${esc(c.name)}</b><span>${c.chapters.length} فصل</span></div></div>
     ${c.chapters.map((t,i)=>`<div class="chp"><input data-admf="ch" data-c="${c.id}" data-i="${i}" value="${esc(t)}"><button class="del" data-adm="delch" data-c="${c.id}" data-i="${i}">حذف</button></div>`).join("")}
-    <div class="chp" style="margin-top:8px"><input data-admf="newch" data-c="${c.id}" placeholder="اسم فصل جديد"><button class="add" data-adm="addch" data-c="${c.id}">إضافة</button></div>
+    <div class="chp chp-add"><input data-admf="newch" data-c="${c.id}" placeholder="اسم فصل جديد"><button class="add" data-adm="addch" data-c="${c.id}">إضافة</button></div>
   </div>`).join("");
 }
 function admQuestions(cur){
@@ -1880,14 +1908,14 @@ function admResults(){
     .map(a=>({name:a.name,email:a.email,pts:a.points,qz:a.quizzes,ok:a.correct,pr:progOfDone(a.done)}))
     .sort((x,y)=>y.pts-x.pts);
   if(!list.length) return `<div class="card full"><div class="empty">مفيش نتائج لسه.</div></div>`;
-  return `<div class="card full"><table class="tbl"><thead><tr><th>#</th><th>الطالب</th><th>النقاط</th><th>اختبارات</th><th>إجابات صح</th><th>التقدم</th></tr></thead><tbody>
+  return `<div class="card full"><table class="tbl tbl-res"><thead><tr><th>#</th><th>الطالب</th><th>النقاط</th><th>اختبارات</th><th>إجابات صح</th><th>التقدم</th></tr></thead><tbody>
     ${list.map((r,i)=>`<tr><td class="num">${i+1}</td><td>${esc(r.name)}<span class="mini" dir="ltr">${esc(r.email)}</span></td><td class="num">${r.pts}</td><td class="num">${r.qz}</td><td class="num">${r.ok}</td><td class="num">${r.pr}%</td></tr>`).join("")}
   </tbody></table></div>`;
 }
 function admAccounts(){
   const list = admPeople();
   if(!list.length) return `<div class="card full"><div class="empty">مفيش حسابات.</div></div>`;
-  return `<div class="card full"><table class="tbl"><thead><tr><th>الحساب</th><th>الدور</th><th></th></tr></thead><tbody>
+  return `<div class="card full"><table class="tbl tbl-acc"><thead><tr><th>الحساب</th><th>الدور</th><th></th></tr></thead><tbody>
     ${list.map(a=>`<tr><td>${esc(a.name)}<span class="mini" dir="ltr">${esc(a.email)}</span></td><td><span class="chip ${a.role==="admin"?'gold':'g'}">${a.role==="admin"?"أدمن":"طالب"}</span></td>
       <td style="text-align:left;white-space:nowrap"><button class="add" data-adm="role" data-m="${esc(a.email)}">${a.role==="admin"?"خلّيه طالب":"خلّيه أدمن"}</button> <button class="del" data-adm="delacc" data-m="${esc(a.email)}">حذف</button></td></tr>`).join("")}
   </tbody></table></div>`;
@@ -2008,4 +2036,4 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeAvSheet(); })
 
 </script>
 </body>
-</html>
+  </html>
