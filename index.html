@@ -494,6 +494,13 @@ form.card>.t2{margin-bottom:12px}
 .bv-body{flex:1;min-height:0;position:relative;background:#0b0d12}
 .bv-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 /* لوحة كتاب الفصل داخل المنصة */
+.pl-meta{font-size:12.5px;color:var(--ink2);padding:2px 0 10px}
+.pl-warn{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--danger-soft);color:var(--danger);font-size:12.5px;font-weight:600;line-height:1.7}
+.pl-ok{margin:10px 0 0;font-size:12.5px;color:var(--mint);font-weight:600}
+.pl-today{margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--surface2);border:1px solid var(--line);display:grid;gap:3px}
+.pl-today b{font-size:13px}
+.pl-today span{font-size:12.5px;color:var(--ink2)}
+.pls{display:grid;gap:12px}
 .cp{position:fixed;top:0;bottom:0;left:0;z-index:130;width:min(470px,100%);display:none;flex-direction:column;background:var(--surface);border-right:1px solid var(--line);box-shadow:0 0 40px rgba(0,0,0,.18)}
 .cp.on{display:flex}
 .cp-bar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);flex:none;background:var(--surface2)}
@@ -506,6 +513,10 @@ form.card>.t2{margin-bottom:12px}
 .cp-txt{font-size:16.5px;line-height:2;color:var(--ink);text-align:start}
 .cp-txt p{margin:0 0 14px}
 .cp-empty{margin:26px 4px;font-size:14px;color:var(--ink2);line-height:1.9}
+.cp-msg{padding:18px 6px;display:grid;gap:2px}
+.cp-msg b{font-size:15.5px;color:var(--ink)}
+.cp-msg p{margin:6px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.9}
+.cp-msg .btn{width:100%}
 @media(max-width:600px){
   .cp-bar{flex-wrap:wrap}
   .cp-bar .cp-t2{order:2;flex:1 1 120px}
@@ -660,21 +671,29 @@ async function openChapterText(id, i){
   p.classList.add("on"); p.setAttribute("aria-hidden","false");
   document.body.classList.add("cp-on");
   const body = document.getElementById("cp-b");
+  const pdfBtn = `<button class="btn ghost" data-act="bookopen" data-id="${id}" data-i="${ch===null?"":ch}" style="margin:14px 0 8px">${I("ext",15)} افتح الكتاب الأصلي (PDF)</button>`;
+  const backBtn = `<button class="btn ghost" data-act="textclose">رجوع للأسئلة</button>`;
   if(ch===null || !c.chapters[ch]){
-    body.innerHTML = `<p class="cp-empty">افتح الفصل من صفحته عشان تقرا نصه هنا. تقدر كمان تقرا الكتاب الأصلي من الزرار اللي فوق.</p>`;
+    body.innerHTML = `<div class="cp-msg"><b>افتح الفصل من صفحته</b><p>تقدر تقرا نص الفصل هنا، أو تفتح الكتاب الأصلي من الزرار اللي فوق.</p>${pdfBtn}${backBtn}</div>`;
     return;
   }
   const key = id + "#" + ch;
   if(TEXT_CACHE[key]){ body.innerHTML = `<div class="cp-txt">${TEXT_CACHE[key]}</div>`; body.scrollTop = 0; return; }
   body.innerHTML = `<p class="cp-empty">بنجيب نص الفصل…</p>`;
-  const j = await api("chapter.text", {courseId:id, idx:ch});
+  let j = null;
+  try{ j = await api("chapter.text", {courseId:id, idx:ch}); }catch(e){ j = null; }
   const cur = document.getElementById("cp");
   if(!cur || cur.dataset.id !== id || cur.dataset.i !== String(ch)) return;
-  if(!j || !j.ok || !j.text){
-    body.innerHTML = `<p class="cp-empty">نص الفصل ده مش موجود في قاعدة البيانات. تقدر تقرا الكتاب الأصلي بالزرار اللي فوق «الكتاب الأصلي (PDF)».</p>`;
+  const txt = j && (j.text || (j.data && j.data.text));
+  if(!txt){
+    const why = (j && j.error === "no_text") ? "الفصل ده لسه مفيش له نص محفوظ في قاعدة البيانات."
+      : (j && j.error === "network") ? "معرفناش نوصل للسيرفر عشان نجيب النص."
+      : (j && j.error) ? "السيرفر رد بـ " + String(j.error) + "."
+      : "مفيش رد واضح من السيرفر.";
+    body.innerHTML = `<div class="cp-msg"><b>مش قادرين نعرض نص الفصل ده</b><p>${esc(why)}<br>تقدر تقرا الكتاب الأصلي (PDF) في نفس اللوحة، أو ترجع للأسئلة.</p>${pdfBtn}${backBtn}</div>`;
     return;
   }
-  TEXT_CACHE[key] = textHtml(j.text);
+  TEXT_CACHE[key] = textHtml(txt);
   body.innerHTML = `<div class="cp-txt">${TEXT_CACHE[key]}</div>`;
   body.scrollTop = 0;
 }
@@ -814,7 +833,7 @@ const K_SESS="manhag_session", K_ACC="manhag_accounts", K_DATA="manhag_data_";
    حطهم تحت بين علامتي التنصيص، وبس.
    لو سبتهم فاضيين: التطبيق يشتغل تجريبي والكود يظهر على الشاشة. */
 const MAIL_API = { url: "https://script.google.com/macros/s/AKfycbwIlg5NuFXXPudVGPZ5b43roqXjVhatHwjpMV17hgSg-k6r9yu9OsjXt8hnC6tSMiTF/exec", token: "ahmed_404_ahmed_Panda" };
-const fresh = () => ({user:null, done:{}, awarded:{}, solved:{}, perfect:{}, best:{}, points:0, quizzes:0, correct:0, streak:0, lastDay:null, planStart:T_ISO, chat:[]});
+const fresh = () => ({user:null, done:{}, awarded:{}, solved:{}, perfect:{}, best:{}, points:0, quizzes:0, correct:0, streak:0, lastDay:null, planStart:T_ISO, chans:{}, chat:[]});
 let S = fresh();
 const accs = () => lsGet(K_ACC, []);
 const setAccs = a => lsSet(K_ACC, a);
@@ -852,8 +871,8 @@ function buildPlan(){
   let start = parse(S.planStart || T_ISO);
   EXAMS.forEach(ex=>{
     const c = course(ex.course); if(!c) return;
-    const end = parse(ex.date);
-    if(end <= start) return;
+    const end = examDate(ex);
+    if(!end || end <= start) return;
     const span = Math.max(1, diffDays(start, end));
     const n = c.chapters.length;
     for(let i=0;i<n;i++){
@@ -872,17 +891,34 @@ function tasksToday(){
   Object.keys(PLAN).filter(d=>d<T_ISO).sort().forEach(d=>{
     PLAN[d].forEach(k=>{
       const ex = examOf(k.course);
-      if(!isDone(k.course,k.chapter) && ex && ex.date >= T_ISO) out.unshift({...k, late:true});
+      if(!isDone(k.course,k.chapter) && ex && examDate(ex) && iso(examDate(ex)) >= T_ISO) out.unshift({...k, late:true});
     });
   });
   return out;
 }
-function nextExam(){ return EXAMS.filter(e=>e.date>=T_ISO).sort((a,b)=>a.date<b.date?-1:1)[0] || null; }
+function nextExam(){ return EXAMS.filter(e=>{ const d=examDate(e); return d && iso(d)>=T_ISO; }).sort((a,b)=>examDate(a)-examDate(b))[0] || null; }
 function currentCourse(){ const ne = nextExam(); return ne ? course(ne.course) : COURSES[COURSES.length-1]; }
 function chaptersDone(id){ const c=course(id); return c.chapters.filter((_,i)=>isDone(id,i)).length; }
 function progressOf(id){ const c=course(id); return c ? Math.round(chaptersDone(id)*100/c.chapters.length) : 0; }
 function totalDone(){ return COURSES.reduce((a,c)=>a+chaptersDone(c.id),0); }
-const daysTo = e => diffDays(TODAY, parse(e.date));
+/* تاريخ الامتحان ممكن ييجي ناقص أو بصيغة غريبة — منسيبش NaN يوصل للشاشة */
+function examDate(e){
+  if(!e) return null;
+  const s = String(e.date==null?"":e.date).trim();
+  if(!s) return null;
+  const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m) return new Date(Number(m[1]), Number(m[2])-1, Number(m[3]));
+  const t = new Date(s);
+  return isNaN(t.getTime()) ? null : new Date(t.getFullYear(), t.getMonth(), t.getDate());
+}
+function examInfo(e){
+  const d = examDate(e);
+  if(!d) return { d:null, wd:"", label:"", text:"لسه مفيش موعد محدد" };
+  const wd = (e && e.wd) ? String(e.wd) : AR_D[d.getDay()];
+  const label = (e && e.label) ? String(e.label) : (d.getDate()+" "+AR_M[d.getMonth()]);
+  return { d:d, wd:wd, label:label, text:wd+" "+label };
+}
+const daysTo = e => { const d = examDate(e); return d ? diffDays(TODAY, d) : null; };
 
 /* ================= أيقونات إضافية ================= */
 Object.assign(PATHS,{
@@ -1026,9 +1062,13 @@ function courseCard(c){
     <b>${esc(c.short)}</b><small>${c.chapters.length} فصول${ex?" · "+ex.label:""}</small>${progBar(p)}</a>`;
 }
 function examRow(e){
-  const c = course(e.course), dd = daysTo(e), d = parse(e.date);
-  return `<div class="row"><div class="dbadge"><b class="num">${d.getDate()}</b><small>${AR_M[d.getMonth()]}</small></div>
-    <div class="t2"><b>${esc(c.short)}</b><span>${e.wd} · ${dd>=0?"فاضل "+dayWord(dd):"عدّى"}</span></div>
+  const c = course(e.course), info = examInfo(e);
+  const name = c ? c.short : String(e.course||"");
+  if(!info.d) return `<div class="row"><div class="dbadge"><b>—</b><small></small></div>
+    <div class="t2"><b>${esc(name)}</b><span>لسه مفيش موعد محدد</span></div><span class="chip">قريب</span></div>`;
+  const dd = diffDays(TODAY, info.d);
+  return `<div class="row"><div class="dbadge"><b class="num">${info.d.getDate()}</b><small>${AR_M[info.d.getMonth()]}</small></div>
+    <div class="t2"><b>${esc(name)}</b><span>${info.wd} · ${dd>=0?"فاضل "+dayWord(dd):"عدّى"}</span></div>
     <span class="chip ${dd>=0&&dd<=3?'red':''} num">${dd<0?"خلص":dayWord(dd)}</span></div>`;
 }
 
@@ -1057,44 +1097,93 @@ function viewHome(){
   h += tasks.slice(0,5).map(taskRow).join("");
   if(tasks.length>5) h += `<a class="row" href="#/plan"><div class="t2"><span>و ${tasks.length-5} مهام تانية…</span></div><span class="chip">الخطة</span></a>`;
   h += `</div>`;
-  const up = EXAMS.filter(e=>e.date>=T_ISO).slice(0,4);
-  h += `<div class="card"><div class="h"><b>الامتحانات الجاية</b><span>حسب الجدول</span></div>`;
+  const up = EXAMS.filter(e=>{ const d=examDate(e); return d && iso(d)>=T_ISO; }).sort((a,b)=>examDate(a)-examDate(b)).slice(0,4);
+  h += `<div class="card"><div class="h"><b>الامتحانات الجاية</b><a href="#/plan">الخطة ←</a></div>`;
   h += up.length ? up.map(examRow).join("") : `<div class="empty">كل الامتحانات خلصت. ألف مبروك! 🎓</div>`;
   h += `</div>`;
   h += `<div class="sec-t"><b>مقرراتك</b><a href="#/books">الكل ←</a></div><div class="hs">${COURSES.map(courseCard).join("")}</div>`;
   return h;
 }
+/* ---------- خطة المذاكرة لحد الامتحان ---------- */
+const SOFT_Q = 40;                       /* المعدل المريح في اليوم */
+const chQCount = (id,ch) => chapterQs(id,ch).length;
+const chAnswered = (id,ch) => ((S.chans||{})[id+"#"+ch] || 0);
+function chDone(id,ch){ const n = chQCount(id,ch); return isDone(id,ch) || (n>0 && chAnswered(id,ch) >= n); }
+function examPlanCard(c){
+  const ex = examOf(c.id), info = examInfo(ex);
+  const n = c.chapters.length, done = c.chapters.filter((_,i)=>chDone(c.id,i)).length;
+  if(!info.d) return `<div class="card"><div class="h"><b>${esc(c.short)}</b><span class="chip">مفيش موعد</span></div>
+    <div class="empty">لسه مفيش موعد محدد للمقرر ده. أول ما الموعد يتحدد الخطة هتتحسب لوحدها.</div></div>`;
+  const left = Math.max(0, diffDays(TODAY, info.d));
+  const qs = c.chapters.map((_,i)=>chQCount(c.id,i));
+  const remIdx = c.chapters.map((_,i)=>i).filter(i=>!chDone(c.id,i));
+  const remQ = remIdx.reduce((a,i)=>a+qs[i],0);
+  const days = Math.max(1, left || 1);
+  const pace = remQ ? Math.ceil(remQ/days) : 0;
+  const hard = pace > SOFT_Q;
+  const tch = remIdx.length ? remIdx[0] : null;
+  const chDays = tch==null ? 1 : Math.max(1, Math.round(days * qs[tch] / Math.max(1,remQ)));
+  const tq = tch==null ? 0 : (qs[tch] <= 20 ? qs[tch] : Math.min(qs[tch], Math.max(1, Math.ceil(qs[tch]/chDays))));
+  const mins = Math.max(5, Math.round(tq*0.8 + 3));
+  return `<div class="card">
+    <div class="h"><b>${esc(c.short)}</b><span class="chip num ${left<=3?'red':''}">${left===0?"الامتحان النهاردة":left+" يوم"}</span></div>
+    <div class="pl-meta">${info.text} · خلصت ${done} من ${n} فصل · ${remQ} سؤال فاضل</div>
+    ${progBar(Math.round(done*100/n))}
+    ${hard?`<div class="pl-warn">الأيام مش كفاية للمعدل المريح (${SOFT_Q} سؤال/يوم). عشان تلحق محتاج ${pace} سؤال في اليوم.</div>`
+          :`<div class="pl-ok">المعدل المطلوب ${pace} سؤال في اليوم — ماشي تمام.</div>`}
+    ${tch!=null?`<div class="pl-today"><b>مذاكرة النهاردة</b>
+        <span>الفصل ${tch+1}: ${esc(c.chapters[tch])}</span>
+        <span>${tq} أسئلة · حوالي ${mins} دقيقة</span></div>
+      <a class="btn g" style="margin:12px 0 4px" href="#/quiz/${c.id}/${tch}">ابدأ النهاردة ${I("arrow",16)}</a>`
+      :`<div class="empty">خلصت فصول المقرر كلها. راجع بقى 🤞</div>`}
+  </div>`;
+}
+function examPlans(){
+  const withDate = COURSES.filter(c=>examDate(examOf(c.id)));
+  const noDate = COURSES.filter(c=>!examDate(examOf(c.id)));
+  if(!withDate.length) return `<div class="card"><div class="empty">مفيش مواعيد امتحانات متسجلة لحد دلوقتي.</div></div>`;
+  return withDate.sort((a,b)=>examDate(examOf(a.id))-examDate(examOf(b.id))).map(examPlanCard).join("")
+    + noDate.map(examPlanCard).join("");
+}
 function viewPlan(){
   let rows = "", start = parse(S.planStart);
   EXAMS.forEach((e,idx)=>{
-    const c = course(e.course), end = parse(e.date);
-    const past = e.date < T_ISO, done = chaptersDone(c.id), n = c.chapters.length;
+    const c = course(e.course); if(!c) return;
+    const end = examDate(e), info = examInfo(e);
+    const past = end ? iso(end) < T_ISO : false, done = chaptersDone(c.id), n = c.chapters.length;
+    if(!end){
+      rows += `<div class="row"><div class="ic" style="background:${c.color}1f;color:${c.color}">${idx+1}</div><div class="t2"><b>${esc(c.short)}</b><span>لسه مفيش موعد محدد</span></div><span class="chip num">${done}/${n}</span></div>`;
+      return;
+    }
     if(end <= start){
-      rows += `<div class="row"><div class="ic" style="background:${c.color}1f;color:${c.color}">${idx+1}</div><div class="t2"><b>${esc(c.short)}</b><span>${e.wd} ${e.label} · ${past?"الامتحان عدّى":"قبل بداية خطتك"}</span></div><span class="chip num">${done}/${n}</span></div>`;
+      rows += `<div class="row"><div class="ic" style="background:${c.color}1f;color:${c.color}">${idx+1}</div><div class="t2"><b>${esc(c.short)}</b><span>${info.text} · ${past?"الامتحان عدّى":"قبل بداية خطتك"}</span></div><span class="chip num">${done}/${n}</span></div>`;
       return;
     }
     const span = Math.max(1, diffDays(start,end)), per = n/span;
     const pace = per>=1 ? `${Math.round(per)} فصل في اليوم` : `فصل كل ${Math.round(1/per)} أيام`;
     rows += `<div class="row" style="align-items:flex-start"><div class="ic" style="background:${c.color}1f;color:${c.color}">${idx+1}</div>
-      <div class="t2"><b>${esc(c.short)}</b><span>${e.wd} ${e.label} · ${span} يوم · ${n} فصول · ${pace}</span><div style="margin-top:8px">${progBar(Math.round(done*100/n))}</div></div>
+      <div class="t2"><b>${esc(c.short)}</b><span>${info.text} · ${span} يوم · ${n} فصول · ${pace}</span><div style="margin-top:8px">${progBar(Math.round(done*100/n))}</div></div>
       <span class="chip ${done===n?'g':''} num">${done}/${n}</span></div>`;
     start = end;
   });
   const todays = tasksToday();
   let strip = "";
   for(let i=0;i<10;i++){
-    const d = addDays(TODAY,i), list = PLAN[iso(d)]||[], ex = EXAMS.find(e=>e.date===iso(d));
+    const d = addDays(TODAY,i), list = PLAN[iso(d)]||[], ex = EXAMS.find(e=>{ const x=examDate(e); return x && iso(x)===iso(d); });
     strip += `<div class="wd ${i===0?'today':''} ${ex?'ex':(list.length?'has':'')}"><small>${AR_D[d.getDay()]}</small><b class="num">${d.getDate()}</b><i></i></div>`;
   }
   let week = "";
   for(let i=1;i<=7;i++){
-    const d = addDays(TODAY,i), list = PLAN[iso(d)]||[], ex = EXAMS.find(e=>e.date===iso(d));
+    const d = addDays(TODAY,i), list = PLAN[iso(d)]||[], ex = EXAMS.find(e=>{ const x=examDate(e); return x && iso(x)===iso(d); });
     week += `<div class="row"><div class="dbadge"><b class="num">${d.getDate()}</b><small>${AR_M[d.getMonth()]}</small></div>
       <div class="t2"><b>${AR_D[d.getDay()]}${ex?" · امتحان "+esc(course(ex.course).short):""}</b>
       <span>${list.length?list.map(k=>esc(course(k.course).chapters[k.chapter])).join(" — "):(ex?"يوم الامتحان، بالتوفيق 🤞":"راحة / مراجعة")}</span></div>
       <span class="chip num">${list.length}</span></div>`;
   }
-  return `<h1>خطة الفاينل</h1><p class="sub">بترتيب الامتحانات، والأيام المتاحة لكل مقرر بتتقسم على فصوله. اللي مخلصتوش بيتأخر ويظهر لك النهاردة.</p>
+  return `<h1>خطة الفاينل</h1><p class="sub">لكل مقرر: الأيام اللي فاضلة لحد امتحانه، والفصول اللي عليك، وسؤال النهاردة. اللي مخلصتوش بيتأخر ويظهر لك النهاردة.</p>
+    <div class="sec-t"><b>خطة كل مقرر لحد امتحانه</b><span>${EXAMS.filter(e=>examDate(e)).length} مقررات</span></div>
+    <div class="pls">${examPlans()}</div>
+    <div class="sec-t"><b>ترتيب الامتحانات</b><span>حسب الجدول</span></div>
     <div class="weekstrip">${strip}</div>
     <div class="card"><div class="h"><b>النهاردة · ${fmt(TODAY)}</b><span>${todays.length} مهمة</span></div>${todays.length?todays.map(taskRow).join(""):`<div class="empty">مفيش مهام النهاردة — يمكن خلصت كل حاجة 👏</div>`}</div>
     <div class="card"><div class="h"><b>الأسبوع الجاي</b><span>7 أيام</span></div>${week}</div>
@@ -1125,12 +1214,13 @@ function viewCourse(id){
       <span class="t2"><b class="${d?'done-line':''}">الفصل ${i+1} · ${esc(ch)}</b><small>${d?"تم ✓":"لسه"}</small></span><span class="go">${I("arrow",17)}</span></a>`;
   }).join("");
   return `<div class="cbanner" style="--cc:${c.color}"><h1>${esc(c.name)}</h1>
-      <p>${c.chapters.length} فصول${ex?" · امتحان "+ex.wd+" "+ex.label:""} · خلصت ${chaptersDone(id)} من ${c.chapters.length}</p>${progBar(p)}</div>
+      <p>${c.chapters.length} فصول${ex&&examDate(ex)?" · امتحان "+examInfo(ex).text:""} · خلصت ${chaptersDone(id)} من ${c.chapters.length}</p>${progBar(p)}</div>
     <div class="card"><div class="h"><b>الفصول</b><span class="num">${p}%</span></div>${rows}</div>
     <div>
       <a class="btn g" href="#/read/${id}/${nextChapterOf(id)}">${chaptersDone(id)?"كمّل من حيث وقفت":"ابدأ المذاكرة"} ${I("arrow",16)}</a>
       <button class="btn ghost" data-act="bookopen" data-id="${id}">${I("books",16)} افتح الكتاب جوه المنصة</button>
-      <a class="btn ghost" href="#/quiz/${id}">${I("quiz",16)} اختبر نفسك في المقرر</a>
+      <a class="btn ghost" href="#/plan">${I("plan",16)} خطة المقرر لحد الامتحان</a>
+      <a class="btn ghost" href="#/quiz/${id}">${I("quiz",16)} اختبر نفسك — فصل فصل</a>
     </div>`;
 }
 function viewRead(id,i){
@@ -1142,7 +1232,7 @@ function viewRead(id,i){
   return `<div class="cbanner" style="--cc:${c.color}"><h1>${esc(c.chapters[i])}</h1><p>${esc(c.name)} · الفصل ${i+1} من ${c.chapters.length}</p>${progBar(progressOf(id))}</div>
     <div class="card"><div class="h"><b>مذاكرة الفصل</b><span>${d?"تم ✓":"لسه"}</span></div>
       <div class="step"><span class="sn">1</span><div class="t2"><b>اقرا الفصل هنا</b><span>نص الفصل يفتح جوه المنصة · والـ PDF جوه اللوحة</span></div><button class="chip" data-act="textopen" data-id="${id}" data-i="${i}">افتح</button></div>
-      <div class="step"><span class="sn">2</span><div class="t2"><b>حل أسئلة الفصل</b><span>${chapterQs(id,i).length} سؤال${chapterQs(id,i).length!==qs.length?" من "+qs.length:""}</span></div><a class="chip" href="#/quiz/${id}/${i}">ابدأ</a></div>
+      <div class="step"><span class="sn">2</span><div class="t2"><b>حل أسئلة الفصل</b><span>${chapterQs(id,i).length?chapterQs(id,i).length+" سؤال للفصل ده":"مفيش أسئلة للفصل ده لسه"}</span></div><a class="chip" href="#/quiz/${id}/${i}">ابدأ</a></div>
       <div class="step"><span class="sn">3</span><div class="t2"><b>علّمه كمقروء</b><span>بتاخد 5 نقاط أول مرة</span></div></div>
       <div style="padding:6px 18px 18px"><button class="btn ${d?'ghost':'g'}" style="margin:0" data-act="mark" data-id="${id}" data-i="${i}">${d?"رجّعه لغير مقروء":"✓ خلصت الفصل ده"}</button></div>
     </div>
@@ -1150,31 +1240,57 @@ function viewRead(id,i){
     <a class="btn ghost" href="#/course/${id}">كل فصول المقرر</a>`;
 }
 /* ---------- الاختبار ---------- */
+function quizMsg(title, sub, id){
+  return `<div class="qhead"><a class="iconbtn" href="#/quiz" aria-label="رجوع">${I("x",18)}</a><div class="sp"></div></div>
+    <div class="card"><div class="empty"><b>${esc(title)}</b><br>${esc(sub)}</div>
+    <a class="btn ghost" href="${id?"#/quiz/"+id:"#/quiz"}" style="margin-top:10px">اختار فصل تاني</a></div>`;
+}
+function viewQuizChapters(id){
+  const c = course(id); if(!c) return viewQuizList();
+  const all = QUESTIONS[id]||[];
+  if(!all.length) return `<h1>${esc(c.short)}</h1><p class="sub">لسه مفيش أسئلة محمّلة للمقرر ده.</p>
+    <div class="card"><div class="empty">الأسئلة بتتحمّل من قاعدة البيانات أول ما تفتح التطبيق وانت داخل بحسابك. جرّب تحدّث الصفحة.</div></div>
+    <a class="btn ghost" href="#/quiz">كل الاختبارات</a>`;
+  const rows = c.chapters.map((ch,i)=>{
+    const n = chapterQs(id,i).length, d = chDone(id,i);
+    return `<a class="row" href="#/quiz/${id}/${i}"><div class="ic" style="background:${c.color}1f;color:${c.color}">${i+1}</div>
+      <div class="t2"><b>${esc(ch)}</b><span>${n?n+" سؤال":"مفيش أسئلة"}</span></div>
+      <span class="chip ${d?'g':''}">${d?"خلصت":"ابدأ"}</span></a>`;
+  }).join("");
+  return `<div class="cbanner" style="--cc:${c.color}"><h1>${esc(c.short)}</h1><p>اختار الفصل — كل فصل بأسئلته لوحده</p></div>
+    <div class="card"><div class="h"><b>فصول المقرر</b><span class="num">${c.chapters.length}</span></div>${rows}</div>
+    <a class="btn ghost" href="#/quiz">كل الاختبارات</a>`;
+}
 function viewQuizList(){
   const list = COURSES.map(c=>{
     const b = S.best[c.id], n = (QUESTIONS[c.id]||[]).length;
     return `<a class="row" href="#/quiz/${c.id}"><div class="ic" style="background:${c.color}1f;color:${c.color}">${I("quiz",19)}</div>
-    <div class="t2"><b>${esc(c.short)}</b><span>${n} سؤال${b!=null?" · أفضل نتيجة "+b+"%":""}</span></div><span class="chip ${b===100?'g':''}">${b===100?"ممتاز ✓":"ابدأ"}</span></a>`;
+    <div class="t2"><b>${esc(c.short)}</b><span>${c.chapters.length} فصول · ${n} سؤال${b!=null?" · أفضل نتيجة "+b+"%":""}</span></div><span class="chip ${b===100?'g':''}">${b===100?"ممتاز ✓":"اختار فصل"}</span></a>`;
   }).join("");
-  return `<h1>الاختبارات</h1><p class="sub">اختار مقرر وابدأ. أول إجابة صح لكل سؤال = 10 نقاط، ومقرر كامل صح لأول مرة = بونص 50.</p>
+  return `<h1>الاختبارات</h1><p class="sub">اختار المقرر وبعده الفصل — كل فصل بأسئلته لوحده. أول إجابة صح لكل سؤال = 10 نقاط.</p>
     <a class="btn ghost" href="#/leaderboard">${I("trophy",17)} شوف ترتيبك بين الدفعة</a>
     <div class="card">${list}</div>`;
 }
 
 let QZ = null;
 function viewQuiz(id, ch){
-  if(!course(id) || !(QUESTIONS[id]||[]).length) return viewQuizList();
+  if(!course(id)) return viewQuizList();
+  if(ch==null || ch==="" || isNaN(Number(ch))) return viewQuizChapters(id);
+  if(!(QUESTIONS[id]||[]).length) return viewQuizChapters(id);
   return `<div id="qbox" class="full"></div>`;
 }
 function chapterQs(id, ch){
   const all = QUESTIONS[id]||[];
-  if(ch==null || ch==="" || isNaN(Number(ch))) return all;
-  const f = all.filter(q=>Number(q.ch)===Number(ch));
-  return f.length ? f : all;
+  if(ch==null || ch==="" || isNaN(Number(ch))) return [];
+  return all.filter(q=>Number(q.ch)===Number(ch));
 }
 function startQuiz(id, ch){
+  const box0 = document.getElementById('qbox');
   const has = !(ch==null || ch==="" || isNaN(Number(ch)));
-  const qs = shuffle(chapterQs(id, ch).map((q,qi)=>{
+  if(!has){ if(box0) box0.innerHTML = quizMsg("اختار الفصل الأول", "كل اختبار بقى بالفصل. ارجع واختار الفصل اللي عايز تختبره.", id); return; }
+  const pool = chapterQs(id, ch);
+  if(!pool.length){ if(box0) box0.innerHTML = quizMsg("مفيش أسئلة للفصل ده لسه", "الفصل ده مالوش أسئلة في قاعدة البيانات لحد دلوقتي. جرّب فصل تاني.", id); return; }
+  const qs = shuffle(pool.map((q,qi)=>{
     const idx = shuffle(q.o.map((_,k)=>k));
     return {qi, q:q.q, opts:idx.map(k=>q.o[k]), ans:idx.indexOf(q.a)};
   }));
@@ -1183,7 +1299,11 @@ function startQuiz(id, ch){
 }
 function drawQ(){
   const box = document.getElementById('qbox'); if(!box || !QZ) return;
+  try{ drawQinner(box); }catch(e){ box.innerHTML = quizMsg("حصلت مشكلة في تحميل السؤال", "حدّث الصفحة وجرّب تاني. لو فضلت، اختار فصل تاني.", QZ && QZ.id); }
+}
+function drawQinner(box){
   const c = course(QZ.id), total = QZ.qs.length;
+  if(!c || !total){ box.innerHTML = quizMsg("مفيش أسئلة", "الفصل ده مالوش أسئلة محمّلة.", QZ.id); return; }
   if(QZ.i >= total) return endQuiz(box);
   const q = QZ.qs[QZ.i];
   box.innerHTML = `<div class="qhead"><a class="iconbtn" href="#/quiz" aria-label="إنهاء الاختبار">${I("x",18)}</a>
@@ -1198,6 +1318,7 @@ function drawQ(){
 function answerQ(k){
   if(!QZ || QZ.locked) return;
   QZ.locked = true;
+  if(QZ.ch!=null && QZ.ch!==""){ const ck = QZ.id+"#"+QZ.ch; S.chans = S.chans || {}; S.chans[ck] = (S.chans[ck]||0) + 1; save(); }
   const q = QZ.qs[QZ.i];
   document.querySelectorAll('.opt').forEach((el,idx)=>{
     if(idx===q.ans) el.classList.add('right');
@@ -1335,13 +1456,14 @@ function botReply(text){
   if(/بتتحسب|إزاي|ازاي|كيف/.test(t) && /خطة|الخطة/.test(t)) return "الخطة بتاخد ترتيب الامتحانات، وتحسب الأيام بين كل امتحان والتاني، وتقسم فصول كل كتاب على الأيام دي بالتساوي. اللي ما خلصتوش بيتأخر ويظهر لك النهاردة.";
   const found = EXAMS.map(e=>({e,c:course(e.course)})).find(x=> t.includes(x.c.short) || t.includes(x.c.name));
   if(found && /امتحان|امتى|ميعاد|جدول|موعد/.test(t)){
-    const d = daysTo(found.e);
-    return d<0 ? `امتحان ${found.c.short} كان ${found.e.wd} ${found.e.label}.` : `امتحان ${found.c.short}: ${found.e.wd} ${found.e.label} — ${d===0?"النهاردة!":"فاضل "+d+" يوم."}`;
+    const d = daysTo(found.e), inf = examInfo(found.e);
+    if(d==null) return `امتحان ${found.c.short}: لسه مفيش موعد محدد.`;
+    return d<0 ? `امتحان ${found.c.short} كان ${inf.text}.` : `امتحان ${found.c.short}: ${inf.text} — ${d===0?"النهاردة!":"فاضل "+d+" يوم."}`;
   }
-  if(found) return `${found.c.name}: ${found.c.chapters.length} فصول، خلصت منها ${chaptersDone(found.c.id)}. امتحانه ${examOf(found.c.id).wd} ${examOf(found.c.id).label}.`;
+  if(found){ const fe = examOf(found.c.id); return `${found.c.name}: ${found.c.chapters.length} فصول، خلصت منها ${chaptersDone(found.c.id)}. امتحانه ${fe?examInfo(fe).text:"لسه مفيش موعد"}.`; }
   if(/فاضل|باقي|كام يوم/.test(t)){
     const ne = nextExam();
-    return ne ? `أقرب امتحان ${course(ne.course).short} بعد ${daysTo(ne)} يوم (${ne.wd} ${ne.label}).` : "مفيش امتحانات جاية.";
+    return ne ? `أقرب امتحان ${course(ne.course).short} بعد ${daysTo(ne)} يوم (${examInfo(ne).text}).` : "مفيش امتحانات جاية.";
   }
   if(/خطة|النهاردة|مذاكرة/.test(t)){
     const ts = tasksToday();
@@ -1547,9 +1669,9 @@ function viewLanding(){
     <section class="lp-sec" id="lp-feat"><span class="kick rv">المميزات</span><h2 class="rv d1">كل اللي محتاجه عشان تخلّص</h2><p class="lead rv d2">من غير تشتت ولا جداول بتعملها بإيدك.</p>
       <div class="lp-feat">${feat.map((f,i)=>`<div class="fcd rv d${(i%3)+1}" style="--fb:${f[4]};--fc:${f[5]}"><div class="fi">${I(f[3],24)}</div><b>${f[1]}</b><p>${f[2]}</p></div>`).join("")}</div></section>
     <section class="lp-sec" id="lp-courses"><span class="kick rv">المقررات</span><h2 class="rv d1">${COURSES.length} مقررات · ${TOTAL_CH} فصل</h2><p class="lead rv d2">كتب الفرقة الرابعة كلها متقسمة فصول، وكل فصل ليه مكانه في الخطة.</p>
-      <div class="lp-courses">${COURSES.map((c,i)=>{ const ex=examOf(c.id); return `<a class="bcard rv d${(i%3)+1}" style="--cc:${c.color}" href="#/auth" data-act="auth" data-m="signup"><div class="cic">${I("books",22)}</div><b>${esc(c.name)}</b><small>${c.chapters.length} فصول${ex?" · امتحان "+ex.wd+" "+ex.label:""}</small></a>`; }).join("")}</div></section>
+      <div class="lp-courses">${COURSES.map((c,i)=>{ const ex=examOf(c.id); return `<a class="bcard rv d${(i%3)+1}" style="--cc:${c.color}" href="#/auth" data-act="auth" data-m="signup"><div class="cic">${I("books",22)}</div><b>${esc(c.name)}</b><small>${c.chapters.length} فصول${ex&&examDate(ex)?" · امتحان "+examInfo(ex).text:""}</small></a>`; }).join("")}</div></section>
     <section class="lp-sec" id="lp-schedule"><span class="kick rv">الجدول</span><h2 class="rv d1">جدول الفاينل</h2><p class="lead rv d2">${exCount} امتحانات، والخطة بتتحسب عليهم تلقائي.</p>
-      <div class="lp-tl">${EXAMS.map(e=>{ const c=course(e.course), dd=daysTo(e); return `<div class="tlr rv" style="--c:${c.color}"><div class="dot"><i></i><u></u></div><div class="bx"><div class="t2"><b>${esc(c.name)}</b><span>${e.wd} ${e.label}</span></div><span class="chip num">${dd<0?"خلص":dayWord(dd)}</span></div></div>`; }).join("")}</div></section>
+      <div class="lp-tl">${EXAMS.map(e=>{ const c=course(e.course), dd=daysTo(e); return `<div class="tlr rv" style="--c:${c.color}"><div class="dot"><i></i><u></u></div><div class="bx"><div class="t2"><b>${esc(c.name)}</b><span>${examInfo(e).text}</span></div><span class="chip num">${dd==null?"لسه":dd<0?"خلص":dayWord(dd)}</span></div></div>`; }).join("")}</div></section>
     <section class="lp-sec" id="lp-how"><span class="kick rv">إزاي بتشتغل</span><h2 class="rv d1">3 خطوات وخلاص</h2><p class="lead rv d2">من التسجيل لحد أول مهمة.</p>
       <div class="lp-steps"><div class="stp rv d1"><b>اعمل حسابك</b><p>اسم وجيميل وكلمة سر، وكود تحقق بيوصلك على الإيميل. واختار أفاتارك.</p></div>
         <div class="stp rv d2"><b>افتح خطة النهاردة</b><p>هتلاقي الفصول المطلوبة منك النهاردة، وأي حاجة اتأخرت بتظهر بعلامة.</p></div>
@@ -1860,7 +1982,7 @@ async function api(a, p){
 function pickState(){
   return { done:S.done||{}, awarded:S.awarded||{}, solved:S.solved||{}, perfect:S.perfect||{}, best:S.best||{},
            points:S.points||0, quizzes:S.quizzes||0, correct:S.correct||0, streak:S.streak||0,
-           lastDay:S.lastDay||null, planStart:S.planStart||T_ISO, avatar:(S.avatar==null?null:S.avatar), chat:(S.chat||[]).slice(-40) };
+           lastDay:S.lastDay||null, planStart:S.planStart||T_ISO, avatar:(S.avatar==null?null:S.avatar), chans:S.chans||{}, chat:(S.chat||[]).slice(-40) };
 }
 function hydrate(c){
   if(!c) return;
