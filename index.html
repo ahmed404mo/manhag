@@ -1105,7 +1105,7 @@ function viewHome(){
   return h;
 }
 /* ---------- خطة المذاكرة لحد الامتحان ---------- */
-const SOFT_Q = 40;                       /* المعدل المريح في اليوم */
+const SOFT_Q = 25;                       /* المعدل المريح في اليوم */
 const chQCount = (id,ch) => chapterQs(id,ch).length;
 const chAnswered = (id,ch) => ((S.chans||{})[id+"#"+ch] || 0);
 function chDone(id,ch){ const n = chQCount(id,ch); return isDone(id,ch) || (n>0 && chAnswered(id,ch) >= n); }
@@ -1116,26 +1116,30 @@ function examPlanCard(c){
     <div class="empty">لسه مفيش موعد محدد للمقرر ده. أول ما الموعد يتحدد الخطة هتتحسب لوحدها.</div></div>`;
   const left = Math.max(0, diffDays(TODAY, info.d));
   const qs = c.chapters.map((_,i)=>chQCount(c.id,i));
+  const totalQ = qs.reduce((a,b)=>a+b,0);
   const remIdx = c.chapters.map((_,i)=>i).filter(i=>!chDone(c.id,i));
   const remQ = remIdx.reduce((a,i)=>a+qs[i],0);
-  const days = Math.max(1, left || 1);
+  const days = Math.max(1, left);
   const pace = remQ ? Math.ceil(remQ/days) : 0;
   const hard = pace > SOFT_Q;
-  const tch = remIdx.length ? remIdx[0] : null;
-  const chDays = tch==null ? 1 : Math.max(1, Math.round(days * qs[tch] / Math.max(1,remQ)));
-  const tq = tch==null ? 0 : (qs[tch] <= 20 ? qs[tch] : Math.min(qs[tch], Math.max(1, Math.ceil(qs[tch]/chDays))));
-  const mins = Math.max(5, Math.round(tq*0.8 + 3));
+  let budget = pace, today = [];
+  for(const i of remIdx){
+    if(budget<=0) break;
+    const take = Math.min(budget, qs[i]);
+    if(take>0){ today.push({i:i, n:take}); budget -= take; }
+  }
+  const mins = pace ? Math.max(5, Math.round(pace*0.8 + 3)) : 0;
+  const rows = today.map(t=>`<span>الفصل ${t.i+1}: ${esc(c.chapters[t.i])} — ${t.n} سؤال</span>`).join("");
   return `<div class="card">
     <div class="h"><b>${esc(c.short)}</b><span class="chip num ${left<=3?'red':''}">${left===0?"الامتحان النهاردة":left+" يوم"}</span></div>
     <div class="pl-meta">${info.text} · خلصت ${done} من ${n} فصل · ${remQ} سؤال فاضل</div>
     ${progBar(Math.round(done*100/n))}
-    ${hard?`<div class="pl-warn">الأيام مش كفاية للمعدل المريح (${SOFT_Q} سؤال/يوم). عشان تلحق محتاج ${pace} سؤال في اليوم.</div>`
-          :`<div class="pl-ok">المعدل المطلوب ${pace} سؤال في اليوم — ماشي تمام.</div>`}
-    ${tch!=null?`<div class="pl-today"><b>مذاكرة النهاردة</b>
-        <span>الفصل ${tch+1}: ${esc(c.chapters[tch])}</span>
-        <span>${tq} أسئلة · حوالي ${mins} دقيقة</span></div>
-      <a class="btn g" style="margin:12px 0 4px" href="#/quiz/${c.id}/${tch}">ابدأ النهاردة ${I("arrow",16)}</a>`
-      :`<div class="empty">خلصت فصول المقرر كلها. راجع بقى 🤞</div>`}
+    ${remQ===0?`<div class="pl-ok">خلصت كل أسئلة المقرر — راجع بقى.</div>`
+      :hard?`<div class="pl-warn">${remQ} سؤال على ${days} يوم = ${pace} سؤال في اليوم. ده أعلى من المعدل المريح (${SOFT_Q} في اليوم) — لازم ${pace} سؤال كل يوم عشان تلحق.</div>`
+           :`<div class="pl-ok">${remQ} سؤال على ${days} يوم = ${pace} سؤال في اليوم — جوه المعدل المريح (${SOFT_Q}).</div>`}
+    ${today.length?`<div class="pl-today"><b>مذاكرة النهاردة · ${pace} سؤال · حوالي ${mins} دقيقة</b>${rows}</div>
+      <a class="btn g" style="margin:12px 0 4px" href="#/quiz/${c.id}/${today[0].i}">ابدأ النهاردة ${I("arrow",16)}</a>`
+      :(remQ===0?`<div class="empty">مفيش أسئلة فاضلة. راجع بقى 🤞</div>`:`<div class="empty">الفصول الفاضلة مالهاش أسئلة مسجلة.</div>`)}
   </div>`;
 }
 function examPlans(){
