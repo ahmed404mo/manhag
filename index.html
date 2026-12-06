@@ -501,7 +501,7 @@ form.card>.t2{margin-bottom:12px}
 .pl-today b{font-size:13px}
 .pl-today span{font-size:12.5px;color:var(--ink2)}
 .pls{display:grid;gap:12px}
-.cp{position:fixed;top:0;bottom:0;left:0;z-index:130;width:min(470px,100%);display:none;flex-direction:column;background:var(--surface);border-right:1px solid var(--line);box-shadow:0 0 40px rgba(0,0,0,.18)}
+.cp{position:fixed;top:0;bottom:0;left:0;height:100vh;height:100dvh;z-index:130;width:min(470px,100%);display:none;flex-direction:column;background:var(--surface);border-right:1px solid var(--line);box-shadow:0 0 40px rgba(0,0,0,.18)}
 .cp.on{display:flex}
 .cp-bar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);flex:none;background:var(--surface2)}
 .cp-bar .cp-t2{flex:1;min-width:0}
@@ -509,9 +509,18 @@ form.card>.t2{margin-bottom:12px}
 .cp-bar small{display:block;font-size:11px;color:var(--ink2);margin-top:1px}
 .cp-x{width:40px;height:40px;border-radius:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
 .cp-pdf{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 12px;cursor:pointer;flex:none;font-family:inherit}
-.cp-b{flex:1;min-height:0;overflow:auto;padding:18px 18px 70px;-webkit-overflow-scrolling:touch}
-.cp-txt{font-size:16.5px;line-height:2;color:var(--ink);text-align:start}
-.cp-txt p{margin:0 0 14px}
+.cp-b{flex:1;min-height:0;overflow:auto;padding:16px 18px 80px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.cp-txt{font-size:16.5px;line-height:2.05;color:var(--ink);text-align:start}
+.cp-txt p{margin:0 0 16px}
+.cp-txt h4{margin:26px 0 12px;font-size:15px;font-weight:700;color:var(--ink);line-height:1.8;border-inline-start:3px solid var(--brand);padding-inline-start:10px}
+.cp-txt h4:first-child{margin-top:4px}
+.cp-txt ul{margin:0 0 16px;padding-inline-start:20px}
+.cp-txt li{margin:0 0 9px;line-height:1.95}
+.cp-sum{margin:0 0 18px;padding:14px 14px 12px;border-radius:16px;background:var(--surface2);border:1px solid var(--line)}
+.cp-sum b{display:block;font-size:13.5px;margin-bottom:6px}
+.cp-sum p{margin:0;font-size:14px;line-height:1.95;color:var(--ink2);white-space:pre-wrap}
+.cp-sum p.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.cp-sum button{margin-top:8px;background:none;border:0;color:var(--brand);font-size:12.5px;font-weight:700;cursor:pointer;padding:4px 0;font-family:inherit}
 .cp-empty{margin:26px 4px;font-size:14px;color:var(--ink2);line-height:1.9}
 .cp-msg{padding:18px 6px;display:grid;gap:2px}
 .cp-msg b{font-size:15.5px;color:var(--ink)}
@@ -652,12 +661,42 @@ function chapterPanel(){
 }
 const TEXT_CACHE = {};
 function textHtml(t){
-  let s = String(t).replace(/\r/g,"").replace(/[ \t]+\n/g,"\n").replace(/^\s+|\s+$/g,"");
-  s = s.replace(/\n(?=[\u25cf\u2022\-\u2013\u2014])/g, "\n\n");
-  const blocks = s.split(/\n{2,}/)
-    .map(b => b.replace(/\n/g," ").replace(/[ \t]{2,}/g," ").trim())
-    .filter(Boolean);
-  return blocks.map(b => `<p>${esc(b)}</p>`).join("");
+  const BUL = /^[\u25cf\u2022\u00b7\-\u2013\u2014]\s*/;
+  const raw = String(t).replace(/\r/g,"").split("\n").map(l=>l.replace(/[ \t]+$/,""));
+  const out = [], buf = [];
+  const flush = () => { if(buf.length){ out.push(`<p>${esc(buf.join(" ").replace(/\s{2,}/g," ").trim())}</p>`); buf.length = 0; } };
+  for(let i=0;i<raw.length;i++){
+    const tr = raw[i].trim();
+    if(!tr){ flush(); continue; }
+    if(BUL.test(tr)){
+      flush();
+      const items = [];
+      let j = i;
+      while(j < raw.length){
+        const s2 = raw[j].trim();
+        if(!s2){ let k=j+1; while(k<raw.length && !raw[k].trim()) k++; if(k<raw.length && BUL.test(raw[k].trim())){ j=k; continue; } break; }
+        if(!BUL.test(s2)) break;
+        items.push(s2.replace(BUL,""));
+        j++;
+      }
+      out.push(`<ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`);
+      i = j-1;
+      continue;
+    }
+    const next = (raw[i+1]||"").trim();
+    const prevBlank = i===0 || !raw[i-1].trim();
+    const short = tr.length <= 60;
+    const noEnd = !/[.:؟!،,؛]$/.test(tr);
+    const stop = !next || BUL.test(next) || /^\d+[.)]/.test(next);
+    if(short && noEnd && (prevBlank || stop)){
+      flush();
+      out.push(`<h4>${esc(tr)}</h4>`);
+      continue;
+    }
+    buf.push(tr);
+  }
+  flush();
+  return out.join("");
 }
 async function openChapterText(id, i){
   const c = course(id); if(!c) return;
@@ -694,7 +733,9 @@ async function openChapterText(id, i){
     return;
   }
   TEXT_CACHE[key] = textHtml(txt);
-  body.innerHTML = `<div class="cp-txt">${TEXT_CACHE[key]}</div>`;
+  const sum = (j && (j.summary || (j.data && j.data.summary))) ? String(j.summary || j.data.summary).trim() : "";
+  body.innerHTML = (sum ? `<div class="cp-sum"><b>ملخص الفصل</b><p class="clamp" id="cp-sum-p">${esc(sum)}</p><button data-act="sumtoggle" id="cp-sum-b">اقرأ الملخص كامل</button></div>` : "")
+    + `<div class="cp-txt">${TEXT_CACHE[key]}</div>`;
   body.scrollTop = 0;
 }
 function closeChapterText(){
@@ -1873,6 +1914,7 @@ document.addEventListener('click', e=>{
   else if(a==="bookclose"){ e.preventDefault(); closeBook(); }
   else if(a==="textopen"){ e.preventDefault(); openChapterText(t.dataset.id, t.dataset.i); }
   else if(a==="textclose"){ e.preventDefault(); closeChapterText(); }
+  else if(a==="sumtoggle"){ e.preventDefault(); const p2=document.getElementById("cp-sum-p"); if(p2){ const open=p2.classList.toggle("clamp")===false; t.textContent = open ? "اقفل الملخص" : "اقرأ الملخص كامل"; } }
   else if(a==="avpick") pickAv(Number(t.dataset.i));
   else if(a==="avclose") closeAvSheet();
   else if(a==="avsign"){ AUTH.av = Number(t.dataset.i); document.querySelectorAll('[data-act="avsign"]').forEach(b=>b.classList.toggle('on',Number(b.dataset.i)===AUTH.av)); }
@@ -2298,4 +2340,4 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeAvSheet(); })
 
 </script>
 </body>
-  </html>
+    </html>
