@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F3EB">
+<meta name="description" content="من الآخر — منصة مذاكرة الفرقة الرابعة: خطة يومية، اختبارات، ومتصدرين.">
+<title>من الآخر — منصة الفرقة الرابعة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>
+try{var t=localStorage.getItem("manhag_theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches)t="dark";document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(t==="dark")document.querySelector('meta[name=theme-color]').content="#0E1016";}catch(e){document.documentElement.dataset.theme="light";}
+</script>
+<style>
+:root{
+  --bg:#F6F3EB; --surface:#fff; --surface2:#FBF9F4; --ink:#14161C; --ink2:#454B5A; --mute:#7B8191;
+  --line:#E7E2D5; --line2:#EFEBE0;
+  --brand:#FF5B2E; --brand2:#FF7A4D; --brand-soft:#FFE8DF; --brand-ink:#B83A12;
+  --mint:#0FA37F; --mint-soft:#DAF3EA; --sun:#FFC83D; --sun-soft:#FFF2CC; --vio:#5B4BE6; --vio-soft:#E9E6FF;
+  --danger:#E0364F; --danger-soft:#FDE6EA;
+  --dark1:#14161C; --dark2:#232838;
+  --sh:0 1px 0 rgba(20,22,28,.04),0 14px 34px -22px rgba(20,22,28,.35);
+  --sh2:0 34px 70px -34px rgba(20,22,28,.55);
+  --ease:cubic-bezier(.22,.8,.3,1);
+  color-scheme:light;
+}
+[data-theme=dark]{
+  --bg:#0E1016; --surface:#171A22; --surface2:#1C2029; --ink:#F3F4F8; --ink2:#B6BBC9; --mute:#8A90A1;
+  --line:#272B37; --line2:#20242E; --brand-soft:#3A2018; --brand-ink:#FF9A78; --mint-soft:#12322B;
+  --sun-soft:#3A3014; --vio-soft:#25214A; --danger-soft:#3A1820; --dark1:#1E222D; --dark2:#2A3040;
+  --sh:0 1px 0 rgba(0,0,0,.3),0 14px 34px -22px rgba(0,0,0,.7); color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Readex Pro','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.7;padding-bottom:calc(98px + env(safe-area-inset-bottom));overflow-x:hidden;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit}
+img,svg{display:block}
+.num{font-variant-numeric:tabular-nums}
+::selection{background:var(--brand);color:#fff}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px;border-radius:12px}
+
+/* ---------- motion ---------- */
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-22px,12px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes pulseOk{0%{box-shadow:0 0 0 0 rgba(15,163,127,.45)}100%{box-shadow:0 0 0 16px rgba(15,163,127,0)}}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@keyframes confetti{0%{transform:translate3d(0,-20px,0) rotate(0);opacity:1}100%{transform:translate3d(var(--dx),105vh,0) rotate(var(--rot));opacity:0}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+.page{animation:pageIn .5s var(--ease) both}
+.page>*{animation:rise .55s var(--ease) both}
+.page>*:nth-child(1){animation-delay:.02s}.page>*:nth-child(2){animation-delay:.07s}.page>*:nth-child(3){animation-delay:.12s}
+.page>*:nth-child(4){animation-delay:.17s}.page>*:nth-child(5){animation-delay:.22s}.page>*:nth-child(6){animation-delay:.27s}
+.page>*:nth-child(n+7){animation-delay:.32s}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+/* ---------- avatars ---------- */
+.ava{display:inline-block;border-radius:50%;overflow:hidden;flex:none;line-height:0;box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--line)}
+.ava svg{width:100%;height:100%}
+.ava.sq{border-radius:24%}
+.avpile{display:flex}
+.avpile .ava{margin-inline-start:-12px;box-shadow:0 0 0 3px var(--bg)}
+.avpile .ava:first-child{margin-inline-start:0}
+
+/* ---------- shell ---------- */
+.mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,var(--brand),#FF8A3D);color:#fff;display:grid;place-items:center;font-weight:700;font-size:21px;line-height:1;box-shadow:0 10px 20px -10px rgba(255,91,46,.8);flex:none}
+.brand{display:flex;align-items:center;gap:10px}
+.bn{display:flex;flex-direction:column;line-height:1.25}
+.bn b{font-size:16px;font-weight:700;letter-spacing:-.2px}
+.bn small{font-size:10.5px;font-weight:400;color:var(--mute)}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+.sp{margin-inline-start:auto}
+.pill{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;transition:transform .2s var(--ease)}
+.pill svg{color:var(--brand)}
+.pill.fl svg{color:#F59E0B}
+.pill:active{transform:scale(.94)}
+.pill.bump{animation:pop .5s var(--ease)}
+.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;color:var(--ink2);transition:transform .2s var(--ease),border-color .2s}
+.iconbtn:hover{border-color:var(--brand);color:var(--brand)}
+.iconbtn:active{transform:scale(.92)}
+.top-av{display:block;border-radius:50%;transition:transform .25s var(--ease)}
+.top-av:hover{transform:scale(1.08) rotate(-4deg)}
+.side{display:none}
+.wrap{padding:16px 16px 0;max-width:780px;margin:0 auto}
+h1{font-size:26px;font-weight:700;margin:0 0 4px;letter-spacing:-.5px;line-height:1.35}
+h2{margin:0}
+.sub{font-size:13px;font-weight:400;color:var(--mute);margin:0 0 16px;line-height:1.8}
+
+.bnav{position:fixed;z-index:40;bottom:calc(10px + env(safe-area-inset-bottom));inset-inline:12px;max-width:560px;margin-inline:auto;display:flex;gap:2px;padding:6px;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 40px -20px rgba(20,22,28,.45)}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:500;color:var(--mute);padding:8px 0 6px;border-radius:18px;transition:all .25s var(--ease);position:relative}
+.bnav a i{font-style:normal;line-height:0;transition:transform .35s var(--ease)}
+.bnav a.on{color:var(--brand-ink);background:var(--brand-soft);font-weight:600}
+.bnav a.on i{color:var(--brand);transform:translateY(-1px) scale(1.12)}
+
+/* ---------- cards & lists ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);margin-bottom:14px;overflow:hidden;transition:box-shadow .3s var(--ease),transform .3s var(--ease),border-color .3s}
+.card .h{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 6px}
+.card .h b{font-size:15px;font-weight:600}
+.card .h span{font-size:12px;color:var(--mute)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--line2);transition:background .2s;animation:rise .45s var(--ease) both}
+.card>.row:first-child,.card>.h+.row{border-top:0}
+a.row:hover,.task:hover{background:var(--surface2)}
+.row .ic{width:42px;height:42px;border-radius:14px;background:var(--brand-soft);color:var(--brand-ink);display:grid;place-items:center;font-size:14px;font-weight:600;flex:none;transition:transform .3s var(--ease)}
+a.row:hover .ic{transform:scale(1.08) rotate(-5deg)}
+.t2{flex:1;min-width:0}
+.t2 b{display:block;font-size:14px;font-weight:600;line-height:1.5}
+.t2 span,.t2 small{display:block;font-size:12px;font-weight:400;color:var(--mute);line-height:1.6}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--surface2);border:1px solid var(--line2);color:var(--ink2);flex:none;white-space:nowrap}
+a.chip:hover{border-color:var(--brand);color:var(--brand-ink)}
+.chip.g{background:var(--mint-soft);border-color:transparent;color:var(--mint)}
+.chip.gold{background:var(--sun-soft);border-color:transparent;color:#9A6B00}
+.chip.red{background:var(--danger-soft);border-color:transparent;color:var(--danger)}
+.pb{height:7px;border-radius:999px;background:var(--line2);overflow:hidden}
+.pb i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--brand),#FF9A4D);transition:width 1.1s var(--ease)}
+.done-line{text-decoration:line-through;color:var(--mute)}
+.empty{padding:28px 18px;text-align:center;font-size:13px;color:var(--mute);line-height:1.9}
+.full{grid-column:1/-1}
+
+/* ---------- buttons ---------- */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-size:14.5px;font-weight:600;width:100%;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s var(--ease),box-shadow .25s,opacity .2s;margin-bottom:10px}
+.btn:hover{box-shadow:0 14px 26px -14px rgba(20,22,28,.7);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn.g{background:linear-gradient(135deg,var(--brand),#FF7A3D);color:#fff;box-shadow:0 14px 26px -14px rgba(255,91,46,.8)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.sm{height:42px;width:auto;padding:0 20px;font-size:13.5px;display:inline-flex;margin:0}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rp .6s linear;pointer-events:none}
+
+/* ---------- home ---------- */
+.greet{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.greet h1{font-size:23px;margin:0}
+.greet .sub{margin:0}
+.banner{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:12px 16px;border-radius:20px;border:1.5px dashed var(--brand);background:var(--brand-soft);cursor:pointer;margin-bottom:14px;color:var(--brand-ink);font-size:13.5px;font-weight:500}
+.banner b{display:block;font-weight:600;font-size:14px}
+.hero2{position:relative;overflow:hidden;border-radius:28px;padding:22px;color:#fff;background:linear-gradient(135deg,var(--dark1),var(--dark2));box-shadow:var(--sh2);margin-bottom:14px;display:flex;align-items:center;gap:16px}
+.hero2 .hg{position:absolute;inset:-60px;background:radial-gradient(320px 220px at 100% 0%,rgba(255,91,46,.45),transparent 62%),radial-gradient(260px 200px at 0% 100%,rgba(91,75,230,.35),transparent 60%);animation:drift 10s ease-in-out infinite;pointer-events:none}
+.hero2>*{position:relative}
+.h2-l{flex:1;min-width:0}
+.eyebrow{display:inline-block;font-size:11.5px;font-weight:500;letter-spacing:.2px;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.12);color:#FFD9CB;margin-bottom:8px}
+.hero2 h2{font-size:21px;font-weight:700;line-height:1.45;margin-bottom:4px;letter-spacing:-.3px}
+.hero2 p{margin:0 0 14px;font-size:13px;color:#B9BFD0}
+.h2-r{text-align:center;flex:none;min-width:92px;padding:12px 10px;border-radius:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.h2-r b{display:block;font-size:44px;font-weight:700;line-height:1;color:var(--sun)}
+.h2-r span{font-size:12px;color:#D4D8E4}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px 8px;text-align:center;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:128px;transition:transform .3s var(--ease)}
+.tile:hover{transform:translateY(-3px)}
+.tile .tn{font-size:28px;font-weight:700;line-height:1.1}
+.tile small{font-size:11.5px;color:var(--mute)}
+.tile .ti{width:34px;height:34px;border-radius:12px;display:grid;place-items:center}
+.ringw{position:relative;display:grid;place-items:center}
+.ringw svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rb{fill:none;stroke:var(--line2);stroke-width:4}
+.rf{fill:none;stroke:var(--brand);stroke-width:4;stroke-linecap:round;stroke-dasharray:113.097;stroke-dashoffset:113.097;transition:stroke-dashoffset 1.3s var(--ease)}
+.rl{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
+.rl b{font-size:15px;font-weight:700}
+.rl small{font-size:9.5px;color:var(--mute)}
+.task{display:flex;align-items:center;gap:12px;padding:13px 18px;border-top:1px solid var(--line2);animation:rise .45s var(--ease) both;transition:background .2s}
+.card>.h+.task{border-top:0}
+.tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:#fff;transition:all .3s var(--ease)}
+.is-done .tick{background:var(--mint);border-color:var(--mint);animation:pop .4s var(--ease)}
+.task .go{color:var(--mute);transition:transform .25s var(--ease)}
+.task:hover .go{transform:translateX(-4px);color:var(--brand)}
+.hs{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 14px;scroll-snap-type:x proximity;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.ccard{flex:none;width:208px;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--sh);transition:transform .3s var(--ease),box-shadow .3s;position:relative;overflow:hidden}
+.ccard:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.ccard::before{content:"";position:absolute;inset-inline:0;top:0;height:5px;background:var(--cc)}
+.ccard .cic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;margin:6px 0 10px;background:color-mix(in srgb,var(--cc) 14%,transparent);color:var(--cc)}
+.ccard b{display:block;font-size:14px;font-weight:600;line-height:1.5;min-height:42px}
+.ccard small{display:block;font-size:11.5px;color:var(--mute);margin:2px 0 10px}
+.sec-t{display:flex;align-items:baseline;justify-content:space-between;margin:6px 2px 10px}
+.sec-t b{font-size:16px;font-weight:600}
+.sec-t a{font-size:12.5px;color:var(--brand-ink);font-weight:500}
+.dbadge{width:46px;height:50px;border-radius:15px;background:var(--surface2);border:1px solid var(--line2);display:grid;place-content:center;text-align:center;line-height:1.15;flex:none}
+.dbadge b{font-size:18px;font-weight:700}
+.dbadge small{font-size:10px;color:var(--mute)}
+
+/* ---------- plan / books ---------- */
+.weekstrip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:none}
+.weekstrip::-webkit-scrollbar{display:none}
+.wd{flex:none;width:58px;padding:10px 0;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-align:center;line-height:1.3;transition:transform .25s var(--ease)}
+.wd:hover{transform:translateY(-3px)}
+.wd small{display:block;font-size:11px;color:var(--mute)}
+.wd b{display:block;font-size:19px;font-weight:700}
+.wd i{display:block;width:6px;height:6px;border-radius:50%;margin:4px auto 0;background:transparent}
+.wd.has i{background:var(--brand)}
+.wd.ex i{background:var(--danger)}
+.wd.today{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wd.today small{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.bgrid{display:grid;gap:12px;grid-template-columns:1fr}
+.bcard{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:var(--sh);position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s;animation:rise .5s var(--ease) both;display:block}
+.bcard:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.bcard::after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;inset-inline-end:-50px;top:-60px;background:color-mix(in srgb,var(--cc) 16%,transparent)}
+.bcard .cic{position:relative;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--cc) 16%,transparent);color:var(--cc);margin-bottom:10px;z-index:1}
+.bcard b{position:relative;z-index:1;display:block;font-size:15.5px;font-weight:600;line-height:1.5;margin-bottom:2px}
+.bcard small{position:relative;z-index:1;display:block;font-size:12px;color:var(--mute);margin-bottom:12px}
+.bcard .meta{position:relative;z-index:1;display:flex;align-items:center;gap:10px}
+.bcard .meta .pb{flex:1}
+.cbanner{position:relative;overflow:hidden;border-radius:26px;padding:20px;color:#fff;margin-bottom:14px;background:linear-gradient(135deg,var(--cc),color-mix(in srgb,var(--cc) 55%,#000));box-shadow:var(--sh2)}
+.cbanner::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;inset-inline-end:-60px;top:-80px;background:rgba(255,255,255,.14)}
+.cbanner h1{position:relative;color:#fff;font-size:22px;margin-bottom:6px;z-index:1}
+.cbanner p{position:relative;margin:0 0 12px;font-size:13px;opacity:.9;z-index:1}
+.cbanner .pb{position:relative;background:rgba(255,255,255,.25);z-index:1}
+.cbanner .pb i{background:#fff}
+.step{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-top:1px solid var(--line2)}
+.step .sn{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.nav-pn{display:flex;gap:10px}
+.nav-pn .btn{flex:1}
+
+/* ---------- quiz ---------- */
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.segs{flex:1;display:flex;gap:4px}
+.segs i{flex:1;height:7px;border-radius:99px;background:var(--line);transition:background .4s}
+.segs i.d{background:var(--mint)}
+.segs i.c{background:var(--brand)}
+.qcourse{font-size:13px;font-weight:600;margin:0 0 6px}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:var(--sh);animation:rise .45s var(--ease) both;margin-bottom:12px}
+.qt{font-size:19px;font-weight:600;line-height:1.7;margin-bottom:16px;letter-spacing:-.2px}
+.opts2{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:18px;padding:13px 14px;font-size:15px;font-weight:500;cursor:pointer;background:var(--surface);transition:transform .15s,border-color .2s,background .2s;animation:rise .4s var(--ease) both;width:100%;text-align:start;color:var(--ink)}
+.opt:nth-child(2){animation-delay:.04s}.opt:nth-child(3){animation-delay:.08s}.opt:nth-child(4){animation-delay:.12s}.opt:nth-child(5){animation-delay:.16s}
+.opt:hover{border-color:var(--ink);transform:translateX(-3px)}
+.opt:active{transform:scale(.98)}
+.opt .k{width:30px;height:30px;border-radius:10px;background:var(--surface2);border:1px solid var(--line2);color:var(--ink2);font-size:13px;font-weight:600;display:grid;place-items:center;flex:none}
+.opt.right{border-color:var(--mint);background:var(--mint-soft);color:var(--mint);animation:pulseOk .7s}
+.opt.wrong{border-color:var(--danger);background:var(--danger-soft);color:var(--danger);animation:shake .45s}
+.opt.dim{opacity:.5}
+.opt.right .k{background:var(--mint);border-color:var(--mint);color:#fff}
+.opt.wrong .k{background:var(--danger);border-color:var(--danger);color:#fff}
+.done{text-align:center;padding:28px 18px 14px}
+.done .ringw{margin:0 auto 14px}
+.done .lbl{font-size:14px;color:var(--ink2);margin:0 0 18px;line-height:1.9}
+.conf{position:fixed;top:0;width:9px;height:14px;z-index:80;pointer-events:none;border-radius:2px;animation:confetti 2.4s ease-in forwards}
+
+/* ---------- leaderboard ---------- */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:26px 14px 0;background:linear-gradient(180deg,var(--brand-soft),transparent)}
+.pod{flex:1;max-width:130px;text-align:center;animation:rise .6s var(--ease) both}
+.pod .ava{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--c)}
+.pod b{display:block;font-size:13px;font-weight:600;margin-top:10px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod small{display:block;font-size:12px;color:var(--mute)}
+.pod .blk{margin-top:10px;border-radius:16px 16px 0 0;background:var(--c);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700}
+.pod.r1{--c:#F5B301;animation-delay:.1s}.pod.r2{--c:#94A3B8;animation-delay:.2s}.pod.r3{--c:#CD7F32;animation-delay:.3s}
+.pod.r1 .blk{height:92px}.pod.r2 .blk{height:68px}.pod.r3 .blk{height:52px}
+.lb{display:flex;align-items:center;gap:12px;padding:11px 18px;border-top:1px solid var(--line2);animation:rise .45s var(--ease) both}
+.lb .rk{width:28px;height:28px;border-radius:10px;background:var(--surface2);border:1px solid var(--line2);color:var(--ink2);font-size:12px;font-weight:600;display:grid;place-items:center;flex:none}
+.lb.me{background:var(--brand-soft)}
+.lb .t3{flex:1;min-width:0}
+.lb .t3 b{display:block;font-size:14px;font-weight:600}
+.lb .t3 span{font-size:12px;color:var(--mute)}
+.lb .p{font-size:14px;font-weight:700}
+
+/* ---------- profile ---------- */
+.pcard{text-align:center;padding:26px 18px 20px;position:relative;overflow:hidden}
+.pcard::before{content:"";position:absolute;inset:0 0 auto 0;height:96px;background:linear-gradient(135deg,var(--brand),#FF9A4D)}
+.pcard .pav{position:relative;display:inline-block;margin-top:14px}
+.pcard .pav .ava{box-shadow:0 0 0 5px var(--surface)}
+.pcard .edit{position:absolute;inset-inline-end:-4px;bottom:-2px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);border:3px solid var(--surface);display:grid;place-items:center;cursor:pointer;transition:transform .2s var(--ease)}
+.pcard .edit:hover{transform:scale(1.12) rotate(-8deg)}
+.pcard h1{margin:10px 0 0;font-size:22px}
+.pcard p{margin:0;color:var(--mute);font-size:13px}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 14px 14px}
+.pstat{background:var(--surface2);border:1px solid var(--line2);border-radius:18px;padding:12px;text-align:center}
+.pstat b{display:block;font-size:24px;font-weight:700;line-height:1.2}
+.pstat small{font-size:12px;color:var(--mute)}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:6px 14px 16px}
+.bdg{text-align:center;padding:12px 6px;border-radius:18px;background:var(--surface2);border:1px solid var(--line2);opacity:.45;filter:grayscale(1);transition:all .3s}
+.bdg.ok{opacity:1;filter:none;background:var(--sun-soft);border-color:transparent;animation:pop .5s var(--ease) both}
+.bdg i{display:grid;place-items:center;width:38px;height:38px;border-radius:14px;background:var(--surface);margin:0 auto 6px;color:var(--brand);font-style:normal}
+.bdg b{display:block;font-size:12.5px;font-weight:600}
+.bdg small{font-size:10.5px;color:var(--mute);line-height:1.4;display:block}
+
+/* ---------- avatar sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.sh-bg{position:absolute;inset:0;background:rgba(10,12,18,.55);backdrop-filter:blur(3px);animation:pageIn .25s both}
+.sh-p{position:relative;width:100%;max-width:520px;background:var(--surface);border-radius:28px 28px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));animation:sheetUp .4s var(--ease) both;max-height:88vh;overflow:auto}
+.sh-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sh-h b{font-size:17px;font-weight:600}
+.avgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;justify-items:center}
+.avopt{border:0;background:transparent;padding:4px;border-radius:50%;cursor:pointer;transition:transform .25s var(--ease);position:relative}
+.avopt:hover{transform:scale(1.1) rotate(-3deg)}
+.avopt.on{box-shadow:0 0 0 3px var(--brand);animation:pop .4s var(--ease)}
+@media(min-width:600px){.sheet{align-items:center}.sh-p{border-radius:28px;padding-bottom:22px}}
+.avstrip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.avstrip::-webkit-scrollbar{display:none}
+.avstrip button{flex:none;border:0;background:transparent;padding:3px;border-radius:50%;cursor:pointer;transition:transform .2s var(--ease)}
+.avstrip button:hover{transform:scale(1.1)}
+.avstrip button.on{box-shadow:0 0 0 3px var(--brand);transform:scale(1.06)}
+
+/* ---------- chat ---------- */
+.chat{padding:8px 0}
+.cmsg{display:flex;gap:10px;padding:8px 16px;animation:rise .35s var(--ease) both;align-items:flex-end}
+.cmsg .av{flex:none;line-height:0}
+.botm{width:32px;height:32px;border-radius:11px;background:linear-gradient(145deg,var(--brand),#FF8A3D);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;line-height:1}
+.cmsg .b{background:var(--surface2);border:1px solid var(--line2);border-radius:18px 18px 18px 6px;padding:10px 14px;font-size:14px;line-height:1.85;max-width:84%}
+.cmsg.me{flex-direction:row-reverse}
+.cmsg.me .b{background:var(--ink);color:var(--bg);border-color:var(--ink);border-radius:18px 18px 6px 18px}
+.dots{display:inline-flex;gap:4px;padding:6px 2px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:blink 1.1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+.chatbar{position:fixed;z-index:35;bottom:calc(86px + env(safe-area-inset-bottom));inset-inline:12px;max-width:560px;margin-inline:auto;display:flex;gap:8px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh2)}
+.chatbar input{flex:1;height:42px;border:0;background:transparent;padding:0 14px;font-family:inherit;font-size:14.5px;color:var(--ink)}
+.chatbar input:focus{outline:0}
+.chatbar button{width:44px;height:42px;border-radius:999px;border:0;background:var(--brand);color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .15s}
+.chatbar button:active{transform:scale(.9)}
+.qr{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.qr button{border:1px solid var(--line);background:var(--surface);color:var(--ink2);font-size:12.5px;font-weight:500;padding:8px 14px;border-radius:999px;cursor:pointer;transition:all .2s}
+.qr button:hover{border-color:var(--brand);color:var(--brand-ink);transform:translateY(-2px)}
+.chatpad{padding-bottom:84px!important}
+.chathead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.chathead .botm{width:44px;height:44px;border-radius:15px;font-size:23px}
+
+/* ---------- forms / auth ---------- */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:500;color:var(--ink2);margin-bottom:6px}
+.field .iw{position:relative}
+.field input{width:100%;height:52px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);padding:0 16px;font-family:inherit;font-size:15px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.field input::placeholder{color:var(--mute);opacity:.7}
+.field input:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 18%,transparent)}
+.field.ok input{border-color:var(--mint);background:var(--mint-soft)}
+.field.bad input{border-color:var(--danger);animation:shake .4s}
+.eye{position:absolute;inset-inline-end:6px;top:8px;width:36px;height:36px;border:0;background:transparent;color:var(--mute);cursor:pointer;display:grid;place-items:center;border-radius:50%}
+.eye:hover{color:var(--ink)}
+.msg{border-radius:14px;padding:11px 14px;font-size:13px;line-height:1.8;margin:2px 0 12px;display:none}
+.msg.show{display:block;animation:rise .35s var(--ease)}
+.msg.ok{background:var(--mint-soft);color:var(--mint)}
+.msg.bad{background:var(--danger-soft);color:var(--danger)}
+.msg.info{background:var(--surface2);border:1px solid var(--line2);color:var(--ink2)}
+.alink{background:none;border:0;padding:0;font-size:13px;font-weight:500;cursor:pointer;color:var(--brand-ink)}
+.alink:hover{text-decoration:underline}
+.authp{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr)}
+.auth-side{display:none}
+.auth-main{display:flex;flex-direction:column;justify-content:center;padding:20px 18px 40px;max-width:460px;width:100%;margin:0 auto;animation:pageIn .6s var(--ease) both}
+.backlink{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin-bottom:18px;align-self:flex-start}
+.backlink:hover{color:var(--ink)}
+.auth-main .brand{margin-bottom:18px}
+.auth-main h1{margin-bottom:6px}
+.seg{display:flex;background:var(--surface2);border:1px solid var(--line);padding:4px;border-radius:999px;margin:14px 0 18px}
+.seg button{flex:1;height:42px;border:0;border-radius:999px;background:transparent;font-size:14px;font-weight:500;color:var(--mute);cursor:pointer;transition:all .3s var(--ease)}
+.seg button.on{background:var(--ink);color:var(--bg);font-weight:600;box-shadow:0 8px 16px -8px rgba(20,22,28,.6)}
+.fcard{padding:4px 0}
+.otp{letter-spacing:10px;text-align:center;font-size:24px!important;font-weight:600}
+
+/* ---------- landing ---------- */
+.lp{overflow:hidden}
+.lp-top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:10px 18px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line2)}
+.lp-nav{display:none;gap:4px;margin-inline-start:22px}
+.lp-nav button{background:none;border:0;font-size:14px;font-weight:500;color:var(--ink2);padding:8px 14px;border-radius:999px;cursor:pointer;transition:all .2s}
+.lp-nav button:hover{background:var(--surface);color:var(--ink)}
+.lp-top .btn{height:40px;width:auto;padding:0 18px;font-size:13.5px;margin:0}
+.lp-in{max-width:1120px;margin:0 auto;padding:0 18px}
+.lp-hero{display:grid;gap:34px;padding-block:34px 26px;align-items:center}
+.lp-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:12.5px;font-weight:500;color:var(--ink2);margin-bottom:18px}
+.lp-badge i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 25%,transparent)}
+.lp-h1{font-size:clamp(38px,9vw,70px);font-weight:700;line-height:1.25;letter-spacing:-1.5px;margin:0 0 16px}
+.hl{position:relative;display:inline-block;color:var(--brand);z-index:0}
+.hl::after{content:"";position:absolute;inset-inline:-4px;bottom:6px;height:.32em;background:color-mix(in srgb,var(--sun) 70%,transparent);border-radius:6px;z-index:-1;transform-origin:right;animation:underl 1s .5s var(--ease) both}
+@keyframes underl{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.lp-p{font-size:17px;color:var(--ink2);max-width:520px;margin:0 0 24px;line-height:1.9}
+.lp-cta{display:flex;gap:10px;flex-wrap:wrap}
+.lp-cta .btn{width:auto;padding:0 28px;margin:0;height:54px;font-size:15.5px}
+.lp-proof{display:flex;align-items:center;gap:14px;margin-top:26px;font-size:13px;color:var(--mute)}
+.lp-proof .ava{width:38px!important;height:38px!important}
+.lp-stack{position:relative;min-height:380px;max-width:440px;width:100%;margin:0 auto}
+.lp-card{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--sh2);padding:18px}
+.lp-c1{inset-inline:0;top:0;background:linear-gradient(135deg,var(--dark1),var(--dark2));color:#fff;border:0;display:flex;align-items:center;gap:14px;animation:floaty 7s ease-in-out infinite}
+.lp-c1 .eyebrow{margin-bottom:6px}
+.lp-c1 b.t{display:block;font-size:17px;line-height:1.5}
+.lp-c1 .dn{text-align:center;padding:10px 14px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);flex:none}
+.lp-c1 .dn b{display:block;font-size:40px;line-height:1;color:var(--sun);font-weight:700}
+.lp-c1 .dn span{font-size:12px;color:#D4D8E4}
+.lp-c2{inset-inline:22px 0;top:132px;animation:floaty 8s .8s ease-in-out infinite}
+.lp-c2 .tk{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13.5px;font-weight:500}
+.lp-c2 .tk+.tk{border-top:1px solid var(--line2)}
+.lp-c2 .tick{width:22px;height:22px}
+.lp-c3{inset-inline-end:-6px;bottom:6px;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:999px;animation:floaty 6s 1.4s ease-in-out infinite;font-weight:600;font-size:14px}
+.lp-c3 span{width:32px;height:32px;border-radius:50%;background:var(--mint-soft);color:var(--mint);display:grid;place-items:center}
+.lp-c4{inset-inline-start:-8px;bottom:70px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;animation:floaty 9s .4s ease-in-out infinite;font-size:13px;font-weight:600}
+.lp-blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+.ticker{overflow:hidden;direction:ltr;border-block:1px solid var(--line);background:var(--surface);padding:14px 0;margin:30px 0 0}
+.ticker .tk-in{display:flex;gap:46px;width:max-content;animation:ticker 32s linear infinite}
+.ticker span{direction:rtl;display:inline-flex;align-items:center;gap:46px;font-weight:600;font-size:16px;color:var(--ink2);white-space:nowrap}
+.ticker span::after{content:"✦";color:var(--brand);font-size:14px}
+.lp-sec{padding:64px 0 6px}
+.lp-sec .kick{font-size:13px;font-weight:600;color:var(--brand-ink);margin-bottom:8px;display:block}
+.lp-sec h2{font-size:clamp(28px,5.5vw,42px);font-weight:700;line-height:1.35;letter-spacing:-.8px;margin-bottom:10px}
+.lp-sec .lead{color:var(--ink2);max-width:560px;margin:0 0 28px;font-size:16px;line-height:1.9}
+.lp-feat{display:grid;gap:12px;grid-template-columns:1fr}
+.fcd{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:22px;transition:transform .3s var(--ease),box-shadow .3s}
+.fcd:hover{transform:translateY(-5px);box-shadow:var(--sh2)}
+.fcd .fi{width:50px;height:50px;border-radius:17px;display:grid;place-items:center;margin-bottom:14px;background:var(--fb);color:var(--fc)}
+.fcd b{display:block;font-size:17px;font-weight:600;margin-bottom:4px}
+.fcd p{margin:0;color:var(--ink2);font-size:14px;line-height:1.85}
+.lp-courses{display:grid;gap:12px;grid-template-columns:1fr}
+.lp-tl{display:grid;gap:0;max-width:640px}
+.tlr{display:flex;gap:16px;align-items:stretch}
+.tlr .dot{display:flex;flex-direction:column;align-items:center;flex:none}
+.tlr .dot i{width:16px;height:16px;border-radius:50%;background:var(--surface);border:4px solid var(--c,var(--brand));margin-top:18px;flex:none}
+.tlr .dot u{flex:1;width:2px;background:var(--line);text-decoration:none}
+.tlr:last-child .dot u{display:none}
+.tlr .bx{flex:1;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:13px 16px;margin:6px 0}
+.lp-steps{display:grid;gap:12px;grid-template-columns:1fr;counter-reset:s}
+.stp{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:24px 22px;overflow:hidden}
+.stp::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-end:16px;top:-6px;font-size:96px;font-weight:700;color:var(--brand-soft);line-height:1}
+.stp b{position:relative;display:block;font-size:17px;font-weight:600;margin-bottom:6px}
+.stp p{position:relative;margin:0;color:var(--ink2);font-size:14px;line-height:1.85}
+.lp-band{margin:70px 0 0;border-radius:34px;padding:38px 24px;background:linear-gradient(135deg,var(--dark1),var(--dark2));color:#fff;text-align:center;position:relative;overflow:hidden}
+.lp-band::before{content:"";position:absolute;inset:-80px;background:radial-gradient(360px 240px at 85% 0%,rgba(255,91,46,.5),transparent 62%),radial-gradient(300px 220px at 10% 100%,rgba(91,75,230,.4),transparent 60%);animation:drift 11s ease-in-out infinite}
+.lp-band>*{position:relative}
+.lp-band h2{font-size:clamp(28px,6vw,44px);font-weight:700;margin-bottom:10px;line-height:1.35}
+.lp-band p{color:#C5CAD8;margin:0 auto 22px;max-width:480px}
+.lp-band .btn{width:auto;display:inline-flex;padding:0 34px;margin:0;height:54px}
+.lp-foot{padding:34px 0 44px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+
+/* ---------- admin ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px 8px;text-align:center;box-shadow:var(--sh)}
+.stat b{display:block;font-size:24px;font-weight:700;line-height:1.2}
+.stat span{font-size:12px;color:var(--mute)}
+.adm-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.adm-tabs::-webkit-scrollbar{display:none}
+.adm-tabs a{flex:none;font-size:13px;font-weight:500;padding:8px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink2);transition:all .2s}
+.adm-tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.adm-panel{grid-column:1/-1;width:100%;max-width:940px;margin-inline:auto}
+.adm-panel>.card.full{max-width:650px;margin-inline:0 auto}
+.adm-panel .adm-tabs{scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14px);mask-image:linear-gradient(to right,transparent 0,#000 14px)}
+.adm-panel .adm-tabs a{scroll-snap-align:start}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:right;font-size:11.5px;color:var(--mute);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.tbl td{padding:11px 10px;border-bottom:1px solid var(--line2);font-weight:500;vertical-align:middle}
+.tbl td.num{text-align:center}
+.tbl-stu th:nth-child(2),.tbl-stu th:nth-child(3),.tbl-stu th:nth-child(4){text-align:center}
+.tbl-res th:nth-child(3),.tbl-res th:nth-child(4),.tbl-res th:nth-child(5),.tbl-res th:nth-child(6){text-align:center}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .mini{display:block;font-size:11.5px;color:var(--mute);font-weight:400;margin-top:2px}
+.card>.tbl,.card>.adm-f,.card>.t2,.card>.empty{margin-inline:0}
+#adm-stu-tbl,.card>.tbl{margin:0 8px 8px;width:calc(100% - 16px)}
+.chp{display:flex;gap:9px;align-items:center;margin:0 14px 6px;min-height:34px}
+.chp input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-family:inherit;font-size:13.5px;color:var(--ink);background:var(--surface2)}
+.chp input:focus{outline:none;border-color:var(--brand)}
+.chp .del,.chp .add{min-height:34px;min-width:54px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center}
+.del{background:var(--danger-soft);color:var(--danger);border:0;border-radius:11px;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;flex:none}
+.add{background:var(--mint-soft);color:var(--mint);border:0;border-radius:11px;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;flex:none}
+.card>.adm-f{padding:0 18px 4px}
+form.card{padding:16px 18px 6px}
+form.card>.t2{margin-bottom:12px}
+.adm-f{display:grid;gap:10px}
+.adm-f label{font-size:12.5px;font-weight:500;color:var(--ink2)}
+.adm-f input,.adm-f select,.adm-f textarea{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:14px;color:var(--ink);background:var(--surface2);width:100%}
+.adm-f input:focus,.adm-f select:focus{outline:none;border-color:var(--brand)}
+.opts{display:grid;gap:8px}
+.opt-r{display:flex;align-items:center;gap:8px;font-size:13px}
+.opt-r input[type=radio]{width:auto;flex:none;accent-color:var(--brand)}
+.card.full>.row:has(+ .tbl),.card.full>.row:has(+ .chp){border-top:0}
+.card.full>.row+.chp{margin-top:4px}
+.card.full>.chp+.chp{margin-top:0}
+@media(max-width:560px){
+  .adm-panel{padding-inline:3px}
+  .adm-panel>.card.full{margin-bottom:14px}
+  .chp{flex-wrap:wrap;row-gap:8px;margin-bottom:12px}
+  .chp input{flex:1 1 100%;max-width:100%;font-size:14px;padding:10px 12px}
+  .chp .del,.chp .add{min-height:44px;min-width:66px;padding:0 16px}
+  .chp-add{gap:8px}
+  .chp-add input,.chp-add .add{flex:1 1 100%;width:100%}
+  .chp-add .add{min-height:46px}
+  .adm-panel .tbl th,.adm-panel .tbl td{padding:10px 5px}
+  .adm-panel .tbl{font-size:12.5px}
+  .adm-panel>.card.full:has(>.tbl){overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .adm-panel>.card.full>.tbl,.adm-panel>.card.full>#adm-stu-tbl{width:100%;margin-inline:0}
+  .tbl-stu th:nth-child(4),.tbl-stu td:nth-child(4){display:none}
+  .tbl-res th:nth-child(5),.tbl-res td:nth-child(5){display:none}
+  .tbl-acc td:last-child{white-space:normal!important}
+  .tbl-acc td:last-child .add,.tbl-acc td:last-child .del{margin:2px 0}
+}
+
+/* ---------- book viewer ---------- */
+.bv{position:fixed;inset:0;z-index:140;display:none;flex-direction:column;background:var(--bg)}
+.bv.on{display:flex}
+.bv-bar{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--surface);border-bottom:1px solid var(--line);flex:none}
+.bv-bar b{flex:1;min-width:0;font-size:13.5px;font-weight:600;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bv-x{width:40px;height:40px;border-radius:13px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.bv-ext{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:8px 12px;text-decoration:none;flex:none}
+.bv-body{flex:1;min-height:0;position:relative;background:#0b0d12}
+.bv-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* لوحة كتاب الفصل داخل المنصة */
+.pl-meta{font-size:12.5px;color:var(--ink2);padding:2px 0 10px}
+.pl-warn{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--danger-soft);color:var(--danger);font-size:12.5px;font-weight:600;line-height:1.7}
+.pl-ok{margin:10px 0 0;font-size:12.5px;color:var(--mint);font-weight:600}
+.pl-today{margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--surface2);border:1px solid var(--line);display:grid;gap:3px}
+.pl-today b{font-size:13px}
+.pl-today span{font-size:12.5px;color:var(--ink2)}
+.pls{display:grid;gap:12px}
+.cp{position:fixed;top:0;bottom:0;left:0;height:100vh;height:100dvh;z-index:130;width:min(470px,100%);display:none;flex-direction:column;background:var(--surface);border-right:1px solid var(--line);box-shadow:0 0 40px rgba(0,0,0,.18)}
+.cp.on{display:flex}
+.cp-bar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);flex:none;background:var(--surface2)}
+.cp-bar .cp-t2{flex:1;min-width:0}
+.cp-bar b{display:block;font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp-bar small{display:block;font-size:11px;color:var(--ink2);margin-top:1px}
+.cp-x{width:40px;height:40px;border-radius:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.cp-pdf{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 12px;cursor:pointer;flex:none;font-family:inherit}
+.cp-b{flex:1;min-height:0;overflow:auto;padding:16px 18px 80px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.cp-b.cp-b-pdf{padding:0;overflow:hidden}
+.cp-pdframe{display:block;width:100%;height:100%;min-height:60vh;border:0;background:#fff}
+.cp-txt{font-size:16.5px;line-height:2.05;color:var(--ink);text-align:start}
+.cp-txt p{margin:0 0 16px}
+.cp-txt h4{margin:26px 0 12px;font-size:15px;font-weight:700;color:var(--ink);line-height:1.8;border-inline-start:3px solid var(--brand);padding-inline-start:10px}
+.cp-txt h4:first-child{margin-top:4px}
+.cp-txt ul{margin:0 0 16px;padding-inline-start:20px}
+.cp-txt li{margin:0 0 9px;line-height:1.95}
+.cp-pages{display:grid;gap:10px}
+.cp-pg{display:block;position:relative;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.cp-pages img{display:block;width:100%;height:auto;border-radius:10px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06),0 8px 20px -16px rgba(0,0,0,.5)}
+.cp-pgn{position:absolute;inset-inline-end:8px;top:8px;min-width:22px;height:22px;border-radius:999px;background:rgba(17,24,39,.62);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.readbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 18px 4px}
+.readbtns .btn{margin:0;height:46px;font-size:14px}
+.sumcard{overflow:visible}
+.sum-body{padding:8px 20px 24px}
+.sum-body p{margin:0 0 18px;font-size:16.5px;line-height:2.2;color:var(--ink);text-align:start;letter-spacing:.1px}
+.sum-body p:last-child{margin-bottom:0}
+.sum-body .cp-msg{padding:0}
+.cp-empty{margin:26px 4px;font-size:14px;color:var(--ink2);line-height:1.9}
+.cp-msg{padding:18px 6px;display:grid;gap:2px}
+.cp-msg b{font-size:15.5px;color:var(--ink)}
+.cp-msg p{margin:6px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.9}
+.cp-msg .btn{width:100%}
+@media(max-width:600px){
+  .cp-bar{flex-wrap:wrap}
+  .cp-bar .cp-t2{order:2;flex:1 1 120px}
+  .cp-x{order:1}
+  .cp-bar b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cp-pdf{order:3;flex:1 0 100%;justify-content:center;margin-top:8px}
+}
+@media(min-width:900px){
+  body.cp-on .main{margin-left:470px}
+  .cp-txt{font-size:15.5px;line-height:1.95}
+}
+body.bv-lock{overflow:hidden}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));inset-inline:16px;max-width:420px;margin-inline:auto;background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 20px;font-size:14px;font-weight:500;text-align:center;z-index:120;opacity:0;transform:translateY(12px) scale(.97);transition:.3s var(--ease);pointer-events:none;box-shadow:var(--sh2)}
+.toast.on{opacity:1;transform:none}
+
+/* ---------- breakpoints ---------- */
+@media(min-width:640px){
+  .bgrid{grid-template-columns:1fr 1fr}
+  .lp-feat{grid-template-columns:1fr 1fr}
+  .lp-courses{grid-template-columns:1fr 1fr}
+  .lp-steps{grid-template-columns:repeat(3,1fr)}
+  .lp-nav{display:flex}
+  .avgrid{grid-template-columns:repeat(6,1fr)}
+}
+@media(min-width:900px){
+  .lp-hero{grid-template-columns:1.1fr .9fr;padding-block:54px 36px}
+  .lp-feat{grid-template-columns:repeat(4,1fr)}
+  .lp-courses{grid-template-columns:repeat(3,1fr)}
+  .lp-band{padding:56px 40px}
+  .authp{grid-template-columns:1.05fr 1fr}
+  .auth-side{display:flex;position:sticky;top:0;height:100vh;align-items:center;padding:48px;background:linear-gradient(135deg,var(--dark1),var(--dark2));color:#fff;overflow:hidden}
+  .auth-side::before{content:"";position:absolute;inset:-80px;background:radial-gradient(380px 260px at 90% 0%,rgba(255,91,46,.5),transparent 62%),radial-gradient(320px 240px at 0% 100%,rgba(91,75,230,.4),transparent 60%);animation:drift 11s ease-in-out infinite}
+  .auth-side .as-in{position:relative;max-width:440px}
+  .auth-side h2{font-size:42px;line-height:1.35;font-weight:700;letter-spacing:-1px;margin:22px 0 14px}
+  .auth-side p{color:#C5CAD8;font-size:16px;line-height:1.9;margin:0 0 28px}
+  .auth-side .avpile .ava{box-shadow:0 0 0 3px var(--dark1)}
+  .auth-main{padding:40px}
+}
+@media(min-width:1000px){
+  body{padding-bottom:0}
+  .bnav{display:none}
+  .side{display:flex;flex-direction:column;position:fixed;inset-block:0;inset-inline-start:0;width:252px;padding:22px 16px;background:var(--surface);border-inline-end:1px solid var(--line);z-index:45}
+  .side .brand{padding:0 8px 22px}
+  .sidenav{display:flex;flex-direction:column;gap:4px}
+  .sidenav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;font-size:14.5px;font-weight:500;color:var(--ink2);transition:all .25s var(--ease)}
+  .sidenav a i{line-height:0;font-style:normal}
+  .sidenav a:hover{background:var(--surface2);color:var(--ink);transform:translateX(-3px)}
+  .sidenav a.on{background:var(--brand-soft);color:var(--brand-ink);font-weight:600}
+  .sidenav a.on i{color:var(--brand)}
+  .sidecard{margin-top:auto;display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:var(--surface2);border:1px solid var(--line2);transition:border-color .2s}
+  .sidecard:hover{border-color:var(--brand)}
+  .sidecard b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+  .sidecard small{font-size:12px;color:var(--mute)}
+  .main{margin-inline-start:252px}
+  .top{padding:12px 30px;justify-content:flex-end}
+  .top .brand,.top .sp{display:none}
+  .wrap{max-width:1080px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;padding:26px 30px 36px}
+  .wrap>*{margin-bottom:0}
+  .wrap>.card,.wrap>.hero2,.wrap>.tiles,.wrap>.greet,.wrap>h1,.wrap>.sub{margin-bottom:0}
+  .wrap>h1,.wrap>.sub,.wrap>.hero2,.wrap>.tiles,.wrap>.greet,.wrap>.banner,.wrap>.btn,.wrap>.msg,.wrap>.stats,.wrap>.qr,.wrap>.weekstrip,.wrap>.sec-t,.wrap>.hs,.wrap>.cbanner,.wrap>.bgrid,.wrap>.nav-pn,.wrap>.adm-tabs,.wrap>.chathead,.wrap>#qbox{grid-column:1/-1}
+  .wrap>.card:only-of-type{grid-column:1/-1}
+  .bgrid{grid-template-columns:repeat(3,1fr)}
+  .chatbar{inset-inline-start:calc(252px + 24px);inset-inline-end:24px;bottom:22px;max-width:760px;margin-inline:auto}
+  .chatpad{padding-bottom:100px!important}
+  .toast{bottom:34px}
+  .hero2{padding:30px}
+  .hero2 h2{font-size:26px}
+  .h2-r b{font-size:56px}
+  #qbox{max-width:720px;margin-inline:auto;width:100%}
+}
+@media(min-width:1400px){.wrap{max-width:1240px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+.lp-hero>*{animation:rise .7s var(--ease) both}
+.lp-hero>div:nth-of-type(1){animation-delay:.05s}.lp-hero>.lp-stack{animation-delay:.2s}
+@media(min-width:900px){.auth-main>.brand{display:none}.backlink{margin-bottom:26px}}
+@media(max-width:520px){.lp-top{padding:10px 12px;gap:6px}.lp-top .brand .bn small{display:none}.lp-top .btn{padding:0 14px}.lp-c2{inset-inline-start:10px}.lp-c4{display:none}}
+.lp-hero{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.lp-hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.lp-c4 span{display:inline-flex;align-items:center;gap:6px}
+.lp-h1,.lp-p{overflow-wrap:anywhere}
+@media(max-width:480px){.top .bn small{display:none}.lp-stack{min-height:340px}}
+
+.auth-main{min-width:0}
+@media(min-width:900px){.authp{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.hl::after{height:.2em;bottom:.12em;opacity:.8}
+.lp-blob{opacity:.2!important}
+
+/* شريط تحذير السيرفر */
+.srvbar{position:sticky;top:0;z-index:60;display:flex;flex-direction:column;gap:2px;background:#FDECEC;border-bottom:1px solid #F3C9C9;color:#8E2F2F;padding:9px 14px;font-size:11px;font-weight:800;line-height:1.7}
+.srvbar b{font-size:12px;color:#7A1F1F}
+.srvbar span{font-weight:700;color:#9A4A4A}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ================= البيانات ================= */
+/* مجلد الكتب على Google Drive. لو عندك رابط لكل كتاب لوحده حطه في BOOK_LINKS تحت */
+const BOOKS_FOLDER = "https://drive.google.com/drive/folders/1-k8Dzhjmkls-hsegjLKB6pMwJ4nSf80W?usp=sharing";
+const BOOK_LINKS = {
+  mobile:"https://drive.google.com/file/d/1FIjy1pOKLbG2DRgYdLX6D2ozNLKGFDgG/view",
+  elearn:"https://drive.google.com/file/d/1ExcYeZweSuFU9NfBNBRAllQaIsLeAQkO/view",
+  psych: "https://drive.google.com/file/d/1kcgVRc-tDLx3ZnP63_219n3XApKFojCZ/view",
+  group: "https://drive.google.com/file/d/1USMiMeBhfnaqAAQm1twbKtsDdfucU_CV/view",
+  ld:    "https://drive.google.com/file/d/1CMSRZGgqjxL4jLYLNCN5xsaG-vOtMLPn/view",
+  media: "https://drive.google.com/file/d/1uXS-h-Pa9LQGscrmllmFJEjtCh7RLHEU/view",
+  smart: "https://drive.google.com/file/d/1bcgS5sxh8H9k6PF8cGs38ndSlteDbJSy/view"
+};
+const BOOK_FILE = {
+  mobile:"1FIjy1pOKLbG2DRgYdLX6D2ozNLKGFDgG",
+  elearn:"1ExcYeZweSuFU9NfBNBRAllQaIsLeAQkO",
+  psych: "1kcgVRc-tDLx3ZnP63_219n3XApKFojCZ",
+  group: "1USMiMeBhfnaqAAQm1twbKtsDdfucU_CV",
+  ld:    "1CMSRZGgqjxL4jLYLNCN5xsaG-vOtMLPn",
+  media: "1uXS-h-Pa9LQGscrmllmFJEjtCh7RLHEU",
+  smart: "1bcgS5sxh8H9k6PF8cGs38ndSlteDbJSy"
+};
+const bookUrl = id => BOOK_LINKS[id] || BOOKS_FOLDER;
+const bookPreview = id => BOOK_FILE[id] ? "https://drive.google.com/file/d/"+BOOK_FILE[id]+"/preview" : "";
+function chapterPanel(){
+  return `<aside class="cp" id="cp" aria-hidden="true" aria-label="كتاب الفصل">
+    <div class="cp-bar"><button class="cp-x" data-act="textclose" aria-label="إغلاق كتاب الفصل">${I("x",18)}</button>
+      <span class="cp-t2"><b id="cp-t">كتاب الفصل</b><small id="cp-s"></small></span>
+      <button class="cp-pdf" data-act="bookopen" id="cp-pdf">${I("ext",14)} الكتاب الأصلي (PDF)</button></div>
+    <div class="cp-b" id="cp-b"></div>
+  </aside>`;
+}
+const TEXT_CACHE = {};
+/* صفحات الكتاب المرسومة كصور: course#chapter -> عدد الصفحات */
+const PAGE_COUNT = {};
+/* ملف كل فصل على Drive — بيتعرض جوه المنصة بالـ preview */
+const CHAPTER_FILE = {
+  "mobile#0": "1-cUMolepm6junFqp257lLYJvr5-goH--",
+  "mobile#1": "11n6LkTaYFaC3JFVYpIWrP2aC0LmMrlFA",
+  "mobile#2": "1qiwfqVgH_vK1oNBl7aEaB7N6LCVPvIrG",
+  "mobile#3": "1SqmY2YaSRhzH8k7YcR8Cp8ei68JhMI-w",
+  "mobile#4": "1a0uokLHSGJm-Hd6qNj-RDKjx5fX4puDh",
+  "elearn#0": "12QiGAU50kIeqHIWw9G9CdO6VEpAhr117",
+  "elearn#1": "1CXg_RU-65vzyO_IpD-Cs8jqxhY9pGpd0",
+  "elearn#2": "1R9t__1jvkzIzr7sg_RFH_0x4EQ2a_mrK",
+  "elearn#3": "1EKqvNNWD_0n2gcA45PB2Nc1rzBmu5XgC",
+  "elearn#4": "1J7hBejSGdljzGxq2nX6LdJaSEGaqtDrV",
+  "elearn#5": "1RLZFVTemJsE6cerP6jwsKP_KR1gVT2wN",
+  "elearn#6": "1O5w0DGNC78cnFNbyK3hKZKWOOm8jjVCT",
+  "elearn#7": "1aMV29Oc817LG-XWj-dCKNwUcpPvfFg99",
+  "elearn#8": "1TER0jteZq9E32yPv9QGKPOiqgQlquwu_",
+  "elearn#9": "1XP73u2L3dQYbcD6F49XwoXYlt0tEZ9V5",
+  "media#0": "1x0H1X1fm1f3yfEAvqO9z1UQ1iqycmoe6",
+  "media#1": "1f5ikLGMX94uURj1PI3oGZEW-UkvqjrI4",
+  "media#2": "11oVxoBzzlyrgtanYLDeD7lFQvqNFQzUp",
+  "media#3": "1ioDFlWHL32flmHPb0HWvZa8Ae3N8peDG",
+  "smart#0": "1_AJiPPLKnGFJ6oyB0GaFhwLZ_piUwowZ",
+  "smart#1": "16NLLghYo6E-5KbYpSMGuXZ0SXp2u36nm",
+  "smart#2": "103odBJuNCZFIp2HoTBAbiOBwPF2jyo47",
+  "smart#3": "1Oe3flRRlJXxEI_m0tHLAVykqtwoH2L1h",
+  "smart#4": "1MzYzLOpYXchCNkL4fpYWbpbFR5SMo_Cn",
+  "smart#5": "1h1VeOJBisyAW9U0Bd9Ul3JqMP9nIczeI",
+  "smart#6": "1HwQD6I6PDL9JhxCIx1RLUn59lheOcowu",
+  "smart#7": "1GLf4Um44ZL-UP5yE0sVUt-H8SOvYNvIu",
+  "group#0": "1TmqPnA6IZGqtBcF2cRLg5BHPUlXnKXYM",
+  "group#1": "1Y-Y4tPIwXCv0Hg4lbYYF0kl6qjdxGSRT",
+  "group#2": "1Z7fENV3wbBcOD_BW7xRZFqw6Nu3XLiAr",
+  "group#3": "17sfz_RCFnhhtWLsOWAp5v0IjQwYwAA8q",
+  "group#4": "1IkwNAuNRjeM02vKi6kAt-sKhX2ZiHOji",
+  "ld#0": "1h9pSGmP2gplI7QBYE9708SoLWQoOmrwy",
+  "ld#1": "1ZMADplvJebpqzFyjpIuVzfB8Et80zFVr",
+  "ld#2": "1HGGLhjGUuFgVrPwBPQTIJnV8Wox-_npP",
+  "ld#3": "1kj1KD_8xAFDUV2DXEe-fi2yYkzGuKWTt",
+  "ld#4": "1OeAAsHCH6KXm5aNMXUWieWzUlPO9VzUo",
+  "psych#0": "1F82K6S5C8s99kg-L1Iq9VARYqfQP39rQ",
+  "psych#1": "1pYjSw3q9jdRQmDzWAs6nyY7sDhIiMnkc",
+  "psych#2": "113-KjNBnFXrx92_31LspmBtFRB8BXoYT",
+  "psych#3": "1oxtoG4VNGzcZqZq9VAtzJPDnmjzR_cP6",
+  "psych#4": "1iFMegMgQ5IoMi8W5KhTgDomehnCzRp-D",
+  "psych#5": "1ZoU7ggzBvWD8TqidFdIFKE0pmJO-YX_x"
+};
+const chapterPreview = key => CHAPTER_FILE[key] ? "https://drive.google.com/file/d/" + CHAPTER_FILE[key] + "/preview" : "";
+const pageSrc = (id,i,n) => "pages/" + id + "/" + i + "/" + String(n).padStart(2,"0") + ".webp";
+function pagesHtml(id, i, n){
+  let out = `<div class="cp-pages">`;
+  for(let k=1;k<=n;k++){ const u=pageSrc(id,i,k);
+    out += `<a class="cp-pg" href="${u}" target="_blank" rel="noopener" aria-label="صفحة ${k} من ${n} - افتح بالحجم الكامل"><img loading="${k<=2?"eager":"lazy"}" decoding="async" src="${u}" alt="صفحة ${k} من ${n}"><span class="cp-pgn">${k}</span></a>`; }
+  return out + `</div>`;
+}
+function textHtml(t){
+  const BUL = /^[\u25cf\u2022\u00b7\-\u2013\u2014]\s*/;
+  const raw = String(t).replace(/\r/g,"").split("\n").map(l=>l.replace(/[ \t]+$/,""));
+  const out = [], buf = [];
+  const flush = () => { if(buf.length){ out.push(`<p>${esc(buf.join(" ").replace(/\s{2,}/g," ").trim())}</p>`); buf.length = 0; } };
+  for(let i=0;i<raw.length;i++){
+    const tr = raw[i].trim();
+    if(!tr){ flush(); continue; }
+    if(BUL.test(tr)){
+      flush();
+      const items = [];
+      let j = i;
+      while(j < raw.length){
+        const s2 = raw[j].trim();
+        if(!s2){ let k=j+1; while(k<raw.length && !raw[k].trim()) k++; if(k<raw.length && BUL.test(raw[k].trim())){ j=k; continue; } break; }
+        if(!BUL.test(s2)) break;
+        items.push(s2.replace(BUL,""));
+        j++;
+      }
+      out.push(`<ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`);
+      i = j-1;
+      continue;
+    }
+    const next = (raw[i+1]||"").trim();
+    const prevBlank = i===0 || !raw[i-1].trim();
+    const short = tr.length <= 60;
+    const noEnd = !/[.:؟!،,؛]$/.test(tr);
+    const stop = !next || BUL.test(next) || /^\d+[.)]/.test(next);
+    if(short && noEnd && (prevBlank || stop)){
+      flush();
+      out.push(`<h4>${esc(tr)}</h4>`);
+      continue;
+    }
+    buf.push(tr);
+  }
+  flush();
+  return out.join("");
+}
+async function openChapterText(id, i){
+  const c = course(id); if(!c) return;
+  const p = document.getElementById("cp"); if(!p) return;
+  const ch = (i===undefined||i===null||i==="") ? null : Number(i);
+  p.dataset.id = id; p.dataset.i = (ch===null?"":String(ch));
+  const pdf = document.getElementById("cp-pdf");
+  if(pdf){ pdf.dataset.id = id; pdf.dataset.i = (ch===null?"":String(ch)); }
+  document.getElementById("cp-t").textContent = (ch!==null && c.chapters[ch]) ? c.chapters[ch] : c.name;
+  document.getElementById("cp-s").textContent = esc(c.short) + (ch!==null ? " · الفصل " + (ch+1) : "");
+  p.classList.add("on"); p.setAttribute("aria-hidden","false");
+  document.body.classList.add("cp-on");
+  const body = document.getElementById("cp-b");
+  const pdfBtn = `<button class="btn ghost" data-act="bookopen" data-id="${id}" data-i="${ch===null?"":ch}" style="margin:14px 0 8px">${I("ext",15)} افتح الكتاب الأصلي (PDF)</button>`;
+  const backBtn = `<button class="btn ghost" data-act="textclose">رجوع للأسئلة</button>`;
+  if(ch===null || !c.chapters[ch]){
+    body.innerHTML = `<div class="cp-msg"><b>افتح الفصل من صفحته</b><p>تقدر تقرا نص الفصل هنا، أو تفتح الكتاب الأصلي من الزرار اللي فوق.</p>${pdfBtn}${backBtn}</div>`;
+    return;
+  }
+  const key = id + "#" + ch;
+  const fileId = CHAPTER_FILE[key] || "";
+  if(fileId){
+    body.innerHTML = `<iframe class="cp-pdframe" src="https://drive.google.com/file/d/${fileId}/preview" title="كتاب الفصل" allow="autoplay" referrerpolicy="no-referrer" loading="eager"></iframe>`;
+    body.classList.add("cp-b-pdf"); body.scrollTop = 0; return;
+  }
+  body.classList.remove("cp-b-pdf");
+  const pagesN1 = PAGE_COUNT[key] || 0;
+  if(pagesN1){ body.innerHTML = pagesHtml(id, ch, pagesN1); body.scrollTop = 0; return; }
+  if(TEXT_CACHE[key]){ body.innerHTML = `<div class="cp-txt">${TEXT_CACHE[key]}</div>`; body.scrollTop = 0; return; }
+  body.innerHTML = `<p class="cp-empty">بنجيب نص الفصل…</p>`;
+  let j = null;
+  try{ j = await api("chapter.text", {courseId:id, idx:ch}); }catch(e){ j = null; }
+  const cur = document.getElementById("cp");
+  if(!cur || cur.dataset.id !== id || cur.dataset.i !== String(ch)) return;
+  const txt = j && (j.text || (j.data && j.data.text));
+  const pagesN0 = PAGE_COUNT[key] || 0;
+  if(pagesN0){
+    body.innerHTML = pagesHtml(id, ch, pagesN0);
+    body.scrollTop = 0;
+    return;
+  }
+  if(!txt){
+    const why = (j && j.error === "no_text") ? "الفصل ده لسه مفيش له نص محفوظ في قاعدة البيانات."
+      : (j && j.error === "network") ? "معرفناش نوصل للسيرفر عشان نجيب النص."
+      : (j && j.error) ? "السيرفر رد بـ " + String(j.error) + "."
+      : "مفيش رد واضح من السيرفر.";
+    body.innerHTML = `<div class="cp-msg"><b>مش قادرين نعرض نص الفصل ده</b><p>${esc(why)}<br>تقدر تقرا الكتاب الأصلي (PDF) في نفس اللوحة، أو ترجع للأسئلة.</p>${pdfBtn}${backBtn}</div>`;
+    return;
+  }
+  TEXT_CACHE[key] = textHtml(txt);
+  body.innerHTML = `<div class="cp-txt">${TEXT_CACHE[key]}</div>`;
+  body.scrollTop = 0;
+}
+function closeChapterText(){
+  const p = document.getElementById("cp"); if(!p) return;
+  p.classList.remove("on"); p.setAttribute("aria-hidden","true");
+  document.body.classList.remove("cp-on");
+}
+function bookViewer(){
+  return `<div class="bv" id="bv" aria-hidden="true">
+    <div class="bv-bar"><button class="bv-x" data-act="bookclose" aria-label="إغلاق الكتاب">${I("x",18)}</button>
+      <b id="bv-t">الكتاب</b>
+      <a class="bv-ext" id="bv-ext" href="#" target="_blank" rel="noopener">${I("ext",15)} تاب جديد</a></div>
+    <div class="bv-body"><iframe id="bv-f" title="الكتاب" allow="autoplay" referrerpolicy="no-referrer"></iframe></div>
+  </div>`;
+}
+function openBook(id, i){
+  const c = course(id); if(!c) return;
+  const v = document.getElementById("bv"); if(!v) return;
+  const ch = (i===undefined || i===null || i==="") ? null : Number(i);
+  document.getElementById("bv-t").textContent = (ch!==null && c.chapters[ch]) ? (c.chapters[ch] + " · " + c.short) : c.name;
+  document.getElementById("bv-ext").href = bookUrl(id);
+  const f = document.getElementById("bv-f");
+  const src = bookPreview(id);
+  if(f && src && f.getAttribute("src") !== src) f.src = src;
+  v.classList.add("on"); v.setAttribute("aria-hidden","false");
+  document.body.classList.add("bv-lock");
+}
+function closeBook(){
+  const v = document.getElementById("bv"); if(!v) return;
+  v.classList.remove("on"); v.setAttribute("aria-hidden","true");
+  const f = document.getElementById("bv-f"); if(f) f.src = "about:blank";
+  document.body.classList.remove("bv-lock");
+}
+
+const COURSES = [
+ {id:"mobile", name:"تصميم وتطوير تطبيقات الهواتف", short:"تطبيقات الهواتف", color:"#0B3B63",
+  chapters:["مدخل إلى تصميم وتطوير تطبيقات الهواتف","تصميم تجربة المستخدم وواجهات التطبيقات","تصميم النماذج الأولية بـ Figma","أساسيات Dart وإطار Flutter","بناء واجهات Flutter التفاعلية"]},
+ {id:"media", name:"الوسائط الثقافية للأطفال", short:"الوسائط الثقافية", color:"#0F766E",
+  chapters:["الوسائط الثقافية في العصر الرقمي","أنواع الوسائط الثقافية الرقمية","معايير إنتاج وتوظيف الوسائط","أدوار المعلم في ضوء التحديات"]},
+ {id:"smart", name:"تصميم بيئات التعلم الذكية", short:"بيئات التعلم الذكية", color:"#0E4E6B",
+  chapters:["مدخل إلى بيئات التعلم الذكية","مكونات وخصائص بيئات التعلم الذكية","التصميم التعليمي لبيئات التعلم الذكية","الذكاء الاصطناعي التوليدي في التصميم","روبوتات المحادثة التعليمية","التعلم التكيفي والتعلم الشخصي الذكي","إنتاج موارد التعليم","الأمن والخصوصية والأخلاقيات"]},
+ {id:"elearn", name:"التعليم الإلكتروني", short:"التعليم الإلكتروني", color:"#5B4BE6",
+  chapters:["مدخل إلى التعلم الإلكتروني والنقال","أنماط ونماذج التعلم الإلكتروني","تصميم التعلم الإلكتروني","إنتاج المحتوى التعليمي الرقمي","التفاعل في بيئات التعلم الإلكتروني","التقويم الإلكتروني والتغذية الراجعة","التعلم النقال وخصائصه","تطبيقات الهواتف والأجهزة اللوحية","تصميم الأنشطة التعليمية النقالة","الأمن الرقمي والأخلاقيات"]},
+ {id:"ld", name:"صعوبات التعلم للأطفال", short:"صعوبات التعلم", color:"#C2410C",
+  chapters:["مقدمة إلى اضطرابات التعلم المحدد","المؤشرات الدالة قبل المدرسة","الاضطراب لدى أطفال المرحلة الابتدائية","تشخيص الأطفال ذوي الاضطراب","أساليب التدخل النفسي"]},
+ {id:"psych", name:"الصحة النفسية", short:"الصحة النفسية", color:"#D6455F",
+  chapters:["مدخل إلى الصحة النفسية","الاحتياجات النفسية الأساسية للأطفال","العوامل النفسية المؤثرة في الصحة النفسية","المشكلات النفسية والسلوكية الشائعة","ميكانيزمات الدفاع في مرحلة الطفولة","الصحة النفسية للأطفال في العصر الرقمي"]},
+ {id:"group", name:"ديناميات الجماعة", short:"ديناميات الجماعة", color:"#B45309",
+  chapters:["الأسس النظرية والمنهجية لديناميات الجماعة","البناء الداخلي للجماعة والعمليات الاجتماعية","القيادة والأدوار والعلاقات بين الجماعات","قياس ديناميات الجماعة والتطبيقات التربوية","ديناميات الجماعة لذوي الاحتياجات الخاصة"]}
+];
+let TOTAL_CH = COURSES.reduce((a,c)=>a+c.chapters.length,0);
+
+/* جدول الفاينل الرسمي — ديسمبر 2026 / يناير 2027 */
+const EXAMS = [
+ {course:"mobile", date:"2026-12-24", wd:"الخميس", label:"24 ديسمبر"},
+ {course:"media",  date:"2026-12-28", wd:"الاثنين", label:"28 ديسمبر"},
+ {course:"smart",  date:"2026-12-31", wd:"الخميس", label:"31 ديسمبر"},
+ {course:"elearn", date:"2027-01-04", wd:"الاثنين", label:"4 يناير"},
+ {course:"ld",     date:"2027-01-10", wd:"الأحد",   label:"10 يناير"},
+ {course:"psych",  date:"2027-01-13", wd:"الأربعاء", label:"13 يناير"},
+ {course:"group",  date:"2027-01-17", wd:"الأحد",   label:"17 يناير"}
+];
+
+/* أسئلة تجريبية — الإجابة الصح بتتخلط تلقائي في كل مرة. استبدلها بأسئلة الكتب الحقيقية (a = رقم الإجابة الصح في المصفوفة o) */
+const QUESTIONS = {
+ mobile:[{q:"إيه الأداة اللي بنعمل بيها النماذج الأولية في الكتاب؟",o:["Figma","Excel","Photoshop","Word"],a:0},
+         {q:"إطار العمل المستخدم لبناء واجهات التطبيقات هو؟",o:["Flutter","Django","Laravel","Spring"],a:0},
+         {q:"لغة البرمجة اللي بيستخدمها Flutter هي؟",o:["Dart","Python","PHP","C#"],a:0}],
+ media:[{q:"الوسائط الثقافية للأطفال بتهدف أساسًا لـ؟",o:["بناء الهوية والانتماء","حفظ الجداول","تدريب الحساب","تسريع القراءة"],a:0},
+        {q:"من معايير إنتاج الوسائط الثقافية؟",o:["مناسبة المرحلة العمرية","طول المادة","عدد الصفحات","سعر الإنتاج"],a:0},
+        {q:"دور المعلم مع الوسائط الثقافية هو؟",o:["موظّف وناقد وميسّر","مشاهد فقط","مصمم جرافيك","مشرف إداري"],a:0}],
+ smart:[{q:"روبوتات المحادثة التعليمية بتعتمد على؟",o:["معالجة اللغة الطبيعية","قواعد بيانات ثابتة","البريد الإلكتروني","الشبكات العصبية فقط"],a:0},
+        {q:"التعلم التكيفي معناه؟",o:["محتوى بيتغير حسب مستوى الطالب","نفس المحتوى للكل","تعلم بدون معلم","تعلم بالصوت فقط"],a:0},
+        {q:"من مخاطر بيئات التعلم الذكية اللي لازم تتحط في الحسبان؟",o:["الخصوصية والأخلاقيات","سرعة الإنترنت","حجم الشاشة","لون الواجهة"],a:0}],
+ elearn:[{q:"التعلم النقال بيتميز بـ؟",o:["التنقل والوصول في أي وقت","الاعتماد على معمل ثابت","غياب التفاعل","الورق المطبوع"],a:0},
+        {q:"التغذية الراجعة الفورية بتخدم؟",o:["التقويم الإلكتروني","حفظ البيانات","تصميم الشعار","إدارة الحضور"],a:0},
+        {q:"إنتاج المحتوى الرقمي بيشمل؟",o:["النص والصورة والفيديو والصوت","النص بس","الفيديو بس","الصور بس"],a:0}],
+ ld:[{q:"صعوبات التعلم المحددة بترتبط بـ؟",o:["اضطراب في قدرة واحدة زي القراءة أو الحساب","ضعف الذكاء","غياب المدرسة","ضعف البصر"],a:0},
+     {q:"التشخيص الصح بيبدأ بـ؟",o:["ملاحظة المؤشرات وتقييم مقنن","عقاب الطالب","تغيير المدرسة","حرمانه من الدرجات"],a:0},
+     {q:"من أساليب التدخل النفسي؟",o:["برامج علاجية فردية وجماعية","زيادة الواجبات","تقليل الحصص","الامتحانات المتكررة"],a:0}],
+ psych:[{q:"الاحتياجات النفسية الأساسية للأطفال بتبدأ بـ؟",o:["الأمان والحب والتقدير","الدرجات العالية","المال","الشهرة"],a:0},
+        {q:"ميكانيزمات الدفاع وظيفتها؟",o:["تخفيف القلق وحماية الذات","زيادة القلق","تحسين الذاكرة","تسريع التعلم"],a:0},
+        {q:"من العوامل المؤثرة في الصحة النفسية؟",o:["الأسرة والمدرسة والبيئة الرقمية","الطول والوزن","لون العين","عدد الأصدقاء فقط"],a:0}],
+ group:[{q:"ديناميات الجماعة بتدرس؟",o:["العلاقات والتفاعل داخل الجماعة","الأرقام والإحصاء فقط","الإدارة المالية","تصميم المناهج"],a:0},
+        {q:"من عناصر البناء الداخلي للجماعة؟",o:["الأدوار والمعايير والتماسك","الميزانية","المبنى","الجداول"],a:0},
+        {q:"قياس ديناميات الجماعة بيعتمد على؟",o:["أدوات ومقاييس اجتماعية","التقديرات الشخصية","التوقعات","الشائعات"],a:0}]
+};
+
+const PATHS = {
+ home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+ plan:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/>',
+ books:'<path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M17 7h2v13h-9"/>',
+ quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.1 1-1.1 1.8"/><circle cx="12" cy="17" r=".7" fill="currentColor" stroke="none"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+ bolt:'<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',
+ flame:'<path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 .5 1.5 1.5 2 2.5 2C12.5 8 12 5 12 3z"/>',
+ doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>',
+ star:'<path d="m12 3 2.7 5.6 6.3.9-4.5 4.3 1 6.2-5.5-3-5.5 3 1-6.2L3 9.5l6.3-.9z"/>',
+ send:'<path d="M4 12 20 4l-7 16-2-7z"/>',
+ medal:'<circle cx="12" cy="15" r="5"/><path d="M9 3h6l-1 5h-4z"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ ext:'<path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'
+};
+const I=(n,s)=>'<svg viewBox="0 0 24 24" width="'+(s||16)+'" height="'+(s||16)+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(PATHS[n]||'')+'</svg>';
+
+/* ================= أدوات ================= */
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AR_D=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const AR_M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const day = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parse = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return day(x);};
+const diffDays=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);
+const fmt = d => AR_D[d.getDay()]+" "+d.getDate()+" "+AR_M[d.getMonth()];
+const course = id => COURSES.find(c=>c.id===id);
+const examOf = id => EXAMS.find(e=>e.course===id);
+const TODAY = day(new Date());
+const T_ISO = iso(TODAY);
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const first = n => (n||"").trim().split(/\s+/)[0] || "";
+function lsGet(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function toast(t){ const el=document.getElementById('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),2400); }
+function greet(){ const h=new Date().getHours(); return h<5?"سهران؟":h<12?"صباح الخير":h<17?"نهارك سعيد":"مساء الخير"; }
+
+/* ================= الحالة (لكل مستخدم بياناته) ================= */
+const K_SESS="manhag_session", K_ACC="manhag_accounts", K_DATA="manhag_data_";
+
+/* ====== إعدادات إرسال كود التحقق الحقيقي ======
+   بعد ما تنشر سكربت جوجل (الملف manhag-otp.gs) هتاخد حاجتين:
+   1) رابط النشر اللي بيبدأ بـ https://script.google.com/macros/s/ ... /exec
+   2) التوكن اللي حطيته جوه السكربت
+   حطهم تحت بين علامتي التنصيص، وبس.
+   لو سبتهم فاضيين: التطبيق يشتغل تجريبي والكود يظهر على الشاشة. */
+const MAIL_API = { url: "https://script.google.com/macros/s/AKfycbwIlg5NuFXXPudVGPZ5b43roqXjVhatHwjpMV17hgSg-k6r9yu9OsjXt8hnC6tSMiTF/exec", token: "ahmed_404_ahmed_Panda" };
+const fresh = () => ({user:null, done:{}, awarded:{}, solved:{}, perfect:{}, best:{}, points:0, quizzes:0, correct:0, streak:0, lastDay:null, planStart:T_ISO, chans:{}, chat:[]});
+let S = fresh();
+const accs = () => lsGet(K_ACC, []);
+const setAccs = a => lsSet(K_ACC, a);
+function save(){
+  if(!S.user) return;
+  if(API_LIVE && SESSION){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(()=>{ api("save", {state: pickState()}); }, 500);
+  }
+  lsSet(K_DATA+S.user.email, S);
+}
+function loadUser(acc){
+  S = Object.assign(fresh(), lsGet(K_DATA+acc.mail, {}));
+  S.user = {name:acc.name, email:acc.mail};
+  const ps = parse(S.planStart);
+  if(isNaN(ps) || ps > TODAY) S.planStart = T_ISO;
+  touchStreak(); save();
+}
+function touchStreak(){
+  if(S.lastDay === T_ISO) return;
+  const y = iso(addDays(TODAY,-1));
+  S.streak = (S.lastDay === y) ? S.streak+1 : 1;
+  S.lastDay = T_ISO;
+}
+(function boot(){
+  const em = lsGet(K_SESS,null);
+  if(em){ const a = accs().find(x=>x.mail===em); if(a) loadUser(a); }
+})();
+
+/* ================= محرك الخطة ================= */
+/* الخطة بتبدأ من يوم أول فتح للحساب وبتوزع فصول كل مقرر على الأيام اللي قبل امتحانه.
+   اللي ما اتعلّمش مقروء بيتأخر ويظهر في مهام النهاردة كـ "متأخر". */
+function buildPlan(){
+  const plan = {};
+  let start = parse(S.planStart || T_ISO);
+  EXAMS.forEach(ex=>{
+    const c = course(ex.course); if(!c) return;
+    const end = examDate(ex);
+    if(!end || end <= start) return;
+    const span = Math.max(1, diffDays(start, end));
+    const n = c.chapters.length;
+    for(let i=0;i<n;i++){
+      const off = Math.min(span-1, Math.floor(i*span/n));
+      const d = iso(addDays(start, off));
+      (plan[d] = plan[d] || []).push({course:c.id, chapter:i});
+    }
+    start = end;
+  });
+  return plan;
+}
+let PLAN = buildPlan();
+const isDone = (id,i) => !!S.done[id+":"+i];
+function tasksToday(){
+  const out = (PLAN[T_ISO]||[]).map(k=>({...k, late:false}));
+  Object.keys(PLAN).filter(d=>d<T_ISO).sort().forEach(d=>{
+    PLAN[d].forEach(k=>{
+      const ex = examOf(k.course);
+      if(!isDone(k.course,k.chapter) && ex && examDate(ex) && iso(examDate(ex)) >= T_ISO) out.unshift({...k, late:true});
+    });
+  });
+  return out;
+}
+function nextExam(){ return EXAMS.filter(e=>{ const d=examDate(e); return d && iso(d)>=T_ISO; }).sort((a,b)=>examDate(a)-examDate(b))[0] || null; }
+function currentCourse(){ const ne = nextExam(); return ne ? course(ne.course) : COURSES[COURSES.length-1]; }
+function chaptersDone(id){ const c=course(id); return c.chapters.filter((_,i)=>isDone(id,i)).length; }
+function progressOf(id){ const c=course(id); return c ? Math.round(chaptersDone(id)*100/c.chapters.length) : 0; }
+function totalDone(){ return COURSES.reduce((a,c)=>a+chaptersDone(c.id),0); }
+/* تاريخ الامتحان ممكن ييجي ناقص أو بصيغة غريبة — منسيبش NaN يوصل للشاشة */
+function examDate(e){
+  if(!e) return null;
+  const s = String(e.date==null?"":e.date).trim();
+  if(!s) return null;
+  const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m) return new Date(Number(m[1]), Number(m[2])-1, Number(m[3]));
+  const t = new Date(s);
+  return isNaN(t.getTime()) ? null : new Date(t.getFullYear(), t.getMonth(), t.getDate());
+}
+function examInfo(e){
+  const d = examDate(e);
+  if(!d) return { d:null, wd:"", label:"", text:"لسه مفيش موعد محدد" };
+  const wd = (e && e.wd) ? String(e.wd) : AR_D[d.getDay()];
+  const label = (e && e.label) ? String(e.label) : (d.getDate()+" "+AR_M[d.getMonth()]);
+  return { d:d, wd:wd, label:label, text:wd+" "+label };
+}
+const daysTo = e => { const d = examDate(e); return d ? diffDays(TODAY, d) : null; };
+
+/* ================= أيقونات إضافية ================= */
+Object.assign(PATHS,{
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+ arrow:'<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
+ arrowR:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+ trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+ spark:'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+ admin:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+ edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2.2.6 3.5 2.2 3.5 5.2"/>'
+});
+
+/* ================= الأفاتارات (SVG مرسوم، بدون أي ملفات خارجية) ================= */
+const AVS=[
+ {bg:"#FFD9C7",skin:"#E8B48E",hair:"#2B2118",st:"short",shirt:"#FF5B2E"},
+ {bg:"#D9F2E8",skin:"#F2C9A5",hijab:"#0E7C66",shirt:"#0E7C66",blush:1},
+ {bg:"#DCE4FF",skin:"#C98F66",hair:"#1D1A17",st:"short",shirt:"#3B4CCA",glasses:1,beard:1},
+ {bg:"#FFE9A8",skin:"#F7D3B5",hair:"#5A2E1C",st:"long",shirt:"#E0364F",blush:1},
+ {bg:"#E6DBFF",skin:"#8D5A3B",hair:"#14110F",st:"curly",shirt:"#14161C"},
+ {bg:"#FFD9E4",skin:"#E8B48E",hijab:"#6B3FA0",shirt:"#6B3FA0",blush:1},
+ {bg:"#D7F0FF",skin:"#F2C9A5",hair:"#3A2A1A",st:"cap",cap:"#FF5B2E",shirt:"#1F3A5F"},
+ {bg:"#FFE0D0",skin:"#C98F66",hair:"#1D1A17",st:"bun",shirt:"#12A67A",blush:1,glasses:1},
+ {bg:"#E3F7D8",skin:"#8D5A3B",hair:"#0F0D0B",st:"buzz",shirt:"#D98E04"},
+ {bg:"#D8E6FF",skin:"#E8B48E",hair:"#1A1412",st:"long",shirt:"#5B4BE6",blush:1},
+ {bg:"#FFF0C2",skin:"#F7D3B5",hijab:"#14161C",shirt:"#14161C",blush:1},
+ {bg:"#FADBD8",skin:"#D9A27A",hair:"#3A261A",st:"short",shirt:"#0B7A5E",beard:1}
+];
+function avSvg(c){
+  const sk=c.skin, hr=c.hair||"#222", o=[];
+  /* خلفية + جسم */
+  o.push(`<rect width="96" height="96" fill="${c.bg}"/>`);
+  if(c.hijab) o.push(`<path d="M48 11C26 11 20 31 20 50c0 14 4 25 8 31h40c4-6 8-17 8-31 0-19-6-39-28-39z" fill="${c.hijab}"/>`);
+  else if(c.st==="long") o.push(`<path d="M27 46C25 20 71 20 69 46l3 34H24z" fill="${hr}"/>`);
+  o.push(`<path d="M8 96c1-21 17-28 40-28s39 7 40 28z" fill="${c.shirt}"/>`);
+  if(c.hijab) o.push(`<path d="M24 76c5 5 13 9 24 9s19-4 24-9c7 4 15 9 17 19H7c2-10 10-15 17-19z" fill="${c.hijab}"/>`);
+  else o.push(`<path d="M40 69l8 9 8-9" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`);
+  /* رقبة + أذن + وش */
+  if(!c.hijab){
+    o.push(`<rect x="41" y="54" width="14" height="19" rx="6" fill="${sk}"/><rect x="41" y="54" width="14" height="19" rx="6" fill="#000" opacity=".1"/>`);
+    o.push(`<circle cx="31" cy="47" r="3.4" fill="${sk}"/><circle cx="65" cy="47" r="3.4" fill="${sk}"/>`);
+  }
+  o.push(`<ellipse cx="48" cy="45" rx="17" ry="20" fill="${sk}"/>`);
+  if(c.beard) o.push(`<path d="M31 47c0 21 34 21 34 0-3 11-9 16-17 16s-14-5-17-16z" fill="${hr}"/>`);
+  /* ملامح */
+  o.push(`<ellipse cx="41" cy="46" rx="1.9" ry="2.3" fill="#1C1B22"/><ellipse cx="55" cy="46" rx="1.9" ry="2.3" fill="#1C1B22"/>`);
+  const br=c.hijab?"#3a2a22":hr;
+  o.push(`<path d="M36.5 41q4.5-3 9 0M50.5 41q4.5-3 9 0" stroke="${br}" stroke-width="2" fill="none" stroke-linecap="round"/>`);
+  o.push(`<path d="M48 48v5q-2 1.6-3.6 0" stroke="#000" stroke-opacity=".22" stroke-width="1.5" fill="none" stroke-linecap="round"/>`);
+  o.push(`<path d="M42.5 56.5q5.5 5 11 0" stroke="${c.beard?'#E9A99B':'#8A3B3B'}" stroke-width="2" fill="none" stroke-linecap="round"/>`);
+  if(c.blush) o.push(`<circle cx="36.5" cy="53" r="3.2" fill="#FF6B6B" opacity=".25"/><circle cx="59.5" cy="53" r="3.2" fill="#FF6B6B" opacity=".25"/>`);
+  if(c.glasses) o.push(`<g fill="none" stroke="#222" stroke-width="1.7"><circle cx="41" cy="46" r="5.6"/><circle cx="55" cy="46" r="5.6"/><path d="M46.6 46h2.8"/></g>`);
+  /* شعر / حجاب / كاب */
+  if(c.hijab) o.push(`<path d="M30 43c1-14 8-21 18-21s17 7 18 21c-5-7-11-10-18-10s-13 3-18 10z" fill="${c.hijab}"/>`);
+  else if(c.st==="short") o.push(`<path d="M30 45c-3-21 8-27 18-27s21 6 18 27c-2-8-6-13-10-14-6 3-14 3-20 0-4 1-5 6-6 14z" fill="${hr}"/>`);
+  else if(c.st==="buzz") o.push(`<path d="M31 42c-1-16 9-21 17-21s18 5 17 21c-2-6-5-9-9-10-5 2-11 2-16 0-4 1-7 4-9 10z" fill="${hr}"/>`);
+  else if(c.st==="long") o.push(`<path d="M29 46c-1-15 7-24 19-24s18 9 19 24c-5-4-9-10-11-14-6 6-15 10-27 14z" fill="${hr}"/>`);
+  else if(c.st==="curly") o.push(`<g fill="${hr}"><circle cx="33" cy="33" r="9"/><circle cx="44" cy="26" r="10"/><circle cx="56" cy="26" r="10"/><circle cx="64" cy="35" r="9"/><circle cx="30" cy="43" r="6"/><circle cx="66" cy="43" r="6"/></g>`);
+  else if(c.st==="bun") o.push(`<circle cx="48" cy="15" r="7.5" fill="${hr}"/><path d="M30 45c-3-21 8-27 18-27s21 6 18 27c-2-8-6-13-10-14-6 3-14 3-20 0-4 1-5 6-6 14z" fill="${hr}"/>`);
+  else if(c.st==="cap") o.push(`<path d="M30 42c0-6 4-9 6-10M66 42c0-6-4-9-6-10" stroke="${hr}" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M29 38c0-14 8-21 19-21s19 7 19 21z" fill="${c.cap}"/><rect x="25" y="36" width="46" height="5.5" rx="2.7" fill="${c.cap}"/>`);
+  return `<svg viewBox="0 0 96 96" aria-hidden="true" focusable="false">${o.join("")}</svg>`;
+}
+const avHtml=(i,size,cls)=>{ const n=AVS.length, c=AVS[((i%n)+n)%n]; return `<span class="ava ${cls||''}" style="width:${size}px;height:${size}px">${avSvg(c)}</span>`; };
+const nameHash=s=>{ let h=0; for(const ch of String(s||"")) h=(h*31+ch.charCodeAt(0))|0; return Math.abs(h); };
+const avByName=(n,size,cls)=>avHtml(nameHash(n)%AVS.length,size,cls);
+const K_AV="manhag_av_";
+function myAv(){
+  if(S.avatar!=null) return S.avatar;
+  const v = S.user ? lsGet(K_AV+S.user.email,null) : null;
+  return v!=null ? v : nameHash(S.user&&S.user.name)%AVS.length;
+}
+function hasAv(){ return S.avatar!=null || (S.user && lsGet(K_AV+S.user.email,null)!=null); }
+function setMyAv(i){ S.avatar=i; if(S.user) lsSet(K_AV+S.user.email,i); save(); }
+const myAvHtml=(size,cls)=>avHtml(myAv(),size,cls);
+
+/* ================= المظهر (فاتح/داكن) ================= */
+const curTheme=()=>document.documentElement.dataset.theme==="dark"?"dark":"light";
+function applyTheme(t){
+  document.documentElement.dataset.theme=t;
+  try{ localStorage.setItem("manhag_theme",t); }catch(e){}
+  const m=document.querySelector('meta[name=theme-color]'); if(m) m.content = t==="dark"?"#0E1016":"#F6F3EB";
+  document.querySelectorAll('.js-theme').forEach(b=>{ b.innerHTML=I(t==="dark"?"sun":"moon",17); });
+}
+
+/* ================= الهيكل ================= */
+const app = document.getElementById('app');
+const TAB = {home:"#/home",plan:"#/plan",books:"#/books",course:"#/books",read:"#/books",quiz:"#/quiz",leaderboard:"#/quiz",chat:"#/chat"};
+const NAV = [["#/home","home","الرئيسية"],["#/plan","plan","الخطة"],["#/books","books","المقررات"],["#/quiz","quiz","الاختبار"],["#/chat","chat","المساعد"]];
+const logoHtml = () => `<a class="brand" href="#/home"><span class="mark">آ</span><span class="bn"><b>من الآخر</b><small>منصة الفرقة الرابعة</small></span></a>`;
+function shell(inner, active, extra){
+  const items = NAV.concat(isAdmin()?[["#/admin","admin","الإدارة"]]:[]);
+  const link = ([h,i,t]) => `<a href="${h}" class="${active===h?'on':''}"><i>${I(i,21)}</i><span>${t}</span></a>`;
+  return `<aside class="side">${logoHtml()}<nav class="sidenav" aria-label="التنقل">${items.map(link).join("")}</nav>
+      <a class="sidecard" href="#/profile">${myAvHtml(42)}<span><b>${esc(first(S.user.name))}</b><small class="num"><span class="js-pts">${S.points}</span> نقطة</small></span></a></aside>
+    <div class="main">
+      <header class="top">${logoHtml()}<div class="sp"></div>
+        <a class="pill fl num" href="#/profile" title="أيام متتالية">${I("flame",16)}<span>${S.streak}</span></a>
+        <a class="pill num" href="#/leaderboard" title="نقاطك">${I("bolt",16)}<span class="js-pts">${S.points}</span></a>
+        <button class="iconbtn js-theme" data-act="theme" aria-label="تغيير المظهر">${I(curTheme()==="dark"?"sun":"moon",17)}</button>
+        <a class="top-av" href="#/profile" aria-label="ملفي">${myAvHtml(38)}</a>
+      </header>
+      ${SERVER_STALE ? `<div class="srvbar" role="alert">
+        <b>السيرفر لسه على النسخة القديمة</b>
+        <span>افتح script.google.com ← المشروع ← الصق manhag-server.gs ← Deploy ← Manage deployments ← New version. الرابط ما بيتغيرش. (متشغّلش setup تاني — بتعمل قاعدة بيانات جديدة.)</span>
+      </div>` : ''}
+      <main class="wrap page ${extra||''}">${inner}</main>
+    </div>
+    <nav class="bnav" aria-label="التنقل">${items.map(link).join("")}</nav>
+    ${chapterPanel()}
+    ${bookViewer()}`;
+}
+function bumpPoints(){
+  document.querySelectorAll('.js-pts').forEach(c=>{ c.textContent = S.points; });
+  document.querySelectorAll('.top .pill').forEach(p=>{ p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); });
+}
+const progBar = p => `<div class="pb"><i data-w="${p}"></i></div>`;
+const ring = (p,size,label,sub) => `<div class="ringw" style="width:${size}px;height:${size}px"><svg viewBox="0 0 44 44"><circle class="rb" cx="22" cy="22" r="18"/><circle class="rf" cx="22" cy="22" r="18" data-p="${p}"/></svg><div class="rl"><b class="num">${label}</b>${sub?`<small>${sub}</small>`:""}</div></div>`;
+function growRings(){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelectorAll('.rf[data-p]').forEach(el=>{ el.style.strokeDashoffset = String(113.097*(1-Math.max(0,Math.min(100,Number(el.dataset.p)))/100)); });
+  }));
+}
+function nextChapterOf(id){ const c=course(id); const i=c.chapters.findIndex((_,k)=>!isDone(id,k)); return i<0?0:i; }
+const dayWord = d => d===0 ? "النهاردة" : d===1 ? "بكرة" : d+" يوم";
+
+/* ---------- مكوّنات صغيرة ---------- */
+function taskRow(k){
+  const c = course(k.course), d = isDone(k.course,k.chapter);
+  return `<a class="task ${d?'is-done':''}" href="#/read/${k.course}/${k.chapter}"><span class="tick">${d?I("check",14):""}</span>
+    <span class="t2"><b class="${d?'done-line':''}">${esc(c.chapters[k.chapter])}</b><small>${esc(c.short)}${k.late&&!d?" · متأخر":""}</small></span>
+    ${k.late&&!d?`<span class="chip red">متأخر</span>`:""}<span class="go">${I("arrow",17)}</span></a>`;
+}
+function courseCard(c){
+  const p = progressOf(c.id), ex = examOf(c.id);
+  return `<a class="ccard" style="--cc:${c.color}" href="#/course/${c.id}"><div class="cic">${I("books",20)}</div>
+    <b>${esc(c.short)}</b><small>${c.chapters.length} فصول${ex?" · "+ex.label:""}</small>${progBar(p)}</a>`;
+}
+function examRow(e){
+  const c = course(e.course), info = examInfo(e);
+  const name = c ? c.short : String(e.course||"");
+  if(!info.d) return `<div class="row"><div class="dbadge"><b>—</b><small></small></div>
+    <div class="t2"><b>${esc(name)}</b><span>لسه مفيش موعد محدد</span></div><span class="chip">قريب</span></div>`;
+  const dd = diffDays(TODAY, info.d);
+  return `<div class="row"><div class="dbadge"><b class="num">${info.d.getDate()}</b><small>${AR_M[info.d.getMonth()]}</small></div>
+    <div class="t2"><b>${esc(name)}</b><span>${info.wd} · ${dd>=0?"فاضل "+dayWord(dd):"عدّى"}</span></div>
+    <span class="chip ${dd>=0&&dd<=3?'red':''} num">${dd<0?"خلص":dayWord(dd)}</span></div>`;
+}
+
+/* ================= الصفحات ================= */
+function viewHome(){
+  const ne = nextExam(), cc = currentCourse(), tasks = tasksToday();
+  const neDays = ne ? daysTo(ne) : 0;
+  const pct = Math.round(totalDone()*100/Math.max(1,TOTAL_CH));
+  const ci = nextChapterOf(cc.id);
+  let h = `<section class="greet">${myAvHtml(60)}<div><h1>${greet()}، ${esc(first(S.user.name))} 👋</h1><p class="sub">${fmt(TODAY)}</p></div></section>`;
+  if(!hasAv()) h += `<button class="banner" data-act="avopen">${myAvHtml(40)}<span><b>اختار أفاتارك</b>خلّي حسابك شبهك — دوس واختار</span></button>`;
+  h += `<section class="hero2"><div class="hg"></div>
+      <div class="h2-l"><span class="eyebrow">${ne?"أقرب امتحان":"خلصت الامتحانات"}</span>
+        <h2>${esc(ne?course(ne.course).name:"ألف مبروك على التخرج 🎓")}</h2>
+        <p>${ne?ne.wd+" "+ne.label:"إنت جاهز للي بعده"}</p>
+        ${ne?`<a class="btn g sm" href="#/read/${cc.id}/${ci}">كمّل مذاكرة ${I("arrow",16)}</a>`:""}</div>
+      ${ne?`<div class="h2-r"><b class="num" data-count="${neDays}">0</b><span>${neDays===0?"النهاردة":"يوم"}</span></div>`:""}
+    </section>
+    <section class="tiles">
+      <div class="tile">${ring(pct,74,pct+"%","")}<small>تقدمك</small></div>
+      <div class="tile"><span class="ti" style="background:var(--sun-soft);color:#D97706">${I("flame",20)}</span><span class="tn num" data-count="${S.streak}">0</span><small>يوم متتالي</small></div>
+      <div class="tile"><span class="ti" style="background:var(--brand-soft);color:var(--brand)">${I("bolt",20)}</span><span class="tn num" data-count="${S.points}">0</span><small>نقطة</small></div>
+    </section>`;
+  h += `<div class="card"><div class="h"><b>مهام النهاردة</b><span>${tasks.length} مهمة</span></div>`;
+  if(!tasks.length) h += `<div class="empty">مفيش مهام لليوم ده 🎉<br>افتح الخطة وشوف الأيام الجاية.</div>`;
+  h += tasks.slice(0,5).map(taskRow).join("");
+  if(tasks.length>5) h += `<a class="row" href="#/plan"><div class="t2"><span>و ${tasks.length-5} مهام تانية…</span></div><span class="chip">الخطة</span></a>`;
+  h += `</div>`;
+  const up = EXAMS.filter(e=>{ const d=examDate(e); return d && iso(d)>=T_ISO; }).sort((a,b)=>examDate(a)-examDate(b)).slice(0,4);
+  h += `<div class="card"><div class="h"><b>الامتحانات الجاية</b><a href="#/plan">الخطة ←</a></div>`;
+  h += up.length ? up.map(examRow).join("") : `<div class="empty">كل الامتحانات خلصت. ألف مبروك! 🎓</div>`;
+  h += `</div>`;
+  h += `<div class="sec-t"><b>مقرراتك</b><a href="#/books">الكل ←</a></div><div class="hs">${COURSES.map(courseCard).join("")}</div>`;
+  return h;
+}
+/* ---------- خطة المذاكرة لحد الامتحان ---------- */
+const SOFT_Q = 25;                       /* المعدل المريح في اليوم */
+const chQCount = (id,ch) => chapterQs(id,ch).length;
+const chAnswered = (id,ch) => ((S.chans||{})[id+"#"+ch] || 0);
+function chDone(id,ch){ const n = chQCount(id,ch); return isDone(id,ch) || (n>0 && chAnswered(id,ch) >= n); }
+function examPlanCard(c){
+  const ex = examOf(c.id), info = examInfo(ex);
+  const n = c.chapters.length, done = c.chapters.filter((_,i)=>chDone(c.id,i)).length;
+  if(!info.d) return `<div class="card"><div class="h"><b>${esc(c.short)}</b><span class="chip">مفيش موعد</span></div>
+    <div class="empty">لسه مفيش موعد محدد للمقرر ده. أول ما الموعد يتحدد الخطة هتتحسب لوحدها.</div></div>`;
+  const left = Math.max(0, diffDays(TODAY, info.d));
+  const qs = c.chapters.map((_,i)=>chQCount(c.id,i));
+  const totalQ = qs.reduce((a,b)=>a+b,0);
+  const remIdx = c.chapters.map((_,i)=>i).filter(i=>!chDone(c.id,i));
+  const remQ = remIdx.reduce((a,i)=>a+qs[i],0);
+  const days = Math.max(1, left);
+  const pace = remQ ? Math.ceil(remQ/days) : 0;
+  const hard = pace > SOFT_Q;
+  let budget = pace, today = [];
+  for(const i of remIdx){
+    if(budget<=0) break;
+    const take = Math.min(budget, qs[i]);
+    if(take>0){ today.push({i:i, n:take}); budget -= take; }
+  }
+  const mins = pace ? Math.max(5, Math.round(pace*0.8 + 3)) : 0;
+  const rows = today.map(t=>`<span>الفصل ${t.i+1}: ${esc(c.chapters[t.i])} — ${t.n} سؤال</span>`).join("");
+  return `<div class="card">
+    <div class="h"><b>${esc(c.short)}</b><span class="chip num ${left<=3?'red':''}">${left===0?"الامتحان النهاردة":left+" يوم"}</span></div>
+    <div class="pl-meta">${info.text} · خلصت ${done} من ${n} فصل · ${remQ} سؤال فاضل</div>
+    ${progBar(Math.round(done*100/n))}
+    ${remQ===0?`<div class="pl-ok">خلصت كل أسئلة المقرر — راجع بقى.</div>`
+      :hard?`<div class="pl-warn">${remQ} سؤال على ${days} يوم = ${pace} سؤال في اليوم. ده أعلى من المعدل المريح (${SOFT_Q} في اليوم) — لازم ${pace} سؤال كل يوم عشان تلحق.</div>`
+           :`<div class="pl-ok">${remQ} سؤال على ${days} يوم = ${pace} سؤال في اليوم — جوه المعدل المريح (${SOFT_Q}).</div>`}
+    ${today.length?`<div class="pl-today"><b>مذاكرة النهاردة · ${pace} سؤال · حوالي ${mins} دقيقة</b>${rows}</div>
+      <a class="btn g" style="margin:12px 0 4px" href="#/quiz/${c.id}/${today[0].i}">ابدأ النهاردة ${I("arrow",16)}</a>`
+      :(remQ===0?`<div class="empty">مفيش أسئلة فاضلة. راجع بقى 🤞</div>`:`<div class="empty">الفصول الفاضلة مالهاش أسئلة مسجلة.</div>`)}
+  </div>`;
+}
+function examPlans(){
+  const withDate = COURSES.filter(c=>examDate(examOf(c.id)));
+  const noDate = COURSES.filter(c=>!examDate(examOf(c.id)));
+  if(!withDate.length) return `<div class="card"><div class="empty">مفيش مواعيد امتحانات متسجلة لحد دلوقتي.</div></div>`;
+  return withDate.sort((a,b)=>examDate(examOf(a.id))-examDate(examOf(b.id))).map(examPlanCard).join("")
+    + noDate.map(examPlanCard).join("");
+}
+function viewPlan(){
+  let rows = "", start = parse(S.planStart);
+  EXAMS.forEach((e,idx)=>{
+    const c = course(e.course); if(!c) return;
+    const end = examDate(e), info = examInfo(e);
+    const past = end ? iso(end) < T_ISO : false, done = chaptersDone(c.id), n = c.chapters.length;
+    if(!end){
+      rows += `<div class="row"><div class="ic" style="background:${c.color}1f;color:${c.color}">${idx+1}</div><div class="t2"><b>${esc(c.short)}</b><span>لسه مفيش موعد محدد</span></div><span class="chip num">${done}/${n}</span></div>`;
+      return;
+    }
+    if(end <= start){
+      rows += `<div class="row"><div class="ic" style="background:${c.color}1f;color:${c.color}">${idx+1}</div><div class="t2"><b>${esc(c.short)}</b><span>${info.text} · ${past?"الامتحان عدّى":"قبل بداية خطتك"}</span></div><span class="chip num">${done}/${n}</span></div>`;
+      return;
+    }
+    const span = Math.max(1, diffDays(start,end)), per = n/span;
+    const pace = per>=1 ? `${Math.round(per)} فصل في اليوم` : `فصل كل ${Math.round(1/per)} أيام`;
+    rows += `<div class="row" style="align-items:flex-start"><div class="ic" style="background:${c.color}1f;color:${c.color}">${idx+1}</div>
+      <div class="t2"><b>${esc(c.short)}</b><span>${info.text} · ${span} يوم · ${n} فصول · ${pace}</span><div style="margin-top:8px">${progBar(Math.round(done*100/n))}</div></div>
+      <span class="chip ${done===n?'g':''} num">${done}/${n}</span></div>`;
+    start = end;
+  });
+  const todays = tasksToday();
+  let strip = "";
+  for(let i=0;i<10;i++){
+    const d = addDays(TODAY,i), list = PLAN[iso(d)]||[], ex = EXAMS.find(e=>{ const x=examDate(e); return x && iso(x)===iso(d); });
+    strip += `<div class="wd ${i===0?'today':''} ${ex?'ex':(list.length?'has':'')}"><small>${AR_D[d.getDay()]}</small><b class="num">${d.getDate()}</b><i></i></div>`;
+  }
+  let week = "";
+  for(let i=1;i<=7;i++){
+    const d = addDays(TODAY,i), list = PLAN[iso(d)]||[], ex = EXAMS.find(e=>{ const x=examDate(e); return x && iso(x)===iso(d); });
+    week += `<div class="row"><div class="dbadge"><b class="num">${d.getDate()}</b><small>${AR_M[d.getMonth()]}</small></div>
+      <div class="t2"><b>${AR_D[d.getDay()]}${ex?" · امتحان "+esc(course(ex.course).short):""}</b>
+      <span>${list.length?list.map(k=>esc(course(k.course).chapters[k.chapter])).join(" — "):(ex?"يوم الامتحان، بالتوفيق 🤞":"راحة / مراجعة")}</span></div>
+      <span class="chip num">${list.length}</span></div>`;
+  }
+  return `<h1>خطة الفاينل</h1><p class="sub">لكل مقرر: الأيام اللي فاضلة لحد امتحانه، والفصول اللي عليك، وسؤال النهاردة. اللي مخلصتوش بيتأخر ويظهر لك النهاردة.</p>
+    <div class="sec-t"><b>خطة كل مقرر لحد امتحانه</b><span>${EXAMS.filter(e=>examDate(e)).length} مقررات</span></div>
+    <div class="pls">${examPlans()}</div>
+    <div class="sec-t"><b>ترتيب الامتحانات</b><span>حسب الجدول</span></div>
+    <div class="weekstrip">${strip}</div>
+    <div class="card"><div class="h"><b>النهاردة · ${fmt(TODAY)}</b><span>${todays.length} مهمة</span></div>${todays.length?todays.map(taskRow).join(""):`<div class="empty">مفيش مهام النهاردة — يمكن خلصت كل حاجة 👏</div>`}</div>
+    <div class="card"><div class="h"><b>الأسبوع الجاي</b><span>7 أيام</span></div>${week}</div>
+    <div class="card"><div class="h"><b>المقررات بالترتيب</b><span>${EXAMS.length} امتحانات</span></div>${rows}</div>
+    <div class="card"><div class="h"><b>الخطة بتتحسب إزاي</b><span>شفاف</span></div>
+      <div class="step"><span class="sn">1</span><div class="t2"><b>ترتيب الامتحانات</b><span>الأقرب الأول</span></div></div>
+      <div class="step"><span class="sn">2</span><div class="t2"><b>الأيام بين امتحانين</b><span>كل مقرر بياخد الأيام اللي قبله</span></div></div>
+      <div class="step"><span class="sn">3</span><div class="t2"><b>فصول كل كتاب</b><span>تقسيم متساوي على الأيام</span></div></div>
+    </div>`;
+}
+function viewBooks(){
+  const cards = COURSES.map((c,i)=>{
+    const p = progressOf(c.id), ex = examOf(c.id);
+    return `<a class="bcard" style="--cc:${c.color};animation-delay:${i*.05}s" href="#/course/${c.id}"><div class="cic">${I("books",22)}</div>
+      <b>${esc(c.name)}</b><small>${c.chapters.length} فصول · خلصت ${chaptersDone(c.id)}${ex?" · امتحان "+ex.label:""}</small>
+      <div class="meta">${progBar(p)}<span class="chip num">${p}%</span></div></a>`;
+  }).join("");
+  return `<h1>المقررات</h1><p class="sub">${COURSES.length} مقررات · ${TOTAL_CH} فصل من كتب الفرقة الرابعة.</p>
+    <a class="btn ghost" href="${BOOKS_FOLDER}" target="_blank" rel="noopener">${I("ext",16)} افتح مجلد الكتب على Google Drive</a>
+    <div class="bgrid">${cards}</div>`;
+}
+function viewCourse(id){
+  const c = course(id); if(!c) return viewBooks();
+  const ex = examOf(id), p = progressOf(id);
+  const rows = c.chapters.map((ch,i)=>{
+    const d = isDone(id,i);
+    return `<a class="task ${d?'is-done':''}" href="#/read/${id}/${i}"><span class="tick">${d?I("check",14):""}</span>
+      <span class="t2"><b class="${d?'done-line':''}">الفصل ${i+1} · ${esc(ch)}</b><small>${d?"تم ✓":"لسه"}</small></span><span class="go">${I("arrow",17)}</span></a>`;
+  }).join("");
+  return `<div class="cbanner" style="--cc:${c.color}"><h1>${esc(c.name)}</h1>
+      <p>${c.chapters.length} فصول${ex&&examDate(ex)?" · امتحان "+examInfo(ex).text:""} · خلصت ${chaptersDone(id)} من ${c.chapters.length}</p>${progBar(p)}</div>
+    <div class="card"><div class="h"><b>الفصول</b><span class="num">${p}%</span></div>${rows}</div>
+    <div>
+      <a class="btn g" href="#/read/${id}/${nextChapterOf(id)}">${chaptersDone(id)?"كمّل من حيث وقفت":"ابدأ المذاكرة"} ${I("arrow",16)}</a>
+      <button class="btn ghost" data-act="bookopen" data-id="${id}">${I("books",16)} افتح الكتاب جوه المنصة</button>
+      <a class="btn ghost" href="#/plan">${I("plan",16)} خطة المقرر لحد الامتحان</a>
+      <a class="btn ghost" href="#/quiz/${id}">${I("quiz",16)} اختبر نفسك — فصل فصل</a>
+    </div>`;
+}
+function viewRead(id,i){
+  const c = course(id); i = Number(i);
+  if(!c || !Number.isInteger(i) || i<0 || i>=c.chapters.length) return viewBooks();
+  const d = isDone(id,i), qs = QUESTIONS[id]||[];
+  const prev = i>0 ? `<a class="btn ghost" href="#/read/${id}/${i-1}">${I("arrowR",16)} السابق</a>` : "";
+  const next = i<c.chapters.length-1 ? `<a class="btn ghost" href="#/read/${id}/${i+1}">التالي ${I("arrow",16)}</a>` : "";
+  return `<div class="cbanner" style="--cc:${c.color}"><h1>${esc(c.chapters[i])}</h1><p>${esc(c.name)} · الفصل ${i+1} من ${c.chapters.length}</p>${progBar(progressOf(id))}</div>
+    <div class="card"><div class="h"><b>مذاكرة الفصل</b><span>${d?"تم ✓":"لسه"}</span></div>
+      <div class="readbtns">
+        <a class="btn ghost" href="#/sum/${id}/${i}">${I("doc",16)} الملخص</a>
+        <button class="btn g" data-act="textopen" data-id="${id}" data-i="${i}">${I("books",16)} اقرا الفصل</button>
+      </div>
+      <div class="step"><span class="sn">1</span><div class="t2"><b>حل أسئلة الفصل</b><span>${chapterQs(id,i).length?chapterQs(id,i).length+" سؤال للفصل ده":"مفيش أسئلة للفصل ده لسه"}</span></div><a class="chip" href="#/quiz/${id}/${i}">ابدأ</a></div>
+      <div class="step"><span class="sn">2</span><div class="t2"><b>علّمه كمقروء</b><span>بتاخد 5 نقاط أول مرة</span></div></div>
+      <div style="padding:6px 18px 18px"><button class="btn ${d?'ghost':'g'}" style="margin:0" data-act="mark" data-id="${id}" data-i="${i}">${d?"رجّعه لغير مقروء":"✓ خلصت الفصل ده"}</button></div>
+    </div>
+    <div class="nav-pn">${prev}${next}</div>
+    <a class="btn ghost" href="#/course/${id}">كل فصول المقرر</a>`;
+}
+/* ---------- شاشة الملخص ---------- */
+const SUM_CACHE = {};
+function sumParagraphs(s){
+  return String(s).replace(/\r/g,"").split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join("");
+}
+function viewSum(id, i){
+  const c = course(id); i = Number(i);
+  if(!c || !Number.isInteger(i) || i<0 || i>=c.chapters.length) return viewBooks();
+  setTimeout(()=>fillSum(id,i), 0);
+  const next = i < c.chapters.length-1 ? `<a class="btn ghost" href="#/sum/${id}/${i+1}">الملخص اللي بعده ${I("arrow",16)}</a>` : "";
+  return `<div class="cbanner" style="--cc:${c.color}"><h1>الملخص</h1><p>${esc(c.chapters[i])} · ${esc(c.name)}</p></div>
+    <div class="card sumcard"><div class="h"><b>ملخص الفصل ${i+1}</b><span>${esc(c.short)}</span></div>
+      <div class="sum-body" id="sum-body"><p class="cp-empty">بنجيب الملخص…</p></div></div>
+    <div class="nav-pn"><a class="btn ghost" href="#/read/${id}/${i}">${I("arrowR",16)} رجوع للفصل</a>${next}</div>
+    <a class="btn ghost" href="#/course/${id}">كل فصول المقرر</a>`;
+}
+async function fillSum(id, i){
+  const box = document.getElementById("sum-body"); if(!box) return;
+  const key = id + "#" + i;
+  if(SUM_CACHE[key]){ box.innerHTML = SUM_CACHE[key]; return; }
+  let j = null;
+  try{ j = await api("chapter.text", {courseId:id, idx:i}); }catch(e){ j = null; }
+  const cur = document.getElementById("sum-body"); if(!cur) return;
+  const sum = (j && (j.summary || (j.data && j.data.summary))) ? String(j.summary || j.data.summary).trim() : "";
+  if(!sum){
+    const why = (j && j.error === "network") ? "معرفناش نوصل للسيرفر." : "";
+    cur.innerHTML = `<div class="cp-msg"><b>مفيش ملخص للفصل ده لسه</b><p>الملخصات بتتكتب فصل فصل.${why?" "+esc(why):""} تقدر تقرا نص الفصل أو ترجع للفصل.</p></div>`;
+    return;
+  }
+  SUM_CACHE[key] = sumParagraphs(sum);
+  cur.innerHTML = SUM_CACHE[key];
+}
+/* ---------- الاختبار ---------- */
+function quizMsg(title, sub, id){
+  return `<div class="qhead"><a class="iconbtn" href="#/quiz" aria-label="رجوع">${I("x",18)}</a><div class="sp"></div></div>
+    <div class="card"><div class="empty"><b>${esc(title)}</b><br>${esc(sub)}</div>
+    <a class="btn ghost" href="${id?"#/quiz/"+id:"#/quiz"}" style="margin-top:10px">اختار فصل تاني</a></div>`;
+}
+function viewQuizChapters(id){
+  const c = course(id); if(!c) return viewQuizList();
+  const all = QUESTIONS[id]||[];
+  if(!all.length) return `<h1>${esc(c.short)}</h1><p class="sub">لسه مفيش أسئلة محمّلة للمقرر ده.</p>
+    <div class="card"><div class="empty">الأسئلة بتتحمّل من قاعدة البيانات أول ما تفتح التطبيق وانت داخل بحسابك. جرّب تحدّث الصفحة.</div></div>
+    <a class="btn ghost" href="#/quiz">كل الاختبارات</a>`;
+  const rows = c.chapters.map((ch,i)=>{
+    const n = chapterQs(id,i).length, d = chDone(id,i);
+    return `<a class="row" href="#/quiz/${id}/${i}"><div class="ic" style="background:${c.color}1f;color:${c.color}">${i+1}</div>
+      <div class="t2"><b>${esc(ch)}</b><span>${n?n+" سؤال":"مفيش أسئلة"}</span></div>
+      <span class="chip ${d?'g':''}">${d?"خلصت":"ابدأ"}</span></a>`;
+  }).join("");
+  return `<div class="cbanner" style="--cc:${c.color}"><h1>${esc(c.short)}</h1><p>اختار الفصل — كل فصل بأسئلته لوحده</p></div>
+    <div class="card"><div class="h"><b>فصول المقرر</b><span class="num">${c.chapters.length}</span></div>${rows}</div>
+    <a class="btn ghost" href="#/quiz">كل الاختبارات</a>`;
+}
+function viewQuizList(){
+  const list = COURSES.map(c=>{
+    const b = S.best[c.id], n = (QUESTIONS[c.id]||[]).length;
+    return `<a class="row" href="#/quiz/${c.id}"><div class="ic" style="background:${c.color}1f;color:${c.color}">${I("quiz",19)}</div>
+    <div class="t2"><b>${esc(c.short)}</b><span>${c.chapters.length} فصول · ${n} سؤال${b!=null?" · أفضل نتيجة "+b+"%":""}</span></div><span class="chip ${b===100?'g':''}">${b===100?"ممتاز ✓":"اختار فصل"}</span></a>`;
+  }).join("");
+  return `<h1>الاختبارات</h1><p class="sub">اختار المقرر وبعده الفصل — كل فصل بأسئلته لوحده. أول إجابة صح لكل سؤال = 10 نقاط.</p>
+    <a class="btn ghost" href="#/leaderboard">${I("trophy",17)} شوف ترتيبك بين الدفعة</a>
+    <div class="card">${list}</div>`;
+}
+
+let QZ = null;
+function viewQuiz(id, ch){
+  if(!course(id)) return viewQuizList();
+  if(ch==null || ch==="" || isNaN(Number(ch))) return viewQuizChapters(id);
+  if(!(QUESTIONS[id]||[]).length) return viewQuizChapters(id);
+  return `<div id="qbox" class="full"></div>`;
+}
+function chapterQs(id, ch){
+  const all = QUESTIONS[id]||[];
+  if(ch==null || ch==="" || isNaN(Number(ch))) return [];
+  return all.filter(q=>Number(q.ch)===Number(ch));
+}
+function startQuiz(id, ch){
+  const box0 = document.getElementById('qbox');
+  const has = !(ch==null || ch==="" || isNaN(Number(ch)));
+  if(!has){ if(box0) box0.innerHTML = quizMsg("اختار الفصل الأول", "كل اختبار بقى بالفصل. ارجع واختار الفصل اللي عايز تختبره.", id); return; }
+  const pool = chapterQs(id, ch);
+  if(!pool.length){ if(box0) box0.innerHTML = quizMsg("مفيش أسئلة للفصل ده لسه", "الفصل ده مالوش أسئلة في قاعدة البيانات لحد دلوقتي. جرّب فصل تاني.", id); return; }
+  const qs = shuffle(pool.map((q,qi)=>{
+    const idx = shuffle(q.o.map((_,k)=>k));
+    return {qi, q:q.q, opts:idx.map(k=>q.o[k]), ans:idx.indexOf(q.a)};
+  }));
+  QZ = {id, ch: has?Number(ch):null, i:0, correct:0, newPts:0, qs, locked:false};
+  drawQ();
+}
+function drawQ(){
+  const box = document.getElementById('qbox'); if(!box || !QZ) return;
+  try{ drawQinner(box); }catch(e){ box.innerHTML = quizMsg("حصلت مشكلة في تحميل السؤال", "حدّث الصفحة وجرّب تاني. لو فضلت، اختار فصل تاني.", QZ && QZ.id); }
+}
+function drawQinner(box){
+  const c = course(QZ.id), total = QZ.qs.length;
+  if(!c || !total){ box.innerHTML = quizMsg("مفيش أسئلة", "الفصل ده مالوش أسئلة محمّلة.", QZ.id); return; }
+  if(QZ.i >= total) return endQuiz(box);
+  const q = QZ.qs[QZ.i];
+  box.innerHTML = `<div class="qhead"><a class="iconbtn" href="#/quiz" aria-label="إنهاء الاختبار">${I("x",18)}</a>
+      <div class="segs">${QZ.qs.map((_,k)=>`<i class="${k<QZ.i?'d':k===QZ.i?'c':''}"></i>`).join("")}</div>
+      ${QZ.ch!=null && c.chapters[QZ.ch] ? `<button class="iconbtn" data-act="textopen" data-id="${QZ.id}" data-i="${QZ.ch}" aria-label="كتاب الفصل">${I("books",18)}</button>` : ""}
+      <span class="chip num">${QZ.i+1}/${total}</span></div>
+    <p class="qcourse" style="color:${c.color}">${esc(c.short)}${QZ.ch!=null && c.chapters[QZ.ch] ? " · "+esc(c.chapters[QZ.ch]) : ""}</p>
+    <div class="qcard"><div class="qt">${esc(q.q)}</div>
+      <div class="opts2">${q.opts.map((o,k)=>`<button class="opt" data-act="ans" data-k="${k}"><span class="k">${"أبجد"[k]||k+1}</span><span>${esc(o)}</span></button>`).join("")}</div></div>`;
+}
+
+function answerQ(k){
+  if(!QZ || QZ.locked) return;
+  QZ.locked = true;
+  if(QZ.ch!=null && QZ.ch!==""){ const ck = QZ.id+"#"+QZ.ch; S.chans = S.chans || {}; S.chans[ck] = (S.chans[ck]||0) + 1; save(); }
+  const q = QZ.qs[QZ.i];
+  document.querySelectorAll('.opt').forEach((el,idx)=>{
+    if(idx===q.ans) el.classList.add('right');
+    else if(idx===k) el.classList.add('wrong');
+    else el.classList.add('dim');
+  });
+  if(k===q.ans){
+    QZ.correct++;
+    const key = QZ.id+":"+q.qi;
+    if(!S.solved[key]){ S.solved[key]=1; QZ.newPts += 10; }
+    if(navigator.vibrate) navigator.vibrate(18);
+  } else if(navigator.vibrate) navigator.vibrate([30,40,30]);
+  setTimeout(()=>{ if(!QZ) return; QZ.i++; QZ.locked=false; drawQ(); }, 950);
+}
+function endQuiz(box){
+  const total = QZ.qs.length, pct = Math.round(QZ.correct*100/total);
+  let bonus = 0;
+  if(QZ.correct===total && !S.perfect[QZ.id]){ S.perfect[QZ.id]=1; bonus = 50; }
+  const pts = QZ.newPts + bonus;
+  S.points += pts; S.quizzes++; S.correct += QZ.correct;
+  S.best[QZ.id] = Math.max(S.best[QZ.id]||0, pct);
+  save(); bumpPoints();
+  const msg = pct===100?"ممتاز! كل الإجابات صح 🔥":pct>=67?"شغل حلو، كمّل 👏":"محتاج مراجعة تانية للفصول 📖";
+  const id = QZ.id, qch = QZ.ch;
+  box.innerHTML = `<div class="card"><div class="done">
+      ${ring(pct,128,QZ.correct+"/"+total,pct+"%")}
+      <div class="lbl">${msg}<br>${pts>0?`<b style="color:var(--brand-ink)">+${pts} نقطة</b>`:"من غير نقاط جديدة (اتحلّت قبل كده)"}</div>
+      <a class="btn g" href="#/quiz/${id}${qch!=null?"/"+qch:""}" data-act="again">جرّب تاني</a>
+      <a class="btn ghost" href="#/leaderboard">${I("trophy",16)} شوف ترتيبك</a>
+      <a class="btn ghost" href="#/course/${id}">ارجع للمقرر</a>
+    </div></div>`;
+  growRings();
+  if(pct>=67) confetti();
+  QZ = null;
+}
+
+function confetti(){
+  const cols = ["#FF5B2E","#FFC83D","#0FA37F","#5B4BE6","#E0364F","#14161C"];
+  for(let i=0;i<46;i++){
+    const e = document.createElement('i'); e.className='conf';
+    e.style.left = Math.random()*100+"vw";
+    e.style.background = cols[i%cols.length];
+    e.style.setProperty('--dx', (Math.random()*160-80)+"px");
+    e.style.setProperty('--rot', (Math.random()*720-360)+"deg");
+    e.style.animationDelay = (Math.random()*.5)+"s";
+    e.style.animationDuration = (1.8+Math.random()*1.4)+"s";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(), 4200);
+  }
+}
+function markDone(id,i){
+  const key = id+":"+i;
+  if(S.done[key]){ delete S.done[key]; toast("اتشال من المقروء"); }
+  else {
+    S.done[key]=1;
+    if(!S.awarded[key]){ S.awarded[key]=1; S.points += 5; toast("برافو! +5 نقاط 🎉"); confetti(); }
+    else toast("اتعلّم كمقروء ✓");
+  }
+  save(); route(true);
+}
+/* ---------- المتصدرين ---------- */
+const BOARD = [
+ {name:"مريم سيد", pts:1840, crs:"تكنولوجيا التعليم", c:"#0FA37F"},
+ {name:"سلمى إبراهيم", pts:1655, crs:"الوسائط الثقافية", c:"#0E4E6B"},
+ {name:"يوسف علي", pts:1610, crs:"بيئات التعلم الذكية", c:"#B45309"},
+ {name:"كريم فتحي", pts:1540, crs:"التعليم الإلكتروني", c:"#5B4BE6"},
+ {name:"نور الهدى", pts:1470, crs:"الصحة النفسية", c:"#D6455F"},
+ {name:"هبة مجدي", pts:1395, crs:"الوسائط الثقافية", c:"#0F766E"},
+ {name:"عمر خالد", pts:1320, crs:"تطبيقات الهواتف", c:"#C2410C"},
+ {name:"ملك حسن", pts:1260, crs:"التعليم الإلكتروني", c:"#0B3B63"},
+ {name:"سارة فؤاد", pts:1190, crs:"ديناميات الجماعة", c:"#7C3AED"}
+];
+function viewLeaderboard(){
+  let all;
+  if(API_LIVE && SERVER_BOARD && SERVER_BOARD.length){
+    all = SERVER_BOARD.map(x=>({name:x.name, pts:x.points, crs:"الفرقة الرابعة", me:!!x.me}));
+  } else {
+    const me = {name:S.user.name, pts:S.points, crs:currentCourse().short, me:true};
+    all = BOARD.map(b=>({name:b.name, pts:b.pts, crs:b.crs})).concat([me]).sort((a,b)=>b.pts-a.pts);
+  }
+  const rank = Math.max(1, all.findIndex(x=>x.me)+1);
+  const av = (x,s) => x.me ? myAvHtml(s) : avByName(x.name,s);
+  const pod = [1,0,2].filter(i=>all[i]).map(i=>{ const x=all[i];
+    return `<div class="pod r${i+1}">${av(x,i===0?74:60)}<b>${esc(first(x.name))}${x.me?" (أنت)":""}</b><small class="num">${x.pts.toLocaleString("en")}</small><div class="blk">${i+1}</div></div>`; }).join("");
+  const rest = all.slice(3).map((x,k)=>`<div class="lb ${x.me?'me':''}" style="animation-delay:${k*.04}s">
+    <div class="rk num">${k+4}</div>${av(x,40)}
+    <div class="t3"><b>${esc(x.name)}${x.me?" (أنت)":""}</b><span>${esc(x.crs)}</span></div>
+    <div class="p num">${x.pts.toLocaleString("en")}</div></div>`).join("");
+  return `<h1>المتصدرين</h1><p class="sub">ترتيبك #${rank} من ${all.length}.${API_LIVE ? "" : " الأسماء الباقية عينة تجريبية لحد ما يتربط السيرفر."}</p>
+    <div class="card"><div class="podium">${pod}</div>${rest}</div>
+    <div class="card"><div class="h"><b>النقاط بتتحسب إزاي</b><span>الأنظمة</span></div>
+      <div class="row"><div class="ic">${I("check",18)}</div><div class="t2"><b>أول إجابة صح لكل سؤال</b><span>+10 نقاط (التكرار مش بيزود النقاط)</span></div></div>
+      <div class="row"><div class="ic">${I("star",18)}</div><div class="t2"><b>مقرر كامل صح لأول مرة</b><span>+50 نقطة بونص</span></div></div>
+      <div class="row"><div class="ic">${I("doc",18)}</div><div class="t2"><b>خلصت فصل</b><span>+5 نقاط</span></div></div>
+    </div>`;
+}
+function viewProfile(){
+  const ne = nextExam(), pct = Math.round(totalDone()*100/Math.max(1,TOTAL_CH));
+  const B = [
+    {t:"أول خطوة",d:"خلصت أول فصل",ok:totalDone()>=1,ic:"check"},
+    {t:"مجتهد",d:"10 فصول",ok:totalDone()>=10,ic:"books"},
+    {t:"نص الطريق",d:"50% من المنهج",ok:pct>=50,ic:"target"},
+    {t:"مختبِر",d:"أول اختبار",ok:S.quizzes>=1,ic:"quiz"},
+    {t:"مولّع",d:"3 أيام متتالية",ok:S.streak>=3,ic:"flame"},
+    {t:"ألف نقطة",d:"1000 نقطة",ok:S.points>=1000,ic:"trophy"}];
+  return `<div class="card full pcard"><div class="pav">${myAvHtml(104)}<button class="edit" data-act="avopen" aria-label="غيّر الأفاتار">${I("edit",15)}</button></div>
+      <h1>${esc(S.user.name)}</h1><p dir="ltr">${esc(S.user.email||"")}</p></div>
+    <div class="card"><div class="h"><b>إحصائياتك</b><span>${pct}% من المنهج</span></div><div class="pgrid">
+      <div class="pstat"><b class="num" data-count="${totalDone()}">0</b><small>فصل خلصته من ${TOTAL_CH}</small></div>
+      <div class="pstat"><b class="num" data-count="${S.points}">0</b><small>نقطة</small></div>
+      <div class="pstat"><b class="num" data-count="${S.quizzes}">0</b><small>اختبار · ${S.correct} إجابة صح</small></div>
+      <div class="pstat"><b class="num" data-count="${S.streak}">0</b><small>يوم متتالي</small></div></div></div>
+    <div class="card"><div class="h"><b>إنجازاتك</b><span>${B.filter(b=>b.ok).length}/${B.length}</span></div>
+      <div class="badges">${B.map(b=>`<div class="bdg ${b.ok?'ok':''}"><i>${I(b.ic,20)}</i><b>${b.t}</b><small>${b.d}</small></div>`).join("")}</div></div>
+    <div class="card"><div class="row"><div class="ic">${I("plan",19)}</div><div class="t2"><b>الامتحان الجاي</b><span>${ne?esc(course(ne.course).short)+" · "+ne.wd+" "+ne.label:"خلصت"}</span></div><span class="chip g num">${ne?dayWord(daysTo(ne)):"—"}</span></div>
+      <a class="row" href="#/leaderboard"><div class="ic">${I("trophy",19)}</div><div class="t2"><b>المتصدرين</b><span>شوف ترتيبك بين الدفعة</span></div><span class="chip">افتح</span></a>
+      ${isAdmin()?`<a class="row" href="#/admin"><div class="ic">${I("admin",19)}</div><div class="t2"><b>لوحة الإدارة</b><span>المحتوى والطلبة والنتائج</span></div><span class="chip gold">أدمن</span></a>`:""}
+      <button class="row" style="width:100%;border:0;background:none;text-align:start;cursor:pointer" data-act="theme"><div class="ic">${I(curTheme()==="dark"?"sun":"moon",19)}</div><div class="t2"><b>المظهر</b><span>بدّل بين الفاتح والداكن</span></div></button></div>
+    <button class="btn ghost full" data-act="logout">${I("out",17)} تسجيل خروج</button>`;
+}
+/* ---------- المساعد ---------- */
+function msgHtml(m){ const me = m.r==='me'; return `<div class="cmsg ${me?'me':''}"><div class="av">${me?myAvHtml(34):`<span class="botm">آ</span>`}</div><div class="b">${esc(m.t)}</div></div>`; }
+
+const WELCOME = {r:'bot', t:"أهلاً! أنا مساعد من الآخر. اسألني عن مواعيد الامتحانات، خطة المذاكرة، أو أي فصل في المقررات."};
+function viewChat(){
+  const msgs = (S.chat.length ? S.chat : [WELCOME]).map(msgHtml).join("");
+  return `<div class="chathead"><span class="botm">آ</span><div><h1 style="font-size:20px;margin:0">مساعد من الآخر</h1><p class="sub" style="margin:0">بيسأل الكتب ويلخّص · بيجاوب من بيانات المنصة</p></div></div>
+    <div class="card chat" id="chatbox">${msgs}</div>
+    <div class="qr">${["امتى امتحان الصحة النفسية؟","خطة النهاردة","فاضل كام يوم؟","إزاي بتحسب الخطة؟","نقاطي"].map(q=>`<button data-act="ask" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+    <div class="chatbar"><input id="cin" placeholder="اكتب سؤالك…" autocomplete="off" aria-label="سؤالك"><button data-act="send" aria-label="إرسال">${I("send",18)}</button></div>`;
+}
+
+function botReply(text){
+  const t = text.trim();
+  if(/بتتحسب|إزاي|ازاي|كيف/.test(t) && /خطة|الخطة/.test(t)) return "الخطة بتاخد ترتيب الامتحانات، وتحسب الأيام بين كل امتحان والتاني، وتقسم فصول كل كتاب على الأيام دي بالتساوي. اللي ما خلصتوش بيتأخر ويظهر لك النهاردة.";
+  const found = EXAMS.map(e=>({e,c:course(e.course)})).find(x=> t.includes(x.c.short) || t.includes(x.c.name));
+  if(found && /امتحان|امتى|ميعاد|جدول|موعد/.test(t)){
+    const d = daysTo(found.e), inf = examInfo(found.e);
+    if(d==null) return `امتحان ${found.c.short}: لسه مفيش موعد محدد.`;
+    return d<0 ? `امتحان ${found.c.short} كان ${inf.text}.` : `امتحان ${found.c.short}: ${inf.text} — ${d===0?"النهاردة!":"فاضل "+d+" يوم."}`;
+  }
+  if(found){ const fe = examOf(found.c.id); return `${found.c.name}: ${found.c.chapters.length} فصول، خلصت منها ${chaptersDone(found.c.id)}. امتحانه ${fe?examInfo(fe).text:"لسه مفيش موعد"}.`; }
+  if(/فاضل|باقي|كام يوم/.test(t)){
+    const ne = nextExam();
+    return ne ? `أقرب امتحان ${course(ne.course).short} بعد ${daysTo(ne)} يوم (${examInfo(ne).text}).` : "مفيش امتحانات جاية.";
+  }
+  if(/خطة|النهاردة|مذاكرة/.test(t)){
+    const ts = tasksToday();
+    if(!ts.length) return "مفيش مهام محددة النهاردة. افتح صفحة الخطة وشوف الأيام الجاية.";
+    return "مهامك النهاردة: " + ts.map(k=>course(k.course).chapters[k.chapter]).join(" — ");
+  }
+  if(/نقاط|ترتيب/.test(t)) return `عندك ${S.points} نقطة. أول إجابة صح لكل سؤال = 10 نقاط، وخلاص فصل = 5، وبونص 50 للمقرر الكامل صح.`;
+  if(/فصول|مقرر|كتاب|كتب/.test(t)) return `عندك ${COURSES.length} مقررات بإجمالي ${TOTAL_CH} فصل. الكتب في مجلد Google Drive من صفحة المقررات.`;
+  if(/سلام|أهلا|اهلا|هاي|ازيك|مرحبا/.test(t)) return "أهلاً! اسألني عن أي مقرر أو موعد امتحان.";
+  return "مش متأكد إني فهمت. جرّب تسأل عن: موعد امتحان مقرر معين، خطة النهاردة، أو النقاط.";
+}
+let chatBusy = false;
+function sumIntent(t){ return /لخّص|لخص|ملخص|تلخيص|summary/i.test(t); }
+function courseIn(t){
+  const f = COURSES.find(c=> t.includes(c.short) || t.includes(c.name) || t.includes(c.name.replace(/^ال/,"")));
+  return f ? f.id : null;
+}
+function chapterIn(cid, t){
+  const c = course(cid); if(!c) return -1;
+  for(let i=0;i<c.chapters.length;i++){
+    const words = c.chapters[i].split(/\s+/).filter(w=>w.length>3);
+    const hit = words.filter(w=> t.includes(w)).length;
+    if(hit >= Math.max(1, Math.ceil(words.length/2))) return i;
+  }
+  return -1;
+}
+async function aiReply(text){
+  const cid = courseIn(text) || (currentCourse() ? currentCourse().id : null);
+  if(sumIntent(text)){
+    if(!cid) return "اكتب اسم المقرر اللي عايز ملخصه، مثال: لخّص الوسائط الثقافية.";
+    const idx = chapterIn(cid, text);
+    if(idx < 0) return "قولي اسم الفصل بالظبط من " + course(cid).short + " وأنا ألخّصه.";
+    const s = await api("ai.summary", {courseId:cid, idx:idx});
+    if(s.ok) return "ملخص " + course(cid).chapters[idx] + ":\n\n" + s.summary;
+    if(s.error === "no_text") return "الفصل ده لسه ملوش نص في المنصة. اطلب من الأدمن يرفعه من لوحة الإدارة.";
+    return null;
+  }
+  const r = await api("ai.ask", {q:text, courseId:cid||""});
+  if(r.ok) return r.answer;
+  return null;
+}
+function ask(q){
+  const inp = document.getElementById('cin');
+  const text = (q || (inp && inp.value) || "").trim();
+  if(!text || chatBusy) return;
+  if(inp) inp.value = "";
+  chatBusy = true;
+  const box = document.getElementById('chatbox'); if(!box){ chatBusy=false; return; }
+  if(!S.chat.length) box.innerHTML = "";
+  const me = {r:'me', t:text}; S.chat.push(me);
+  box.insertAdjacentHTML('beforeend', msgHtml(me));
+  const typing = document.createElement('div'); typing.className='cmsg';
+  typing.innerHTML = `<div class="av"><span class="botm">آ</span></div><div class="b"><span class="dots"><i></i><i></i><i></i></span></div>`;
+  box.appendChild(typing);
+  typing.scrollIntoView({block:'end',behavior:'smooth'});
+  (async ()=>{
+    let ans = null;
+    if(API_LIVE && AI_ON && SESSION){
+      try{ ans = await aiReply(text); }catch(e){}
+    }
+    if(!ans) ans = botReply(text);
+    typing.remove();
+    const bot = {r:'bot', t:ans}; S.chat.push(bot);
+    if(S.chat.length>60) S.chat = S.chat.slice(-60);
+    save();
+    const b = document.getElementById('chatbox');
+    if(b){ b.insertAdjacentHTML('beforeend', msgHtml(bot)); b.lastElementChild.scrollIntoView({block:'end',behavior:'smooth'}); }
+    chatBusy = false;
+  })();
+}
+function logout(){
+  save();
+  if(API_LIVE) api("logout", {});
+  setSession(""); ROLE = "student"; SERVER_BOARD = null;
+  try{ ADM_STUDENTS = null; }catch(e){}
+  S = fresh(); try{ localStorage.removeItem(K_SESS); }catch(e){}
+  location.hash = "#/welcome"; route();
+}
+
+/* ================= تسجيل الدخول ================= */
+let AUTH = {mode:"signup", step:1, name:"", mail:"", pass:"", code:"", exp:0, tries:0};
+const hashOld = t => { let h=5381; for(const c of t) h=((h<<5)+h+c.charCodeAt(0))|0; return "h"+Math.abs(h); };
+async function hpw(t){
+  try{
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode("manhag:"+t));
+    return "s"+[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  }catch(e){ return hashOld(t); }
+}
+async function pwMatch(stored, pass){ return stored === await hpw(pass) || stored === hashOld(pass); }
+const validMail = t => /^[^\s@]+@gmail\.com$/i.test(t);
+function authClear(){ if(window._otpTimer){ clearInterval(window._otpTimer); window._otpTimer=null; } }
+/* ================= تسجيل الدخول: الواجهة ================= */
+const brandBlock = (dark) => `<span class="brand"><span class="mark">آ</span><span class="bn"><b${dark?' style="color:#fff"':''}>من الآخر</b><small${dark?' style="color:#AEB4C6"':''}>منصة الفرقة الرابعة</small></span></span>`;
+const authShell = inner => `<div class="authp"><aside class="auth-side"><div class="as-in">${brandBlock(true)}
+    <h2>المذاكرة <span class="hl">من الآخر</span>، من غير لف ودوران.</h2>
+    <p>خطة يومية جاهزة، اختبارات سريعة بنقاط، ومتصدرين بتنافس فيهم دفعتك.</p>
+    <div class="avpile">${AVS.slice(0,7).map((_,i)=>avHtml(i,54)).join("")}</div></div></aside>
+  <main class="auth-main"><a class="backlink" href="#/welcome">${I("arrowR",16)} الرئيسية</a>${brandBlock(false)}${inner}</main></div>`;
+const authTabs = cur => `<div class="seg" role="tablist"><button type="button" class="${cur==='login'?'on':''}" data-act="go" data-m="login">تسجيل دخول</button><button type="button" class="${cur==='signup'?'on':''}" data-act="go" data-m="signup">حساب جديد</button></div>`;
+const mailNote = () => API_LIVE ? "هنبعتلك كود تحقق من 6 أرقام على جيميلك، والحساب بيتفتح بعد ما تأكده." : "نسخة تجريبية: مفيش سيرفر لسه، فالكود بيظهر على الشاشة. الحسابات محفوظة على جهازك بس.";
+function authHead(t,sub){ return `<h1>${t}</h1><p class="sub">${sub}</p>`; }
+function links(){
+  return `<div style="display:flex;justify-content:center;margin-top:6px"><button type="button" class="alink" data-act="go" data-m="reset">نسيت كلمة السر؟</button></div>`;
+}
+function openAuth(m){
+  AUTH.mode = m||"login"; AUTH.step = 1; AUTH.code = ""; AUTH.tries = 0;
+  if(location.hash==="#/auth") route(); else location.hash = "#/auth";
+}
+function signupForm(){
+  return authShell(`${authTabs("signup")}${authHead("اعمل حسابك","اسمك وبريد Gmail وكلمة سر، واختار أفاتار يشبهك.")}
+    <form class="fcard" data-form="signup" novalidate>
+      <div class="field" id="f-user"><label for="in-user">اسم المستخدم</label><input id="in-user" value="${esc(AUTH.name)}" placeholder="اسمك الثلاثي" autocomplete="name"></div>
+      <div class="field" id="f-mail"><label for="in-mail">بريد Gmail</label><input id="in-mail" value="${esc(AUTH.mail)}" placeholder="name@gmail.com" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right"></div>
+      ${pwField("pass","كلمة السر","6 حروف على الأقل")}
+      <div class="field"><label>اختار أفاتارك</label><div class="avstrip">${AVS.map((_,i)=>`<button type="button" class="${AUTH.av===i?'on':''}" data-act="avsign" data-i="${i}" aria-label="أفاتار ${i+1}">${avHtml(i,56)}</button>`).join("")}</div></div>
+      <div class="msg" id="m1" role="alert"></div>
+      <button class="btn g" type="submit">ابعت كود التحقق ${I("arrow",16)}</button>
+      <div class="msg info show">${mailNote()}</div>
+    </form>`);
+}
+function otpStep(mode){
+  const isReset = mode==="reset";
+  return authShell(`${authHead(isReset?"كلمة سر جديدة":"أكّد بريدك",`بعتنالك كود تحقق على <b dir="ltr">${esc(AUTH.mail)}</b>`)}
+    <form class="fcard" data-form="otp-${mode}" novalidate>
+      <div class="field" id="f-otp"><label for="in-otp">كود التحقق (6 أرقام)</label>
+        <input class="otp" id="in-otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="······" dir="ltr"></div>
+      ${isReset?pwField("pass","كلمة السر الجديدة","6 حروف على الأقل"):``}
+      <div class="msg" id="m2" role="alert"></div>
+      <button class="btn g" type="submit">${isReset?"احفظ كلمة السر":"تحقق وافتح الحساب"}</button>
+      <div id="otp-timer" style="text-align:center;font-size:13px;color:var(--mute);margin:4px 0 10px"></div>
+      <button class="btn ghost" type="button" id="otp-resend" style="display:none" data-act="resend">ابعت الكود تاني</button>
+      ${AUTH.sending ? `<div class="msg info show">بنجهز الكود…</div>`
+        : AUTH.sent==="ok" ? `<div class="msg info show">الكود اتبعت على بريدك. لو مش لاقيه بص في الـ Spam.</div>`
+        : AUTH.sent==="fail" ? `<div class="msg bad show">مش قادرين نبعت الإيميل دلوقتي. جرّب تاني بعد شوية.</div>`
+        : `<div class="msg info show">نسخة تجريبية — الكود دلوقتي: <b class="num" style="letter-spacing:3px">${AUTH.code}</b></div>`}
+      <button class="btn ghost" type="button" data-act="go" data-m="${mode}">تغيير البيانات</button>
+    </form>`);
+}
+function loginForm(){
+  return authShell(`${authTabs("login")}${authHead("أهلاً بيك تاني 👋","بريد Gmail وكلمة السر.")}
+    <form class="fcard" data-form="login" novalidate>
+      <div class="field" id="f-mail"><label for="in-mail">بريد Gmail</label><input id="in-mail" placeholder="name@gmail.com" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right"></div>
+      ${pwField("pass","كلمة السر","••••••")}
+      <div class="msg" id="m1" role="alert"></div>
+      <button class="btn g" type="submit">دخول ${I("arrow",16)}</button>
+      ${links()}
+    </form>`);
+}
+function resetForm(){
+  return authShell(`${authHead("نسيت كلمة السر","اكتب بريد Gmail اللي عملت بيه الحساب، وهنبعتلك كود استعادة.")}
+    <form class="fcard" data-form="reset" novalidate>
+      <div class="field" id="f-mail"><label for="in-mail">بريد Gmail</label><input id="in-mail" value="${esc(AUTH.mail)}" placeholder="name@gmail.com" inputmode="email" dir="ltr" style="text-align:right"></div>
+      <div class="msg" id="m1" role="alert"></div>
+      <button class="btn g" type="submit">ابعت كود الاستعادة</button>
+      <div style="display:flex;justify-content:center;margin-top:6px"><button type="button" class="alink" data-act="go" data-m="login">رجوع لتسجيل الدخول</button></div>
+    </form>`);
+}
+
+/* ================= الصفحة الافتتاحية (من غير تسجيل دخول) ================= */
+function viewLanding(){
+  const ne = nextExam(), cc = ne ? course(ne.course) : COURSES[0], days = ne ? daysTo(ne) : 0;
+  const plan = buildPlan();
+  let tk = (plan[T_ISO]||[]).slice(0,3);
+  if(!tk.length) tk = cc.chapters.slice(0,3).map((_,i)=>({course:cc.id,chapter:i}));
+  const feat = [
+    ["calendar","خطة يومية جاهزة","بتوزع فصول كل مقرر على الأيام اللي قبل امتحانه. تفتح تلاقي مهامك واضحة.","plan","var(--brand-soft)","var(--brand)"],
+    ["quiz","اختبارات بنقاط","أسئلة سريعة بعد كل مقرر، والإجابة الصح بتجيب نقاط وبونص.","quiz","var(--mint-soft)","var(--mint)"],
+    ["board","متصدرين بالدفعة","شوف ترتيبك بين زمايلك، واكسب أوسمة مع كل إنجاز.","trophy","var(--sun-soft)","#D97706"],
+    ["bot","مساعد بيجاوب فورًا","اسأله عن ميعاد أي امتحان أو مهام النهاردة من غير ما تدور.","chat","var(--vio-soft)","var(--vio)"]];
+  const exCount = EXAMS.length;
+  return `<div class="lp">
+  <header class="lp-top">${brandBlock(false)}
+    <nav class="lp-nav"><button data-act="scroll" data-t="lp-feat">المميزات</button><button data-act="scroll" data-t="lp-courses">المقررات</button><button data-act="scroll" data-t="lp-schedule">الجدول</button><button data-act="scroll" data-t="lp-how">إزاي بتشتغل</button></nav>
+    <div class="sp"></div>
+    <button class="iconbtn js-theme" data-act="theme" aria-label="تغيير المظهر">${I(curTheme()==="dark"?"sun":"moon",17)}</button>
+    <a class="btn ghost" href="#/auth" data-act="auth" data-m="login">دخول</a>
+    <a class="btn g" href="#/auth" data-act="auth" data-m="signup">ابدأ</a>
+  </header>
+  <section class="lp-in lp-hero" style="position:relative">
+    <span class="lp-blob" style="width:340px;height:340px;background:var(--brand);inset-inline-start:-120px;top:-40px;opacity:.28"></span>
+    <span class="lp-blob" style="width:300px;height:300px;background:var(--vio);inset-inline-end:-100px;bottom:-60px;opacity:.22"></span>
+    <div>
+      <span class="lp-badge"><i></i> مجانية · لدفعة الفرقة الرابعة</span>
+      <h1 class="lp-h1">المذاكرة<br><span class="hl">من الآخر.</span></h1>
+      <p class="lp-p">كل مقرراتك وجدول الفاينل وخطة المذاكرة اليومية في مكان واحد. افتح، شوف مهام النهاردة، وابدأ.</p>
+      <div class="lp-cta">
+        <a class="btn g" href="#/auth" data-act="auth" data-m="signup">ابدأ دلوقتي ${I("arrow",18)}</a>
+        <a class="btn ghost" href="#/auth" data-act="auth" data-m="login">عندي حساب</a>
+      </div>
+      <div class="lp-proof"><div class="avpile">${[0,3,1,4,7].map(i=>avHtml(i,38)).join("")}</div><span>دفعتك كلها في مكان واحد</span></div>
+    </div>
+    <div class="lp-stack" aria-hidden="true">
+      <div class="lp-card lp-c1"><div style="flex:1;min-width:0"><span class="eyebrow">${ne?"أقرب امتحان":"الفاينل"}</span><b class="t">${esc(cc.name)}</b><small style="color:#B9BFD0">${ne?ne.wd+" "+ne.label:""}</small></div>
+        <div class="dn"><b class="num">${days}</b><span>${days===0?"النهاردة":"يوم"}</span></div></div>
+      <div class="lp-card lp-c2"><b style="display:block;font-size:14px;margin-bottom:4px">مهام النهاردة</b>
+        ${tk.map((k,i)=>{ const c=course(k.course); return `<div class="tk"><span class="tick" style="${i===0?'background:var(--mint);border-color:var(--mint)':''}">${i===0?I("check",12):""}</span><span>${esc(c.chapters[k.chapter])}</span></div>`; }).join("")}</div>
+      <div class="lp-card lp-c3"><span>${I("bolt",17)}</span>إجابة صح +10 نقاط</div>
+      <div class="lp-card lp-c4">${avHtml(3,30)}${avHtml(1,30)}<span>${I("flame",15)} 5 أيام متتالية</span></div>
+    </div>
+  </section>
+  <div class="ticker" aria-hidden="true"><div class="tk-in">${[0,1].map(()=>`<span>${COURSES.map(c=>esc(c.short)).join("</span><span>")}</span>`).join("")}</div></div>
+  <div class="lp-in">
+    <section class="lp-sec" id="lp-feat"><span class="kick rv">المميزات</span><h2 class="rv d1">كل اللي محتاجه عشان تخلّص</h2><p class="lead rv d2">من غير تشتت ولا جداول بتعملها بإيدك.</p>
+      <div class="lp-feat">${feat.map((f,i)=>`<div class="fcd rv d${(i%3)+1}" style="--fb:${f[4]};--fc:${f[5]}"><div class="fi">${I(f[3],24)}</div><b>${f[1]}</b><p>${f[2]}</p></div>`).join("")}</div></section>
+    <section class="lp-sec" id="lp-courses"><span class="kick rv">المقررات</span><h2 class="rv d1">${COURSES.length} مقررات · ${TOTAL_CH} فصل</h2><p class="lead rv d2">كتب الفرقة الرابعة كلها متقسمة فصول، وكل فصل ليه مكانه في الخطة.</p>
+      <div class="lp-courses">${COURSES.map((c,i)=>{ const ex=examOf(c.id); return `<a class="bcard rv d${(i%3)+1}" style="--cc:${c.color}" href="#/auth" data-act="auth" data-m="signup"><div class="cic">${I("books",22)}</div><b>${esc(c.name)}</b><small>${c.chapters.length} فصول${ex&&examDate(ex)?" · امتحان "+examInfo(ex).text:""}</small></a>`; }).join("")}</div></section>
+    <section class="lp-sec" id="lp-schedule"><span class="kick rv">الجدول</span><h2 class="rv d1">جدول الفاينل</h2><p class="lead rv d2">${exCount} امتحانات، والخطة بتتحسب عليهم تلقائي.</p>
+      <div class="lp-tl">${EXAMS.map(e=>{ const c=course(e.course), dd=daysTo(e); return `<div class="tlr rv" style="--c:${c.color}"><div class="dot"><i></i><u></u></div><div class="bx"><div class="t2"><b>${esc(c.name)}</b><span>${examInfo(e).text}</span></div><span class="chip num">${dd==null?"لسه":dd<0?"خلص":dayWord(dd)}</span></div></div>`; }).join("")}</div></section>
+    <section class="lp-sec" id="lp-how"><span class="kick rv">إزاي بتشتغل</span><h2 class="rv d1">3 خطوات وخلاص</h2><p class="lead rv d2">من التسجيل لحد أول مهمة.</p>
+      <div class="lp-steps"><div class="stp rv d1"><b>اعمل حسابك</b><p>اسم وجيميل وكلمة سر، وكود تحقق بيوصلك على الإيميل. واختار أفاتارك.</p></div>
+        <div class="stp rv d2"><b>افتح خطة النهاردة</b><p>هتلاقي الفصول المطلوبة منك النهاردة، وأي حاجة اتأخرت بتظهر بعلامة.</p></div>
+        <div class="stp rv d3"><b>ذاكر واختبر نفسك</b><p>علّم الفصل كمقروء، وحل الأسئلة، وشوف ترتيبك وسط الدفعة.</p></div></div></section>
+    <section class="lp-band rv"><h2>جاهز تخلّص من الآخر؟</h2><p>الحساب مجاني وبياخد أقل من دقيقة.</p><a class="btn g" href="#/auth" data-act="auth" data-m="signup">اعمل حسابك دلوقتي ${I("arrow",18)}</a></section>
+    <footer class="lp-foot">${brandBlock(false)}<span>منصة مذاكرة الفرقة الرابعة · جميع الحقوق محفوظة</span></footer>
+  </div></div>`;
+}
+
+/* ================= اختيار الأفاتار ================= */
+function openAvSheet(){
+  closeAvSheet();
+  const cur = myAv(), d = document.createElement('div');
+  d.className = 'sheet'; d.id = 'avsheet';
+  d.innerHTML = `<div class="sh-bg" data-act="avclose"></div><div class="sh-p" role="dialog" aria-modal="true" aria-label="اختار أفاتارك">
+    <div class="sh-h"><b>اختار أفاتارك</b><button class="iconbtn" data-act="avclose" aria-label="إغلاق">${I("x",18)}</button></div>
+    <div class="avgrid">${AVS.map((_,i)=>`<button class="avopt ${i===cur?'on':''}" data-act="avpick" data-i="${i}" aria-label="أفاتار ${i+1}">${avHtml(i,72)}</button>`).join("")}</div></div>`;
+  document.body.appendChild(d);
+}
+function closeAvSheet(){ const d = document.getElementById('avsheet'); if(d) d.remove(); }
+function pickAv(i){ setMyAv(i); closeAvSheet(); toast("اتغيّر الأفاتار ✨"); route(true); }
+
+/* ================= ظهور العناصر عند التمرير ================= */
+function fx(){
+  const els = document.querySelectorAll('.rv:not(.in)');
+  if(!('IntersectionObserver' in window)){ els.forEach(e=>e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.12, rootMargin:"0px 0px -30px 0px"});
+  els.forEach(e=>io.observe(e));
+}
+
+function viewAuth(){
+  authClear();
+  if(AUTH.mode==="signup") return AUTH.step===2 ? otpStep("signup") : signupForm();
+  if(AUTH.mode==="login") return loginForm();
+  return AUTH.step===2 ? otpStep("reset") : resetForm();
+}
+function go(m){ AUTH.mode=m; AUTH.step=1; AUTH.code=""; AUTH.tries=0; route(); }
+const pwField = (id,label,ph) => `<div class="field" id="f-${id}"><label for="in-${id}">${label}</label><div class="iw"><input id="in-${id}" type="password" placeholder="${ph}" autocomplete="${id==='pass'?'current-password':'new-password'}"><button type="button" class="eye" data-act="eye" aria-label="إظهار/إخفاء">${I("eye",18)}</button></div></div>`;
+function startOtpTimer(){
+  authClear();
+  if(!document.getElementById('otp-timer')) return;
+  const tick = ()=>{
+    const s2 = Math.max(0, Math.ceil((AUTH.exp - Date.now())/1000));
+    const t = document.getElementById('otp-timer'), r = document.getElementById('otp-resend');
+    if(t) t.textContent = s2>0 ? ("الكود صالح لمدة "+s2+" ثانية") : "الكود انتهت صلاحيته، ابعت واحد جديد";
+    if(r) r.style.display = s2>0 ? "none" : "flex";
+    if(s2<=0) authClear();
+  };
+  tick(); window._otpTimer = setInterval(tick,1000);
+}
+function err(box, field, text){
+  document.querySelectorAll('.field.bad').forEach(f=>f.classList.remove('bad'));
+  const m = document.getElementById(box), f = field ? document.getElementById(field) : null;
+  if(f){ void f.offsetWidth; f.className='field bad'; const i=f.querySelector('input'); if(i) i.focus(); }
+  if(m){ m.className='msg bad show'; m.textContent=text; }
+}
+const val = id => (document.getElementById(id)||{value:""}).value;
+async function sendOtp(mode){
+  const mail = val('in-mail').trim().toLowerCase();
+  if(!validMail(mail)){ err('m1','f-mail','لازم بريد Gmail صحيح (بينتهي بـ @gmail.com).'); return; }
+  let nm = "", pass = "";
+  if(mode==="signup"){
+    nm = val('in-user').replace(/\s+/g," ").trim(); pass = val('in-pass');
+    if(nm.split(" ").filter(Boolean).length < 2){ err('m1','f-user','اكتب اسمك (اسمين على الأقل).'); return; }
+    if(pass.length < 6){ err('m1','f-pass','كلمة السر لازم 6 حروف على الأقل.'); return; }
+    AUTH.name = nm; AUTH.pass = pass;
+  }
+  AUTH.mail = mail; AUTH.mode = mode; AUTH.step = 2;
+  AUTH.code = API_LIVE ? "" : String(Math.floor(100000 + Math.random()*900000));
+  AUTH.exp = Date.now() + 120000; AUTH.tries = 0;
+  AUTH.sending = API_LIVE; AUTH.sent = API_LIVE ? "" : "demo";
+  route();
+  if(!API_LIVE){ toast(mode==="reset" ? "بعتنالك كود الاستعادة" : "بعتنالك كود التحقق"); return; }
+  const j = await api("otp.req", {mode:mode, email:mail, name:nm, pass:pass});
+  AUTH.sending = false; AUTH.sent = j.ok ? "ok" : "fail"; AUTH.err = j.error;
+  if(!j.ok){ AUTH.step = 1; AUTH.mode = mode; route(); err('m1','f-mail', msgFor(j.error)); return; }
+  route(); toast("بعتنالك كود على بريدك ✓");
+}
+async function resendOtp(){
+  if(!API_LIVE){
+    AUTH.code = String(Math.floor(100000 + Math.random()*900000));
+    AUTH.exp = Date.now() + 120000; AUTH.tries = 0;
+    route(); toast("بعتنا كود جديد"); return;
+  }
+  AUTH.sending = true; AUTH.sent = ""; route();
+  const j = await api("otp.req", {mode:AUTH.mode, email:AUTH.mail, name:AUTH.name, pass:AUTH.pass});
+  AUTH.sending = false; AUTH.sent = j.ok ? "ok" : "fail";
+  route(); toast(j.ok ? "بعتنالك كود جديد ✓" : msgFor(j.error));
+}
+async function verifyOtp(mode){
+  const v = val('in-otp').trim();
+  const pass = mode==="reset" ? val('in-pass') : AUTH.pass;
+  if(!/^\d{6}$/.test(v)){ err('m2','f-otp','اكتب الـ6 أرقام كاملة.'); return; }
+  if(mode==="reset" && pass.length < 6){ err('m2','f-pass','كلمة السر لازم 6 حروف على الأقل.'); return; }
+  if(API_LIVE){
+    const j = await api("otp.ver", {email:AUTH.mail, code:v, pass:pass, mode:mode});
+    if(!j.ok){ err('m2','f-otp', msgFor(j.error)); return; }
+    finish({name:j.user.name, mail:j.user.email}, "تم تأكيد بريدك ✓", j);
+    return;
+  }
+  if(Date.now() > AUTH.exp){ err('m2','f-otp','الكود انتهت صلاحيته. ابعت واحد جديد.'); return; }
+  if(v !== AUTH.code){
+    AUTH.tries++;
+    if(AUTH.tries>=3){ go(mode); setTimeout(()=>{ const m=document.getElementById('m1'); if(m){ m.className='msg bad show'; m.textContent='حاولت 3 مرات غلط. ابعت كود جديد.'; } },40); return; }
+    err('m2','f-otp','الكود غلط. جرّب تاني (فاضل '+(3-AUTH.tries)+' محاولات).'); return;
+  }
+  const list = accs(), ph = await hpw(pass);
+  if(mode==="signup"){
+    if(list.some(a=>a.mail===AUTH.mail)){ err('m2',null,'البريد ده اتسجّل قبل كده.'); return; }
+    list.push({name:AUTH.name, mail:AUTH.mail, pass:ph, role: list.some(x=>x.role==="admin") ? "student" : "admin"}); setAccs(list);
+    finish({name:AUTH.name, mail:AUTH.mail}, "تم تأكيد بريدك ✓");
+  } else {
+    const i = list.findIndex(a=>a.mail===AUTH.mail);
+    if(i<0){ err('m2',null,'الحساب مش موجود.'); return; }
+    list[i].pass = ph; setAccs(list);
+    finish({name:list[i].name, mail:AUTH.mail}, "كلمة السر اتغيرت ✓");
+  }
+}
+function finish(acc, msg, j){
+  authClear(); const pickedAv = AUTH.av;
+  const m = document.getElementById('m2'); if(m){ m.className='msg ok show'; m.textContent=msg; }
+  const f = document.getElementById('f-otp'); if(f) f.className='field ok';
+  setTimeout(()=>{
+    if(j){ applyUser(j); }
+    else { lsSet(K_SESS, acc.mail); loadUser(acc); PLAN = buildPlan(); }
+    if(pickedAv!=null && S.user) setMyAv(pickedAv);
+    AUTH = {mode:"signup",step:1,name:"",mail:"",pass:"",code:"",exp:0,tries:0};
+    location.hash = (ROLE==="admin") ? "#/admin" : "#/home";
+    route(); toast("أهلاً "+first(acc.name)+" 👋");
+  }, 700);
+}
+async function doLogin(){
+  const mail = val('in-mail').trim().toLowerCase(), pass = val('in-pass');
+  if(!validMail(mail)){ err('m1','f-mail','اكتب بريد Gmail صحيح.'); return; }
+  if(API_LIVE){
+    const j = await api("login", {email:mail, pass:pass});
+    if(!j.ok){ err('m1', j.error==="bad_login" ? 'f-pass' : 'f-mail', msgFor(j.error)); return; }
+    applyUser(j);
+    location.hash = (ROLE==="admin") ? "#/admin" : "#/home";
+    route(); toast("أهلاً "+first(j.user.name)+" 👋");
+    return;
+  }
+  const a = accs().find(x=>x.mail===mail);
+  if(!a){ err('m1','f-mail','مفيش حساب بالبريد ده. اعمل حساب جديد.'); return; }
+  if(!(await pwMatch(a.pass, pass))){ err('m1','f-pass','كلمة السر غلط. جرّب تاني أو استعيدها.'); return; }
+  lsSet(K_SESS, a.mail); loadUser(a); PLAN = buildPlan();
+  location.hash = (a.role==="admin") ? "#/admin" : "#/home"; route(); toast("أهلاً "+first(a.name)+" 👋");
+}
+
+/* ================= الأنيميشن بعد الرسم ================= */
+function growBars(){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelectorAll('.pb i[data-w]').forEach(el=>{ el.style.width = el.dataset.w+"%"; });
+  }));
+}
+function countUp(){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const to = Number(el.dataset.count)||0;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if(to===0 || reduce){ el.textContent = to; return; }
+    const t0 = performance.now(), dur = 800;
+    const step = t=>{
+      const p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3);
+      el.textContent = Math.round(to*e);
+      if(p<1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+document.addEventListener('pointerdown', e=>{
+  const b = e.target.closest('.btn'); if(!b || b.disabled) return;
+  const r = b.getBoundingClientRect(), s = Math.max(r.width,r.height);
+  const sp = document.createElement('span'); sp.className='ripple';
+  sp.style.width = sp.style.height = s+"px";
+  sp.style.left = (e.clientX-r.left-s/2)+"px"; sp.style.top = (e.clientY-r.top-s/2)+"px";
+  b.appendChild(sp); setTimeout(()=>sp.remove(),600);
+});
+
+/* ================= أحداث (بدون onclick داخل HTML) ================= */
+document.addEventListener('click', e=>{
+  const t = e.target.closest('[data-act]'); if(!t) return;
+  const a = t.dataset.act;
+  if(a==="mark") markDone(t.dataset.id, Number(t.dataset.i));
+  else if(a==="ans") answerQ(Number(t.dataset.k));
+  else if(a==="ask") ask(t.dataset.q);
+  else if(a==="send") ask();
+  else if(a==="logout") logout();
+  else if(a==="go"){ e.preventDefault(); go(t.dataset.m); }
+  else if(a==="resend") resendOtp();
+  else if(a==="theme") applyTheme(curTheme()==="dark"?"light":"dark");
+  else if(a==="auth"){ e.preventDefault(); openAuth(t.dataset.m||"login"); }
+  else if(a==="scroll"){ e.preventDefault(); const el=document.getElementById(t.dataset.t); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }
+  else if(a==="avopen") openAvSheet();
+  else if(a==="bookopen"){ e.preventDefault(); openBook(t.dataset.id, t.dataset.i); }
+  else if(a==="bookclose"){ e.preventDefault(); closeBook(); }
+  else if(a==="textopen"){ e.preventDefault(); openChapterText(t.dataset.id, t.dataset.i); }
+  else if(a==="textclose"){ e.preventDefault(); closeChapterText(); }
+  else if(a==="avpick") pickAv(Number(t.dataset.i));
+  else if(a==="avclose") closeAvSheet();
+  else if(a==="avsign"){ AUTH.av = Number(t.dataset.i); document.querySelectorAll('[data-act="avsign"]').forEach(b=>b.classList.toggle('on',Number(b.dataset.i)===AUTH.av)); }
+  else if(a==="eye"){ const i=t.parentElement.querySelector('input'); i.type = i.type==="password"?"text":"password"; }
+  else if(a==="again"){ e.preventDefault(); if(location.hash==="#/quiz/"+(QZ&&QZ.id)) return; route(); }
+});
+document.addEventListener('submit', e=>{
+  const f = e.target.closest('[data-form]'); if(!f) return;
+  e.preventDefault();
+  const k = f.dataset.form;
+  if(k==="signup") sendOtp("signup");
+  else if(k==="reset") sendOtp("reset");
+  else if(k==="login") doLogin();
+  else if(k==="otp-signup") verifyOtp("signup");
+  else if(k==="otp-reset") verifyOtp("reset");
+});
+document.addEventListener('input', e=>{
+  if(e.target.id==="in-otp") e.target.value = e.target.value.replace(/[^0-9]/g,'');
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==="Enter" && e.target.id==="cin"){ e.preventDefault(); ask(); }
+});
+
+/* ================= الراوتر ================= */
+let lastHash = null;
+function route(keepScroll){
+  const h = location.hash || "#/home";
+  const p = h.replace(/^#\/?/,"").split("/");
+  const name = p[0] || "home";
+  authClear();
+  if(!S.user){
+    if(name!=="auth" && name!=="welcome"){ location.hash="#/welcome"; return; }
+    app.innerHTML = name==="welcome" ? viewLanding() : viewAuth();
+    window.scrollTo(0,0); lastHash = h;
+    if(name==="auth" && AUTH.step===2) startOtpTimer();
+    fx();
+    return;
+  }
+  if(name==="auth" || name==="welcome"){ location.hash="#/home"; return; }
+  PLAN = buildPlan();
+  let inner, active = TAB[name]||"", extra="";
+  switch(name){
+    case "plan": inner = viewPlan(); break;
+    case "books": inner = viewBooks(); break;
+    case "course": inner = viewCourse(p[1]); active="#/books"; break;
+    case "read": inner = viewRead(p[1], p[2]); break;
+    case "sum": inner = viewSum(p[1], p[2]); active="#/books"; break;
+    case "quiz": inner = p[1] ? viewQuiz(p[1], p[2]) : viewQuizList(); break;
+    case "leaderboard": inner = viewLeaderboard(); break;
+    case "profile": inner = viewProfile(); active=""; break;
+    case "chat": inner = viewChat(); extra="chatpad"; break;
+    case "admin": inner = viewAdmin(p[1], p[2]); active=""; break;
+    default: inner = viewHome(); active="#/home";
+  }
+  const y = window.scrollY;
+  app.innerHTML = shell(inner, active, extra);
+  if(keepScroll===true && lastHash===h) window.scrollTo(0,y); else window.scrollTo(0,0);
+  lastHash = h;
+  if(name==="quiz" && p[1] && document.getElementById('qbox')) startQuiz(p[1], p[2]);
+  else QZ = null;
+  growBars(); growRings(); countUp(); fx();
+  if(name==="chat") setTimeout(()=>{ const b=document.getElementById('chatbox'); if(b&&b.lastElementChild) b.lastElementChild.scrollIntoView({block:'end'}); },60);
+}
+
+/* ================= طبقة السيرفر ================= */
+const API_LIVE = !!MAIL_API.url;
+const K_SESS2 = "manhag_sess";
+let SESSION = "", ROLE = "student", SERVER_BOARD = null, saveTimer = null;
+let SERVER_STALE = false, AI_ON = false;
+function setSession(t){ SESSION = t||""; try{ if(t) localStorage.setItem(K_SESS2,t); else localStorage.removeItem(K_SESS2); }catch(e){} }
+try{ SESSION = localStorage.getItem(K_SESS2)||""; }catch(e){}
+function msgFor(e){
+  e = String(e||"");
+  if(e==="cooldown") return "استنى شوية قبل ما تطلب كود تاني.";
+  if(e==="daily_limit") return "وصلنا حد الإرسال النهاردة، جرّب بكرة.";
+  if(e==="email_taken") return "البريد ده معمول بيه حساب قبل كده. سجّل دخول أو استعيد كلمة السر.";
+  if(e==="no_account") return "مفيش حساب بالبريد ده. اعمل حساب جديد الأول.";
+  if(e==="bad_login") return "البريد أو كلمة السر غلط.";
+  if(e==="bad_code") return "الكود غلط. جرّب تاني.";
+  if(e==="code_expired") return "الكود انتهت صلاحيته. ابعت واحد جديد.";
+  if(e==="too_many_tries") return "حاولت كتير. ابعت كود جديد.";
+  if(e==="bad_name") return "اكتب اسمك (اسمين على الأقل).";
+  if(e==="bad_pass") return "كلمة السر لازم 6 حروف على الأقل.";
+  if(e==="bad_email") return "اكتب بريد صحيح.";
+  if(e==="no_code") return "مفيش كود مطلوب. ابعت كود جديد.";
+  if(e.indexOf("brevo_")===0) return "الإرسال مش متاح دلوقتي. جرّب بعد شوية.";
+  if(e==="bad_token") return "السيرفر لسه على النسخة القديمة من السكربت. محتاج تعيد نشر manhag-server.gs كنسخة جديدة (Deploy ← Manage deployments ← New version).";
+  if(e==="bad_response") return "رد السيرفر مش مفهوم — غالبًا النسخة القديمة شغالة. راجع خطوات النشر.";
+  if(e==="no_body") return "الطلب مرفوض من السيرفر. راجع النشر.";
+  if(e==="network") return "مش قادر أوصل للسيرفر. اتأكد من النت وجرّب تاني.";
+  if(e==="no_session") return "الجلسة انتهت. سجّل دخول تاني.";
+  if(e==="not_admin") return "الحساب ده مش أدمن.";
+  if(e==="send_failed") return "الإرسال فشل. راجع إعدادات بريفو في السكربت.";
+  if(e==="ai_daily_limit") return "المساعد وصل حده النهاردة. جرّب بكرة.";
+  if(e==="no_ai_key") return "المساعد الذكي مش متظبط لسه.";
+  return "حصلت مشكلة، جرّب تاني.";
+}
+async function api(a, p){
+  if(!API_LIVE) return {ok:false, offline:true};
+  try{
+    const payload = Object.assign({t:MAIL_API.token, a:a, session:SESSION}, p||{});
+    const r = await fetch(MAIL_API.url, {method:"POST", redirect:"follow", mode:"cors",
+      headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload)});
+    const txt = await r.text();
+    let j = null; try{ j = JSON.parse(txt); }catch(e){}
+    if(!j) return {ok:false, error:"bad_response"};
+    if(j.error==="bad_token" || j.error==="bad_response" || j.error==="no_body") SERVER_STALE = true;
+    if(j.session) setSession(j.session);
+    return j;
+  }catch(e){ return {ok:false, error:"network"}; }
+}
+function pickState(){
+  return { done:S.done||{}, awarded:S.awarded||{}, solved:S.solved||{}, perfect:S.perfect||{}, best:S.best||{},
+           points:S.points||0, quizzes:S.quizzes||0, correct:S.correct||0, streak:S.streak||0,
+           lastDay:S.lastDay||null, planStart:S.planStart||T_ISO, avatar:(S.avatar==null?null:S.avatar), chans:S.chans||{}, chat:(S.chat||[]).slice(-40) };
+}
+function hydrate(c){
+  if(!c) return;
+  if(c.courses && c.courses.length){ COURSES.length=0; c.courses.forEach(x=>COURSES.push(x)); }
+  if(c.questions){ Object.keys(QUESTIONS).forEach(k=>{ delete QUESTIONS[k]; }); Object.keys(c.questions).forEach(k=>{ QUESTIONS[k]=c.questions[k]; }); }
+  if(c.exams && c.exams.length){ EXAMS.length=0; c.exams.forEach(x=>EXAMS.push(x)); }
+  TOTAL_CH = COURSES.reduce((n,x)=>n+x.chapters.length,0);
+}
+function applyUser(j){
+  S = Object.assign(fresh(), j.state||{});
+  S.user = {name:j.user.name, email:j.user.email};
+  if(S.avatar==null){ const v=lsGet(K_AV+S.user.email,null); if(v!=null) S.avatar=v; }
+  ROLE = j.user.role || "student";
+  hydrate(j.content);
+  if(j.board) SERVER_BOARD = j.board;
+  touchStreak();
+  PLAN = buildPlan();
+  save();
+}
+async function bootRemote(){
+  if(!API_LIVE || !SESSION) return;
+  const j = await api("state");
+  if(j && j.ok){ applyUser(j); }
+  else { setSession(""); SESSION=""; }
+}
+
+window.addEventListener("hashchange", ()=>route());
+async function serverCheck(){
+  if(!API_LIVE) return;
+  const p = await api("ping");
+  if(p && p.ok && p.service === "manhag"){ SERVER_STALE = false; AI_ON = !!p.ai; }
+  else { SERVER_STALE = true; }
+}
+(async function start(){
+  try{ await bootRemote(); }catch(e){}
+  try{ await serverCheck(); }catch(e){}
+  route();
+})();
+
+/* ============ الإدارة (أدمن) ============ */
+const K_COV="manhag_courses_ov", K_QX="manhag_q_extra";
+const Q_BASE = JSON.parse(JSON.stringify(QUESTIONS));
+let ADM_STUDENTS = null, ADM_LOADING = false;
+function isAdmin(){
+  if(API_LIVE) return ROLE === "admin";
+  const a = S.user && accs().find(x=>x.mail===S.user.email);
+  return !!(a && a.role==="admin");
+}
+function applyOverrides(){
+  if(API_LIVE) return;              // المحتوى جاي من السيرفر أصلاً
+  const cov = lsGet(K_COV,{}), qx = lsGet(K_QX,{});
+  COURSES.forEach(c=>{ if(Array.isArray(cov[c.id]) && cov[c.id].length) c.chapters = cov[c.id].slice(); });
+  Object.keys(Q_BASE).forEach(id=>{
+    QUESTIONS[id] = Q_BASE[id].concat((qx[id]||[]).map(x=>({q:x.q,o:x.o.slice(),a:x.a,extra:true})));
+  });
+  TOTAL_CH = COURSES.reduce((n,c)=>n+c.chapters.length,0);
+}
+applyOverrides();
+
+async function apiSend(to, code, mode){
+  if(!MAIL_API.url) return {demo:true};
+  try{
+    const r = await fetch(MAIL_API.url, {
+      method:"POST", redirect:"follow", mode:"cors",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({token:MAIL_API.token, to:to, code:code, mode:mode||"signup"})
+    });
+    const t = await r.text();
+    let j = null; try{ j = JSON.parse(t); }catch(e){}
+    if(j && typeof j.ok !== "undefined") return j;
+    return {ok:false, error:"bad_response"};
+  }catch(e){ return {ok:false, error:"network"}; }
+}
+
+const totalChs = () => COURSES.reduce((n,c)=>n+c.chapters.length,0);
+function stuData(mail){ return lsGet(K_DATA+mail, {}); }
+function stuProg(mail){
+  const d = stuData(mail), done = Object.keys(d.done||{}).length;
+  return Math.round(done*100/Math.max(1,totalChs()));
+}
+function admTabs(cur){
+  const t=[["#/admin","overview","نظرة عامة"],["#/admin/students","students","الطلبة"],["#/admin/courses","courses","المقررات"],["#/admin/questions","questions","الأسئلة"],["#/admin/results","results","النتائج"],["#/admin/accounts","accounts","الحسابات"]];
+  return `<div class="adm-tabs">`+t.map(x=>`<a href="${x[0]}" class="${cur===x[1]?'on':''}">${x[2]}</a>`).join("")+`</div>`;
+}
+function admWrap(inner,cur){
+  return `<div class="adm-panel"><h1>لوحة الإدارة</h1><p class="sub">إدارة المحتوى والطلبة والنتائج.</p>`+admTabs(cur)+inner+`</div>`;
+}
+function viewAdmin(sub, sub2){
+  if(!isAdmin()){
+    return `<h1>مش مسموح</h1><p class="sub">الصفحة دي للإدارة بس.</p><div class="card"><a class="btn" href="#/home">ارجع للرئيسية</a></div>`;
+  }
+  if(API_LIVE && ADM_STUDENTS === null && !ADM_LOADING) loadAdmin();
+  const s = sub || "overview";
+  if(s==="students") return admWrap(admStudents(),"students");
+  if(s==="courses")  return admWrap(admCourses(),"courses");
+  if(s==="questions")return admWrap(admQuestions(sub2),"questions");
+  if(s==="results")  return admWrap(admResults(),"results");
+  if(s==="accounts") return admWrap(admAccounts(),"accounts");
+  return admWrap(admOverview(),"overview");
+}
+async function loadAdmin(){
+  if(!API_LIVE){ return; }
+  ADM_LOADING = true;
+  const j = await api("admin.students");
+  ADM_LOADING = false;
+  ADM_STUDENTS = j.ok ? (j.students||[]) : [];
+  route(true);
+}
+function admPeople(){
+  if(API_LIVE) return ADM_STUDENTS || [];
+  return accs().map(a=>{
+    const d = stuData(a.mail);
+    return {name:a.name, email:a.mail, role:a.role||"student", points:d.points||0, quizzes:d.quizzes||0, correct:d.correct||0, done:Object.keys(d.done||{}).length};
+  });
+}
+function progOfDone(done){ return Math.round((done||0)*100/Math.max(1,totalChs())); }
+function admOverview(){
+  const people = admPeople(), chs = totalChs();
+  const qs = Object.keys(QUESTIONS).reduce((n,id)=>n+QUESTIONS[id].length,0);
+  const st = people.filter(p=>p.role!=="admin");
+  const avg = st.length ? Math.round(st.reduce((n,p)=>n+progOfDone(p.done),0)/st.length) : 0;
+  const admins = people.filter(p=>p.role==="admin").length;
+  const last = people.slice(-4).reverse();
+  return `<div class="stats">
+      <div class="stat"><b class="num">${st.length}</b><span>طالب</span></div>
+      <div class="stat"><b class="num">${avg}%</b><span>متوسط التقدم</span></div>
+      <div class="stat"><b class="num">${qs}</b><span>سؤال</span></div>
+    </div>
+    <div class="card full">
+      <div class="row"><div class="ic">${I("books",16)}</div><div class="t2"><b>المحتوى</b><span>${COURSES.length} مقرر · ${chs} فصل · ${admins} أدمن</span></div><a class="chip" href="#/admin/courses">تعديل</a></div>
+      <div class="row"><div class="ic">${I("quiz",16)}</div><div class="t2"><b>بنك الأسئلة</b><span>${qs} سؤال في ${Object.keys(QUESTIONS).length} مقرر</span></div><a class="chip" href="#/admin/questions">افتح</a></div>
+      <div class="row"><div class="ic">${I("medal",16)}</div><div class="t2"><b>النتائج</b><span>درجات الطلبة والمتصدرين</span></div><a class="chip" href="#/admin/results">افتح</a></div>
+    </div>
+    <div class="card full">
+      <div class="row"><div class="ic">${I("chat",16)}</div><div class="t2"><b>إرسال الإيميل</b><span>${API_LIVE ? "مربوط بالسيرفر وبيبعت فعلاً" : "وضع تجريبي — الكود بيظهر على الشاشة"}</span></div><button class="chip" data-adm="testmail">جرّب إرسال</button></div>
+    </div>
+    ${last.length?`<div class="card full"><div class="row" style="border:0;padding-bottom:4px"><div class="t2"><b>أحدث الحسابات</b><span>آخر من سجّل</span></div><a class="chip" href="#/admin/students">الكل</a></div>
+      <table class="tbl"><tbody>${last.map(a=>`<tr><td>${esc(a.name)}<span class="mini" dir="ltr">${esc(a.email)}</span></td><td style="text-align:left"><span class="chip ${a.role==="admin"?'gold':'g'}">${a.role==="admin"?"أدمن":"طالب"}</span></td></tr>`).join("")}</tbody></table></div>`:``}`;
+}
+function admStudents(){
+  const list = admPeople().filter(a=>a.role!=="admin");
+  if(API_LIVE && ADM_STUDENTS===null) return `<div class="card full"><div class="empty">بيحمّل بيانات الطلبة…</div></div>`;
+  if(!list.length) return `<div class="card full"><div class="empty">لسه مفيش طلبة مسجلين. أول حساب جديد بيبقى أدمن تلقائيًا.</div></div>`;
+  return `<div class="card full">
+    <div class="adm-f" style="margin-bottom:10px"><input id="adm-search" data-admf="search" placeholder="دوّر بالاسم أو البريد…"></div>
+    <table class="tbl tbl-stu" id="adm-stu-tbl"><thead><tr><th>الطالب</th><th>التقدم</th><th>النقاط</th><th>اختبارات</th><th></th></tr></thead><tbody>
+    ${list.map(a=>`<tr data-row="${esc(a.email)}"><td>${esc(a.name)}<span class="mini" dir="ltr">${esc(a.email)}</span></td><td class="num">${progOfDone(a.done)}%</td><td class="num">${a.points}</td><td class="num">${a.quizzes}</td><td style="text-align:left"><button class="del" data-adm="delacc" data-m="${esc(a.email)}">حذف</button></td></tr>`).join("")}
+    </tbody></table>
+  </div>`;
+}
+function admCourses(){
+  return COURSES.map(c=>`<div class="card full">
+    <div class="row" style="border:0;padding-bottom:8px"><div class="t2"><b>${esc(c.name)}</b><span>${c.chapters.length} فصل</span></div></div>
+    ${c.chapters.map((t,i)=>`<div class="chp"><input data-admf="ch" data-c="${c.id}" data-i="${i}" value="${esc(t)}"><button class="del" data-adm="delch" data-c="${c.id}" data-i="${i}">حذف</button></div>`).join("")}
+    <div class="chp chp-add"><input data-admf="newch" data-c="${c.id}" placeholder="اسم فصل جديد"><button class="add" data-adm="addch" data-c="${c.id}">إضافة</button></div>
+  </div>`).join("");
+}
+function admQuestions(cur){
+  const id = cur || COURSES[0].id;
+  const qs = QUESTIONS[id]||[];
+  const c = course(id) || COURSES[0];
+  return `<div class="adm-tabs">${COURSES.map(x=>`<a href="#/admin/questions/${x.id}" class="${x.id===id?'on':''}">${esc(x.short)}</a>`).join("")}</div>
+  <div class="card full">
+    <div class="row" style="border:0;padding-bottom:6px"><div class="t2"><b>${esc(c.short)}</b><span>${qs.length} سؤال</span></div></div>
+    ${qs.length?`<table class="tbl"><tbody>${qs.map((q,i)=>`<tr><td>${esc(q.q)}<span class="mini">الإجابة الصح: ${esc(q.o[q.a]||"—")}</span></td><td style="text-align:left">${q.id?`<button class="del" data-adm="delq" data-c="${id}" data-i="${i}" data-qid="${q.id}">حذف</button>`:`<span class="chip">أساسي</span>`}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">مفيش أسئلة للمقرر ده.</div>`}
+  </div>
+  <form class="card full" id="adm-q-form" novalidate>
+    <div class="t2" style="margin-bottom:10px"><b>أضف سؤال</b><span>اكتب السؤال و4 اختيارات وحدد الصح</span></div>
+    <div class="adm-f">
+      <div><label>السؤال</label><input id="q-text" placeholder="نص السؤال"></div>
+      <div class="opts">
+        ${[0,1,2,3].map(i=>`<div class="opt-r"><input type="radio" name="q-ok" value="${i}" ${i===0?"checked":""}><input id="q-o${i}" placeholder="اختيار ${i+1}"></div>`).join("")}
+      </div>
+      <button class="btn" type="submit">أضف السؤال</button>
+      <input type="hidden" id="q-course" value="${id}">
+    </div>
+  </form>`;
+}
+function admResults(){
+  const list = admPeople().filter(a=>a.role!=="admin")
+    .map(a=>({name:a.name,email:a.email,pts:a.points,qz:a.quizzes,ok:a.correct,pr:progOfDone(a.done)}))
+    .sort((x,y)=>y.pts-x.pts);
+  if(!list.length) return `<div class="card full"><div class="empty">مفيش نتائج لسه.</div></div>`;
+  return `<div class="card full"><table class="tbl tbl-res"><thead><tr><th>#</th><th>الطالب</th><th>النقاط</th><th>اختبارات</th><th>إجابات صح</th><th>التقدم</th></tr></thead><tbody>
+    ${list.map((r,i)=>`<tr><td class="num">${i+1}</td><td>${esc(r.name)}<span class="mini" dir="ltr">${esc(r.email)}</span></td><td class="num">${r.pts}</td><td class="num">${r.qz}</td><td class="num">${r.ok}</td><td class="num">${r.pr}%</td></tr>`).join("")}
+  </tbody></table></div>`;
+}
+function admAccounts(){
+  const list = admPeople();
+  if(!list.length) return `<div class="card full"><div class="empty">مفيش حسابات.</div></div>`;
+  return `<div class="card full"><table class="tbl tbl-acc"><thead><tr><th>الحساب</th><th>الدور</th><th></th></tr></thead><tbody>
+    ${list.map(a=>`<tr><td>${esc(a.name)}<span class="mini" dir="ltr">${esc(a.email)}</span></td><td><span class="chip ${a.role==="admin"?'gold':'g'}">${a.role==="admin"?"أدمن":"طالب"}</span></td>
+      <td style="text-align:left;white-space:nowrap"><button class="add" data-adm="role" data-m="${esc(a.email)}">${a.role==="admin"?"خلّيه طالب":"خلّيه أدمن"}</button> <button class="del" data-adm="delacc" data-m="${esc(a.email)}">حذف</button></td></tr>`).join("")}
+  </tbody></table></div>`;
+}
+async function admRefresh(){
+  const j = await api("state");
+  if(j.ok){ hydrate(j.content); if(j.board) SERVER_BOARD = j.board; }
+  ADM_STUDENTS = null; loadAdmin();
+  route(true);
+}
+function chsOf(cid){ const c = COURSES.find(x=>x.id===cid); return c ? c.chapters.slice() : []; }
+function saveChs(cid, arr){
+  if(API_LIVE){ api("admin.chapters", {courseId:cid, chapters:arr}).then(admRefresh); return; }
+  const cov = lsGet(K_COV,{}); cov[cid] = arr; lsSet(K_COV,cov); applyOverrides(); route(true);
+}
+
+/* ===== أحداث لوحة الإدارة ===== */
+document.addEventListener("change", e=>{
+  const el = e.target.closest("[data-admf]");
+  if(!el) return;
+  if(el.dataset.admf==="ch"){
+    const c = el.dataset.c, i = +el.dataset.i, arr = chsOf(c);
+    if(!arr.length) return;
+    arr[i] = el.value.trim() || arr[i];
+    saveChs(c, arr); toast("اتحفظ");
+  }
+});
+document.addEventListener("input", e=>{
+  const el = e.target.closest('[data-admf="search"]');
+  if(!el) return;
+  const q = el.value.trim().toLowerCase();
+  document.querySelectorAll("#adm-stu-tbl tbody tr").forEach(tr=>{
+    tr.style.display = (!q || tr.textContent.toLowerCase().indexOf(q)>=0) ? "" : "none";
+  });
+});
+document.addEventListener("click", async e=>{
+  const el = e.target.closest("[data-adm]");
+  if(!el) return;
+  const act = el.dataset.adm;
+
+  if(act==="delch"){
+    const c = el.dataset.c, i = +el.dataset.i, arr = chsOf(c);
+    arr.splice(i,1); saveChs(c, arr); toast("الفصل اتشال");
+  }
+  if(act==="addch"){
+    const c = el.dataset.c;
+    const inp = document.querySelector(`[data-admf="newch"][data-c="${c}"]`);
+    const v = (inp && inp.value.trim()) || "";
+    if(!v){ toast("اكتب اسم الفصل"); return; }
+    const arr = chsOf(c); arr.push(v); saveChs(c, arr); toast("الفصل اتضاف");
+  }
+  if(act==="delq"){
+    const c = el.dataset.c, i = +el.dataset.i, qid = el.dataset.qid;
+    if(API_LIVE && qid){ await api("admin.qdel", {id:+qid}); await admRefresh(); toast("السؤال اتشال"); return; }
+    const qx = lsGet(K_QX,{}), base = Q_BASE[c].length;
+    qx[c] = (qx[c]||[]).filter((_,k)=>k+base!==i);
+    lsSet(K_QX,qx); applyOverrides(); route(true); toast("السؤال اتشال");
+  }
+  if(act==="role"){
+    const m = el.dataset.m;
+    const cur = admPeople().find(x=>x.email===m || x.mail===m);
+    const next = cur && cur.role==="admin" ? "student" : "admin";
+    if(API_LIVE){
+      await api("admin.role", {email:m, role:next});
+      ADM_STUDENTS = null; loadAdmin(); toast(next==="admin"?"بقى أدمن":"بقى طالب"); return;
+    }
+    const list = accs(), a = list.find(x=>x.mail===m);
+    if(!a) return;
+    a.role = next; setAccs(list); route(true); toast(next==="admin"?"بقى أدمن":"بقى طالب");
+  }
+  if(act==="delacc"){
+    const m = el.dataset.m;
+    if(!confirm("تحذف الحساب ده وكل بياناته؟")) return;
+    if(API_LIVE){
+      await api("admin.del", {email:m});
+      if(S.user && S.user.email===m){ setSession(""); SESSION=""; S=fresh(); location.hash="#/auth"; }
+      ADM_STUDENTS = null; loadAdmin(); toast("الحساب اتحذف"); return;
+    }
+    setAccs(accs().filter(x=>x.mail!==m));
+    try{ localStorage.removeItem(K_DATA+m); }catch(err){}
+    if(S.user && S.user.email===m){ lsSet(K_SESS,null); S=fresh(); location.hash="#/auth"; }
+    route(true); toast("الحساب اتحذف");
+  }
+  if(act==="testmail"){
+    if(!MAIL_API.url){ toast("الإرسال مش متظبط"); return; }
+    toast("بنجرب الإرسال…");
+    if(API_LIVE){
+      const j = await api("mail.test");
+      toast(j.ok ? "تم الإرسال على بريدك ✓" : "فشل: "+(j.error||"خطأ"));
+      return;
+    }
+    const r = await apiSend((S.user&&S.user.email)||"", "123456", "test");
+    toast(r.ok ? "تم الإرسال على بريدك ✓" : "فشل: "+(r.error||"خطأ"));
+  }
+});
+document.addEventListener("submit", async e=>{
+  const f = e.target.closest("#adm-q-form");
+  if(!f) return;
+  e.preventDefault();
+  const c = (document.getElementById("q-course")||{}).value;
+  const q = (document.getElementById("q-text")||{}).value.trim();
+  const o = [0,1,2,3].map(i=>((document.getElementById("q-o"+i)||{}).value||"").trim());
+  const okEl = f.querySelector('input[name="q-ok"]:checked');
+  const a = okEl ? +okEl.value : 0;
+  if(q.length < 6){ toast("اكتب نص السؤال"); return; }
+  if(o.filter(Boolean).length < 2){ toast("اكتب اختيارين على الأقل"); return; }
+  if(API_LIVE){
+    const j = await api("admin.qadd", {courseId:c, q:q, o:o.map(x=>x||"—"), a:a});
+    if(j.ok){ await admRefresh(); toast("السؤال اتضاف"); } else toast("مش عارف أضيف: "+(j.error||""));
+    return;
+  }
+  const qx = lsGet(K_QX,{});
+  (qx[c] = qx[c]||[]).push({q:q, o:o.map(x=>x||"—"), a:a});
+  lsSet(K_QX,qx); applyOverrides(); route(true); toast("السؤال اتضاف");
+});
+
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeAvSheet(); });
+
+</script>
+</body>
+</html>
