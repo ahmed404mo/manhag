@@ -528,9 +528,11 @@ form.card>.t2{margin-bottom:12px}
 .sum-body{padding:6px 18px 28px;max-width:44rem;margin-inline:auto}
 .sum-body p{margin:0 0 15px;font-size:16.6px;line-height:1.95;color:var(--ink);text-align:start;letter-spacing:0}
 .sum-body p:last-child{margin-bottom:0}
-.sum-body .sum-t{margin:0 0 18px;font-size:19px;font-weight:700;line-height:1.5;color:var(--brand-ink);padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.sum-body .sum-t{margin:0 0 16px;font-size:19px;font-weight:700;line-height:1.5;color:var(--brand-ink);padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.sum-body .sum-sub{margin:-4px 0 18px;font-size:13.5px;line-height:1.75;color:var(--mute)}
 .sum-body .sum-h{margin:26px 0 12px;font-size:17.5px;font-weight:700;line-height:1.6;color:var(--ink);border-inline-start:3px solid var(--brand);padding-inline-start:11px}
-.sum-body .sum-h:first-child{margin-top:2px}
+.sum-body .sum-h2{margin:18px 0 9px;font-size:15.6px;font-weight:700;line-height:1.65;color:var(--brand-ink);padding-inline-start:11px}
+.sum-body .sum-h:first-child,.sum-body .sum-h2:first-child{margin-top:2px}
 .sum-body ul{list-style:none;margin:0 0 16px;padding:0}
 .sum-body ul:last-child{margin-bottom:0}
 .sum-body li{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;font-size:16.6px;line-height:1.9;color:var(--ink)}
@@ -538,12 +540,37 @@ form.card>.t2{margin-bottom:12px}
 .sum-body li>i{flex:none;min-width:22px;height:22px;padding:0 5px;margin-top:4px;border-radius:7px;background:var(--brand-soft);color:var(--brand-ink);font-style:normal;font-weight:700;font-size:12.5px;line-height:22px;text-align:center;font-variant-numeric:tabular-nums}
 .sum-body li>i.sum-m{background:transparent;color:var(--brand);font-size:18px;line-height:1.9;margin-top:0;min-width:12px;padding:0;text-align:start}
 .sum-body li>span{flex:1;min-width:0}
+.sum-body .sum-code{margin:0 0 16px;padding:12px 14px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;overflow-x:auto;direction:ltr;text-align:left;-webkit-overflow-scrolling:touch}
+.sum-body .sum-code code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.4px;line-height:1.7;color:var(--ink);white-space:pre;direction:ltr;unicode-bidi:isolate}
+.sum-idx{margin:4px 0 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.sum-idx-h{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--surface2);border-bottom:1px solid var(--line2)}
+.sum-idx-h b{font-size:14.5px;font-weight:700}
+.sum-idx-h span{font-size:11.5px;color:var(--ink2)}
+.sum-irow{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--line2);color:var(--ink)}
+.sum-irow:first-of-type{border-top:0}
+.sum-irow:active{background:var(--surface2)}
+.sum-irow i{flex:none;width:24px;height:24px;border-radius:8px;background:var(--brand-soft);color:var(--brand-ink);font-style:normal;font-size:12px;font-weight:700;display:grid;place-items:center}
+.sum-irow span{flex:1;min-width:0;font-size:14.6px;line-height:1.55}
+.sum-irow b{flex:none;color:var(--mute);font-weight:400;display:grid;place-items:center}
+.sum-irow.sum-isub{padding-inline-start:26px}
+.sum-irow.sum-isub i.s{background:transparent;color:var(--mute);font-size:14px;width:14px;font-weight:400}
+.sum-irow.sum-isub span{font-size:13.6px;color:var(--ink2)}
+.sum-irow.sum-isub b{opacity:.35}
+.sum-note{margin:12px 2px 0;font-size:12px;color:var(--mute);text-align:center}
+.sum-pnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 10px;padding-top:14px;border-top:1px solid var(--line2)}
+.sum-crumb{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--brand-ink)}
+.sum-pnav .num{font-size:12px;color:var(--ink2)}
 .sum-body .cp-msg{padding:0}
 @media(max-width:430px){
 .sum-body{padding:4px 15px 24px}
 .sum-body p,.sum-body li{font-size:16.2px;line-height:1.92}
 .sum-body .sum-t{font-size:18px}
 .sum-body .sum-h{font-size:17px;margin-top:22px}
+.sum-body .sum-h2{font-size:15.2px}
+.sum-body .sum-code{padding:10px 12px;border-radius:12px}
+.sum-body .sum-code code{font-size:11.8px}
+.sum-irow{padding:10px 12px}
+.sum-irow span{font-size:14.2px}
 }
 .cp-empty{margin:26px 4px;font-size:14px;color:var(--ink2);line-height:1.9}
 .cp-msg{padding:18px 6px;display:grid;gap:2px}
@@ -1381,41 +1408,96 @@ function viewRead(id,i){
 }
 /* ---------- شاشة الملخص ---------- */
 const SUM_CACHE = {};
-function sumParagraphs(s){
-  const lines = String(s).replace(/\r/g,"").split(/\n+/).map(x=>x.trim()).filter(Boolean);
+function sumBlocks(s){
+  const raw = String(s).replace(/\r/g,"").split(/\n+/).map(x=>x.replace(/\s+$/,"")).filter(x=>x.trim());
+  const lines = raw.map(x=>x.trim());
   const BUL = /^[\u2022\u2013\u2014\-\*]\s*/;
   const LET = /^([\u0621-\u064Aa-zA-Z])[\)\.]\s+/;
   const NUM = /^([0-9\u0660-\u0669]{1,2})[\)\.\-]\s+/;
+  const ORD = /^(أولًا|أولا|ثانيًا|ثانيا|ثالثًا|ثالثا|رابعًا|رابعا|خامسًا|خامسا|سادسًا|سادسا|سابعًا|سابعا|ثامنًا|ثامنا|تاسعًا|تاسعا|عاشرًا|عاشرا|حادي عشر|ثاني عشر|ثالث عشر|رابع عشر|خامس عشر)\s*[:：]/;
+  const AR = /[\u0621-\u064A]/;
+  const CODEEND = /[\(\)\{\}\[\];,]\s*$/;
+  const CODEKEY = /^(const|final|var|return|import|class|void|if|else|for|while|switch|case|Widget|Scaffold|Column|Row|Padding|Expanded|Flexible|Container|SizedBox|Text|ListView|GridView|Navigator|MaterialPageRoute|ElevatedButton|StatefulWidget|StatelessWidget|setState|build|children|appBar|body|child)\b/;
+  const noSent = t => t.length<=140 && !/[.؟!]$/.test(t);
+  const parenOnly = t => /^\([^()]{4,90}\)$/.test(t);
+  const codeStart = t => noSent(t) && !parenOnly(t) && !AR.test(t) && (CODEEND.test(t) || CODEKEY.test(t));
+  const codeMore  = t => noSent(t) && (CODEEND.test(t) || CODEKEY.test(t));
   const isHead = t => t.length<=70 && !/[.؟!،]$/.test(t);
-  const out = []; let list = [];
-  const flush = ()=>{ if(list.length){ out.push("<ul>"+list.join("")+"</ul>"); list=[]; } };
-  const item = (mark, txt, cls) => `<li><i${cls?' class="'+cls+'"':''}>${esc(mark)}</i><span>${esc(txt)}</span></li>`;
+  const out = []; let list = []; let listLen = 0; let code = [];
+  const flushList = ()=>{
+    if(!list.length) return;
+    let buf=[], bl=0;
+    list.forEach(it=>{ if(bl && bl+it.len>1700){ out.push({t:"ul", html:"<ul>"+buf.join("")+"</ul>", text:"", len:bl}); buf=[]; bl=0; } buf.push(it.html); bl+=it.len; });
+    if(buf.length) out.push({t:"ul", html:"<ul>"+buf.join("")+"</ul>", text:"", len:bl});
+    list=[]; listLen=0;
+  };
+  const flushCode = ()=>{ if(code.length){ const txt=code.join("\n"); out.push({t:"pre", html:'<pre class="sum-code"><code>'+esc(txt)+"</code></pre>", text:"", len:txt.length}); code=[]; } };
+  const flush = ()=>{ flushList(); flushCode(); };
+  const item = (mark, txt, cls) => { listLen += txt.length; return { html: `<li><i${cls?' class="'+cls+'"':''}>${esc(mark)}</i><span>${esc(txt)}</span></li>`, len: txt.length }; };
+  const head = (txt, lvl) => { flush(); out.push({t:lvl===2?"h2":"h", html:`<h4 class="${lvl===2?"sum-h2":"sum-h"}">${esc(txt)}</h4>`, text:txt, len:0}); };
+  const para = (txt, cls) => { flush(); out.push({t:cls||"p", html:`<p${cls?' class="'+cls+'"':''}>${esc(txt)}</p>`, text:txt, len:txt.length}); };
   lines.forEach((line, idx)=>{
     let m;
+    if(code.length){ if(codeMore(line)){ code.push(raw[idx]); return; } flushCode(); }
+    if(idx<=2 && !AR.test(line) && line.length<=120 && !codeStart(line)){ para(line, "sum-sub"); return; }
     if(BUL.test(line)){ list.push(item("\u2022", line.replace(BUL,""), "sum-m")); return; }
     if((m = line.match(LET))){ list.push(item(m[1], line.slice(m[0].length))); return; }
     if((m = line.match(NUM))){
       const rest = line.slice(m[0].length);
-      if(isHead(rest)){ flush(); out.push(`<h4 class="sum-h">${esc(line)}</h4>`); }
-      else { list.push(item(m[1], rest)); }
+      if(isHead(rest)){ head(line, 2); } else { list.push(item(m[1], rest)); }
       return;
     }
-    if(idx===0 && /^الفصل\s/.test(line) && line.length<=90){ flush(); out.push(`<h3 class="sum-t">${esc(line)}</h3>`); return; }
-    if(isHead(line)){ flush(); out.push(`<h4 class="sum-h">${esc(line)}</h4>`); return; }
+    if(codeStart(line)){ flushList(); code.push(raw[idx]); return; }
+    if(idx===0 && /^الفصل\s/.test(line) && line.length<=90){ flush(); out.push({t:"t", html:`<h3 class="sum-t">${esc(line)}</h3>`, text:line, len:0}); return; }
+    if(ORD.test(line) && isHead(line)){ head(line, 2); return; }
+    if(isHead(line)){ head(line, 1); return; }
     const parts = line.split(/\s(?=[0-9\u0660-\u0669]{1,2}\)\s)/);
     if(parts.length>=3 && /[:：]\s*$/.test(parts[0])){
       const items = parts.slice(1).map(p=>{ const mm = p.match(/^([0-9\u0660-\u0669]{1,2})\)\s+([\s\S]*)$/); return mm ? item(mm[1], mm[2]) : null; });
-      if(items.every(Boolean)){ flush(); out.push(`<p>${esc(parts[0])}</p>`); out.push("<ul>"+items.join("")+"</ul>"); return; }
+      if(items.every(Boolean)){ flush(); out.push({t:"p", html:`<p>${esc(parts[0])}</p>`, text:parts[0], len:parts[0].length}); flushList(); out.push({t:"ul", html:"<ul>"+items.map(x=>x.html).join("")+"</ul>", text:"", len:line.length}); return; }
     }
-    flush(); out.push(`<p>${esc(line)}</p>`);
+    para(line);
   });
   flush();
-  return out.join("");
+  return out;
 }
-function viewSum(id, i){
+function sumParse(s){
+  const blocks = sumBlocks(s);
+  const head = []; const pages = [];
+  let cur = null; let lastHead = ""; const cont = {};
+  const start = (title, sub)=>{ cur = { title: title, html: "", len: 0, sub: !!sub }; pages.push(cur); };
+  for(const b of blocks){
+    if(b.t === "t" || b.t === "sub"){ head.push(b.html); continue; }
+    const isHead = b.t === "h" || b.t === "h2";
+    if(!cur || (isHead && cur.len >= 1800) || cur.len >= 3200){
+      if(isHead){ start(b.text, false); }
+      else {
+        let t = lastHead ? "تابع: " + lastHead : "مقدمة";
+        if(lastHead){ cont[lastHead] = (cont[lastHead]||0) + 1; if(cont[lastHead] > 1) t += " (" + cont[lastHead] + ")"; }
+        start(t, true);
+      }
+    }
+    cur.html += b.html; cur.len += b.len;
+    if(isHead) lastHead = b.text;
+  }
+  return { head: head.join(""), pages: pages };
+}
+function sumIndex(id, i, pages){
+  const rows = pages.map((p, n)=>
+    p.sub
+      ? `<a class="sum-irow sum-isub" href="#/sum/${id}/${i}/${n}"><i class="s">\u21b3</i><span>${esc(p.title)}</span><b>${I("arrowR",14)}</b></a>`
+      : `<a class="sum-irow" href="#/sum/${id}/${i}/${n}"><i>${n+1}</i><span>${esc(p.title)}</span><b>${I("arrowR",14)}</b></a>`).join("");
+  return `<div class="sum-idx"><div class="sum-idx-h"><b>الفهرس</b><span>${pages.length} صفحة</span></div>${rows}</div>`;
+}
+function sumPageNav(id, i, n, total){
+  const prev = n>0 ? `<a class="btn ghost" href="#/sum/${id}/${i}/${n-1}">${I("arrowR",16)} السابق</a>` : "";
+  const next = n<total-1 ? `<a class="btn ghost" href="#/sum/${id}/${i}/${n+1}">التالي ${I("arrow",16)}</a>` : "";
+  return `<div class="sum-pnav"><a class="sum-crumb" href="#/sum/${id}/${i}">${I("doc",14)} الفهرس</a><span class="num">صفحة ${n+1} من ${total}</span></div><div class="nav-pn">${prev}${next}</div>`;
+}
+function viewSum(id, i, pg){
   const c = course(id); i = Number(i);
   if(!c || !Number.isInteger(i) || i<0 || i>=c.chapters.length) return viewBooks();
-  setTimeout(()=>fillSum(id,i), 0);
+  setTimeout(()=>fillSum(id, i, pg), 0);
   const next = i < c.chapters.length-1 ? `<a class="btn ghost" href="#/sum/${id}/${i+1}">الملخص اللي بعده ${I("arrow",16)}</a>` : "";
   return `<div class="cbanner" style="--cc:${c.color}"><h1>الملخص</h1><p>${esc(c.chapters[i])} · ${esc(c.name)}</p></div>
     <div class="card sumcard"><div class="h"><b>ملخص الفصل ${i+1}</b><span>${esc(c.short)}</span></div>
@@ -1423,21 +1505,32 @@ function viewSum(id, i){
     <div class="nav-pn"><a class="btn ghost" href="#/read/${id}/${i}">${I("arrowR",16)} رجوع للفصل</a>${next}</div>
     <a class="btn ghost" href="#/course/${id}">كل فصول المقرر</a>`;
 }
-async function fillSum(id, i){
+async function fillSum(id, i, pg){
   const box = document.getElementById("sum-body"); if(!box) return;
   const key = id + "#" + i;
-  if(SUM_CACHE[key]){ box.innerHTML = SUM_CACHE[key]; return; }
-  let j = null;
-  try{ j = await api("chapter.text", {courseId:id, idx:i}); }catch(e){ j = null; }
+  let P = SUM_CACHE[key];
+  if(!P){
+    let j = null;
+    try{ j = await api("chapter.text", {courseId:id, idx:i}); }catch(e){ j = null; }
+    const cur0 = document.getElementById("sum-body"); if(!cur0) return;
+    const sum = (j && (j.summary || (j.data && j.data.summary))) ? String(j.summary || j.data.summary).trim() : "";
+    if(!sum){
+      const why = (j && j.error === "network") ? "معرفناش نوصل للسيرفر." : "";
+      cur0.innerHTML = `<div class="cp-msg"><b>مفيش ملخص للفصل ده لسه</b><p>الملخصات بتتكتب فصل فصل.${why?" "+esc(why):""} تقدر تقرا نص الفصل أو ترجع للفصل.</p></div>`;
+      return;
+    }
+    P = sumParse(sum);
+    SUM_CACHE[key] = P;
+  }
   const cur = document.getElementById("sum-body"); if(!cur) return;
-  const sum = (j && (j.summary || (j.data && j.data.summary))) ? String(j.summary || j.data.summary).trim() : "";
-  if(!sum){
-    const why = (j && j.error === "network") ? "معرفناش نوصل للسيرفر." : "";
-    cur.innerHTML = `<div class="cp-msg"><b>مفيش ملخص للفصل ده لسه</b><p>الملخصات بتتكتب فصل فصل.${why?" "+esc(why):""} تقدر تقرا نص الفصل أو ترجع للفصل.</p></div>`;
+  const total = P.pages.length;
+  const hasPg = !(pg === undefined || pg === null || pg === "");
+  const n = hasPg ? Math.max(0, Math.min(total-1, Number(pg)||0)) : null;
+  if(n === null || !total){
+    cur.innerHTML = P.head + (total ? sumIndex(id, i, P.pages) + `<p class="sum-note">دوس على أي صفحة تفتح لوحدها.</p>` : "");
     return;
   }
-  SUM_CACHE[key] = sumParagraphs(sum);
-  cur.innerHTML = SUM_CACHE[key];
+  cur.innerHTML = P.head + P.pages[n].html + sumPageNav(id, i, n, total);
 }
 /* ---------- الاختبار ---------- */
 function quizMsg(title, sub, id){
@@ -2115,7 +2208,7 @@ function route(keepScroll){
     case "books": inner = viewBooks(); break;
     case "course": inner = viewCourse(p[1]); active="#/books"; break;
     case "read": inner = viewRead(p[1], p[2]); break;
-    case "sum": inner = viewSum(p[1], p[2]); active="#/books"; break;
+    case "sum": inner = viewSum(p[1], p[2], p[3]); active="#/books"; break;
     case "quiz": inner = p[1] ? viewQuiz(p[1], p[2]) : viewQuizList(); break;
     case "leaderboard": inner = viewLeaderboard(); break;
     case "profile": inner = viewProfile(); active=""; break;
