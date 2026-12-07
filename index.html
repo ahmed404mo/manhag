@@ -1483,10 +1483,14 @@ function sumParse(s){
   return { head: head.join(""), pages: pages };
 }
 function sumIndex(id, i, pages){
-  const rows = pages.map((p, n)=>
-    p.sub
-      ? `<a class="sum-irow sum-isub" href="#/sum/${id}/${i}/${n}"><i class="s">\u21b3</i><span>${esc(p.title)}</span><b>${I("arrowR",14)}</b></a>`
-      : `<a class="sum-irow" href="#/sum/${id}/${i}/${n}"><i>${n+1}</i><span>${esc(p.title)}</span><b>${I("arrowR",14)}</b></a>`).join("");
+  let k = 0;
+  const rows = pages.map((p, n)=>{
+    if(p.sub){
+      return `<a class="sum-irow sum-isub" href="#/sum/${id}/${i}/${n}"><i class="s">\u21b3</i><span>${esc(p.title)}</span><b>${I("arrowR",14)}</b></a>`;
+    }
+    k++;
+    return `<a class="sum-irow" href="#/sum/${id}/${i}/${n}"><i>${k}</i><span>${esc(p.title)}</span><b>${I("arrowR",14)}</b></a>`;
+  }).join("");
   return `<div class="sum-idx"><div class="sum-idx-h"><b>الفهرس</b><span>${pages.length} صفحة</span></div>${rows}</div>`;
 }
 function sumPageNav(id, i, n, total){
