@@ -525,10 +525,26 @@ form.card>.t2{margin-bottom:12px}
 .readbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 18px 4px}
 .readbtns .btn{margin:0;height:46px;font-size:14px}
 .sumcard{overflow:visible}
-.sum-body{padding:8px 20px 24px}
-.sum-body p{margin:0 0 18px;font-size:16.5px;line-height:2.2;color:var(--ink);text-align:start;letter-spacing:.1px}
+.sum-body{padding:6px 18px 28px;max-width:44rem;margin-inline:auto}
+.sum-body p{margin:0 0 15px;font-size:16.6px;line-height:1.95;color:var(--ink);text-align:start;letter-spacing:0}
 .sum-body p:last-child{margin-bottom:0}
+.sum-body .sum-t{margin:0 0 18px;font-size:19px;font-weight:700;line-height:1.5;color:var(--brand-ink);padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.sum-body .sum-h{margin:26px 0 12px;font-size:17.5px;font-weight:700;line-height:1.6;color:var(--ink);border-inline-start:3px solid var(--brand);padding-inline-start:11px}
+.sum-body .sum-h:first-child{margin-top:2px}
+.sum-body ul{list-style:none;margin:0 0 16px;padding:0}
+.sum-body ul:last-child{margin-bottom:0}
+.sum-body li{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;font-size:16.6px;line-height:1.9;color:var(--ink)}
+.sum-body li:last-child{margin-bottom:0}
+.sum-body li>i{flex:none;min-width:22px;height:22px;padding:0 5px;margin-top:4px;border-radius:7px;background:var(--brand-soft);color:var(--brand-ink);font-style:normal;font-weight:700;font-size:12.5px;line-height:22px;text-align:center;font-variant-numeric:tabular-nums}
+.sum-body li>i.sum-m{background:transparent;color:var(--brand);font-size:18px;line-height:1.9;margin-top:0;min-width:12px;padding:0;text-align:start}
+.sum-body li>span{flex:1;min-width:0}
 .sum-body .cp-msg{padding:0}
+@media(max-width:430px){
+.sum-body{padding:4px 15px 24px}
+.sum-body p,.sum-body li{font-size:16.2px;line-height:1.92}
+.sum-body .sum-t{font-size:18px}
+.sum-body .sum-h{font-size:17px;margin-top:22px}
+}
 .cp-empty{margin:26px 4px;font-size:14px;color:var(--ink2);line-height:1.9}
 .cp-msg{padding:18px 6px;display:grid;gap:2px}
 .cp-msg b{font-size:15.5px;color:var(--ink)}
@@ -1366,7 +1382,35 @@ function viewRead(id,i){
 /* ---------- شاشة الملخص ---------- */
 const SUM_CACHE = {};
 function sumParagraphs(s){
-  return String(s).replace(/\r/g,"").split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join("");
+  const lines = String(s).replace(/\r/g,"").split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const BUL = /^[\u2022\u2013\u2014\-\*]\s*/;
+  const LET = /^([\u0621-\u064Aa-zA-Z])[\)\.]\s+/;
+  const NUM = /^([0-9\u0660-\u0669]{1,2})[\)\.\-]\s+/;
+  const isHead = t => t.length<=70 && !/[.؟!،]$/.test(t);
+  const out = []; let list = [];
+  const flush = ()=>{ if(list.length){ out.push("<ul>"+list.join("")+"</ul>"); list=[]; } };
+  const item = (mark, txt, cls) => `<li><i${cls?' class="'+cls+'"':''}>${esc(mark)}</i><span>${esc(txt)}</span></li>`;
+  lines.forEach((line, idx)=>{
+    let m;
+    if(BUL.test(line)){ list.push(item("\u2022", line.replace(BUL,""), "sum-m")); return; }
+    if((m = line.match(LET))){ list.push(item(m[1], line.slice(m[0].length))); return; }
+    if((m = line.match(NUM))){
+      const rest = line.slice(m[0].length);
+      if(isHead(rest)){ flush(); out.push(`<h4 class="sum-h">${esc(line)}</h4>`); }
+      else { list.push(item(m[1], rest)); }
+      return;
+    }
+    if(idx===0 && /^الفصل\s/.test(line) && line.length<=90){ flush(); out.push(`<h3 class="sum-t">${esc(line)}</h3>`); return; }
+    if(isHead(line)){ flush(); out.push(`<h4 class="sum-h">${esc(line)}</h4>`); return; }
+    const parts = line.split(/\s(?=[0-9\u0660-\u0669]{1,2}\)\s)/);
+    if(parts.length>=3 && /[:：]\s*$/.test(parts[0])){
+      const items = parts.slice(1).map(p=>{ const mm = p.match(/^([0-9\u0660-\u0669]{1,2})\)\s+([\s\S]*)$/); return mm ? item(mm[1], mm[2]) : null; });
+      if(items.every(Boolean)){ flush(); out.push(`<p>${esc(parts[0])}</p>`); out.push("<ul>"+items.join("")+"</ul>"); return; }
+    }
+    flush(); out.push(`<p>${esc(line)}</p>`);
+  });
+  flush();
+  return out.join("");
 }
 function viewSum(id, i){
   const c = course(id); i = Number(i);
