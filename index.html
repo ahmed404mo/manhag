@@ -542,6 +542,15 @@ form.card>.t2{margin-bottom:12px}
 .cp-pgn{position:absolute;inset-inline-end:8px;top:8px;min-width:22px;height:22px;border-radius:999px;background:rgba(17,24,39,.62);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px}
 .readbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 18px 4px}
 .readbtns .btn{margin:0;height:46px;font-size:14px}
+.podmini{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:14px}
+.podmini .pdp-play{flex:0 0 40px;width:40px;height:40px}
+.podmini .pdp-play svg{width:18px;height:18px}
+.podmini .pdp-mid{flex:1;min-width:0}
+.podmini .podmini-t{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.podmini .podmini-t b{font-size:13px;font-weight:600;color:var(--ink)}
+.podmini .pdp-times{margin:0;font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums;display:inline-flex;gap:4px;align-items:center}
+.podmini .pdp-times i{font-style:normal;opacity:.6}
+.podmini .pdp-bar{height:7px}
 .podcard .h{padding:16px 18px 4px}
 .podcard .podbody{padding:8px 18px 18px}
 .pdp{display:flex;align-items:center;gap:14px;width:100%}
@@ -891,30 +900,50 @@ const POD_ICON_PAUSE = '<svg viewBox="0 0 24 24" width="21" height="21" aria-hid
 const POD_LIVE = [];
 function podSrc(id){ const p = POD[id]; return p ? "https://res.cloudinary.com/"+POD_CLOUD+"/video/upload/"+encodeURIComponent(p.pid)+".mp3" : ""; }
 function podFmt(t){ if(!isFinite(t) || t<0) return "--:--"; t = Math.floor(t); return Math.floor(t/60)+":"+String(t%60).padStart(2,"0"); }
+const POD_AU = {};
+/* المشغل واحد لكل مادة، فاللي شغال بيفضل شغال لما تتنقل بين فصول نفس المادة */
+function podSync(st){
+  const au = st.au, card = st.card; if(!card) return;
+  const on = !au.paused && !au.ended;
+  const dur = isFinite(au.duration) && au.duration ? au.duration : 0;
+  if(st.fill) st.fill.style.width = (dur ? (au.currentTime/dur)*100 : 0).toFixed(2)+"%";
+  if(st.cur) st.cur.textContent = podFmt(au.currentTime);
+  if(st.dur) st.dur.textContent = dur ? podFmt(dur) : (card.dataset.len || "--:--");
+  if(st.bar) st.bar.setAttribute("aria-valuenow", String(dur ? Math.round(au.currentTime/dur*100) : 0));
+  card.classList.toggle("on", on);
+  if(st.btn){ st.btn.innerHTML = on ? POD_ICON_PAUSE : POD_ICON_PLAY; st.btn.setAttribute("aria-label", on ? "إيقاف مؤقت" : "تشغيل"); }
+}
 function podGet(card){
-  if(!card.__pod){
+  const key = card.dataset.id || card.dataset.src || "pod";
+  let st = POD_AU[key];
+  if(!st){
     const au = new Audio(); au.preload = "metadata"; au.src = card.dataset.src;
-    const fill = card.querySelector(".pdp-fill"), cur = card.querySelector(".pdp-cur"), dur = card.querySelector(".pdp-dur"), bar = card.querySelector(".pdp-bar");
-    const st = { au }; card.__pod = st; POD_LIVE.push(st);
-    au.addEventListener("loadedmetadata", ()=>{ dur.textContent = podFmt(au.duration); });
-    au.addEventListener("timeupdate", ()=>{
-      const p = au.duration ? (au.currentTime/au.duration)*100 : 0;
-      fill.style.width = p.toFixed(2)+"%"; cur.textContent = podFmt(au.currentTime);
-      bar.setAttribute("aria-valuenow", String(Math.round(p)));
-    });
-    au.addEventListener("play", ()=>{ card.classList.add("on"); const b = card.querySelector(".pdp-play"); b.innerHTML = POD_ICON_PAUSE; b.setAttribute("aria-label","إيقاف مؤقت"); });
-    const stop = ()=>{ card.classList.remove("on"); const b = card.querySelector(".pdp-play"); b.innerHTML = POD_ICON_PLAY; b.setAttribute("aria-label","تشغيل"); };
-    au.addEventListener("pause", stop); au.addEventListener("ended", stop);
-    au.addEventListener("error", ()=>{ dur.textContent = "تعذّر التشغيل"; });
+    st = POD_AU[key] = { id: card.dataset.id || "", au };
+    POD_LIVE.push(st);
+    au.addEventListener("loadedmetadata", ()=>podSync(st));
+    au.addEventListener("timeupdate", ()=>podSync(st));
+    au.addEventListener("play", ()=>podSync(st));
+    au.addEventListener("pause", ()=>podSync(st));
+    au.addEventListener("ended", ()=>podSync(st));
+    au.addEventListener("error", ()=>{ if(st.dur) st.dur.textContent = "تعذّر التشغيل"; });
   }
-  return card.__pod;
+  st.card = card;
+  st.fill = card.querySelector(".pdp-fill"); st.cur = card.querySelector(".pdp-cur");
+  st.dur = card.querySelector(".pdp-dur"); st.bar = card.querySelector(".pdp-bar");
+  st.btn = card.querySelector(".pdp-play");
+  podSync(st);
+  return st;
+}
+function podSyncAll(){
+  document.querySelectorAll(".podcard[data-id]").forEach(el=>{ if(POD_AU[el.dataset.id]) podGet(el); });
 }
 function podToggle(card){
   const st = podGet(card);
   if(st.au.paused){
     POD_LIVE.forEach(o=>{ if(o !== st) o.au.pause(); });
-    const pr = st.au.play(); if(pr && pr.catch) pr.catch(()=>{ card.querySelector(".pdp-dur").textContent = "تعذّر التشغيل"; });
+    const pr = st.au.play(); if(pr && pr.catch) pr.catch(()=>{ if(st.dur) st.dur.textContent = "تعذّر التشغيل"; });
   } else st.au.pause();
+  podSync(st);
 }
 function podSeek(card, clientX){
   const st = podGet(card); if(!st.au.duration) return;
@@ -924,7 +953,7 @@ function podSeek(card, clientX){
   let k = rtl ? (r.right - clientX)/r.width : (clientX - r.left)/r.width;
   k = Math.max(0, Math.min(1, k));
   st.au.currentTime = k * st.au.duration;
-  card.querySelector(".pdp-fill").style.width = (k*100).toFixed(2)+"%";
+  podSync(st);
 }
 document.addEventListener("click", e=>{
   const btn = e.target.closest && e.target.closest(".pdp-play");
@@ -941,10 +970,15 @@ document.addEventListener("keydown", e=>{
   if(e.key === "ArrowLeft"){ e.preventDefault(); st.au.currentTime = Math.max(0, st.au.currentTime - 5); }
   if(e.key === "ArrowRight"){ e.preventDefault(); st.au.currentTime = Math.min(st.au.duration, st.au.currentTime + 5); }
 });
-window.addEventListener("hashchange", ()=>{ POD_LIVE.forEach(o=>o.au.pause()); });
+window.addEventListener("hashchange", ()=>{
+  /* بنسكت الصوت لما تسيب المادة، بس لو بتتنقل بين فصول نفس المادة بيفضل شغال */
+  const m = /^#\/read\/([^\/]+)/.exec(location.hash || "");
+  const keep = m ? m[1] : "";
+  POD_LIVE.forEach(o=>{ if(!keep || o.id !== keep) o.au.pause(); });
+});
 function podCard(id){
   const p = POD[id]; if(!p) return "";
-  return `<div class="card podcard" data-src="${podSrc(id)}"><div class="h"><b>بودكاست المادة</b></div>
+  return `<div class="card podcard" data-id="${id}" data-src="${podSrc(id)}" data-len="${p.len||""}"><div class="h"><b>بودكاست المادة</b></div>
     <div class="podbody">
       <div class="pdp">
         <button class="pdp-play" type="button" aria-label="تشغيل">${POD_ICON_PLAY}</button>
@@ -954,6 +988,16 @@ function podCard(id){
         </div>
       </div>
     </div></div>`;
+}
+function podMini(id){
+  const p = POD[id]; if(!p) return "";
+  return `<div class="card podcard podmini" data-id="${id}" data-src="${podSrc(id)}" data-len="${p.len||""}">
+    <button class="pdp-play" type="button" aria-label="تشغيل">${POD_ICON_PLAY}</button>
+    <div class="pdp-mid">
+      <div class="podmini-t"><b>بودكاست المادة</b><span class="pdp-times"><span class="pdp-cur">0:00</span><i>·</i><span class="pdp-dur">${p.len||"--:--"}</span></span></div>
+      <div class="pdp-bar" role="slider" tabindex="0" aria-label="موضع التشغيل" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="pdp-fill"></div></div>
+    </div>
+  </div>`;
 }
 const chapterPreview = key => CHAPTER_FILE[key] ? "https://drive.google.com/file/d/" + CHAPTER_FILE[key] + "/preview" : "";
 const pageSrc = (id,i,n) => "pages/" + id + "/" + i + "/" + String(n).padStart(2,"0") + ".webp";
@@ -1592,6 +1636,7 @@ function viewRead(id,i){
   const prev = i>0 ? `<a class="btn ghost" href="#/read/${id}/${i-1}">${I("arrowR",16)} السابق</a>` : "";
   const next = i<c.chapters.length-1 ? `<a class="btn ghost" href="#/read/${id}/${i+1}">التالي ${I("arrow",16)}</a>` : "";
   return `<div class="cbanner" style="--cc:${c.color}"><h1>${esc(c.chapters[i])}</h1><p>${esc(c.name)} · الفصل ${i+1} من ${c.chapters.length}</p>${progBar(progressOf(id))}</div>
+    ${podMini(id)}
     <div class="card"><div class="h"><b>مذاكرة الفصل</b><span>${d?"تم ✓":"لسه"}</span></div>
       <div class="readbtns">
         <a class="btn ghost" href="#/sum/${id}/${i}">${I("doc",16)} الملخص</a>
@@ -2425,6 +2470,8 @@ function route(keepScroll){
   }
   const y = window.scrollY;
   app.innerHTML = shell(inner, active, extra);
+  /* أي مشغل بودكاست في الصفحة الجديدة بياخد حالته من المشغل الشغال (واحد لكل مادة) */
+  setTimeout(podSyncAll, 0);
   /* الصفحة اتبنت من جديد، فلوحة الكتاب بتتقفل معاها — نشيل علاماتها من الـbody */
   document.body.classList.remove("cp-on","cp-full-on");
   if(keepScroll===true && lastHash===h) window.scrollTo(0,y); else window.scrollTo(0,0);
