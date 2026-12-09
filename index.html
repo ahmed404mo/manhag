@@ -527,17 +527,17 @@ form.card>.t2{margin-bottom:12px}
 .readbtns .btn{margin:0;height:46px;font-size:14px}
 .podcard .h{padding:16px 18px 4px}
 .podcard .podbody{padding:8px 18px 18px}
-.pod{display:flex;align-items:center;gap:14px}
-.pod-play{flex:0 0 52px;width:52px;height:52px;border-radius:50%;border:0;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 12px 24px -14px rgba(255,91,46,.95);transition:transform .15s var(--ease),background .2s}
-.pod-play:hover{background:var(--brand2)}
-.pod-play:active{transform:scale(.95)}
-.pod-mid{flex:1;min-width:0}
-.pod-bar{position:relative;height:8px;border-radius:999px;background:var(--line2);cursor:pointer;touch-action:none}
-.podcard.on .pod-bar{background:var(--brand-soft)}
-.pod-fill{position:absolute;inset-block:0;inset-inline-start:0;width:0;border-radius:999px;background:var(--brand);transition:width .12s linear}
-.pod-times{display:flex;align-items:center;justify-content:space-between;margin-top:9px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
-.pod-open{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:13px;font-weight:600;color:var(--brand-ink);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;transition:border-color .2s,background .2s}
-.pod-open:hover{border-color:var(--brand);background:var(--brand-soft)}
+.pdp{display:flex;align-items:center;gap:14px;width:100%}
+.pdp-play{flex:0 0 52px;width:52px;height:52px;border-radius:50%;border:0;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 12px 24px -14px rgba(255,91,46,.95);transition:transform .15s var(--ease),background .2s}
+.pdp-play:hover{background:var(--brand2)}
+.pdp-play:active{transform:scale(.95)}
+.pdp-mid{flex:1;min-width:0}
+.pdp-bar{position:relative;height:8px;border-radius:999px;background:var(--line2);cursor:pointer;touch-action:none}
+.podcard.on .pdp-bar{background:var(--brand-soft)}
+.pdp-fill{position:absolute;inset-block:0;inset-inline-start:0;width:0;border-radius:999px;background:var(--brand);transition:width .12s linear}
+.pdp-times{display:flex;align-items:center;justify-content:space-between;margin-top:9px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.pdp-open{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:13px;font-weight:600;color:var(--brand-ink);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;transition:border-color .2s,background .2s}
+.pdp-open:hover{border-color:var(--brand);background:var(--brand-soft)}
 .sumcard{overflow:visible}
 .sumpdf{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0 0 14px;box-shadow:0 14px 34px -26px rgba(20,22,28,.55)}
 .sumpdf-f{display:block;width:100%;height:calc(100vh - 300px);min-height:480px;border:0;background:#fff}
@@ -862,7 +862,7 @@ function podFmt(t){ if(!isFinite(t) || t<0) return "--:--"; t = Math.round(t); r
 function podGet(card){
   if(!card.__pod){
     const au = new Audio(); au.preload = "metadata"; au.src = card.dataset.src;
-    const fill = card.querySelector(".pod-fill"), cur = card.querySelector(".pod-cur"), dur = card.querySelector(".pod-dur"), bar = card.querySelector(".pod-bar");
+    const fill = card.querySelector(".pdp-fill"), cur = card.querySelector(".pdp-cur"), dur = card.querySelector(".pdp-dur"), bar = card.querySelector(".pdp-bar");
     const st = { au }; card.__pod = st; POD_LIVE.push(st);
     au.addEventListener("loadedmetadata", ()=>{ dur.textContent = podFmt(au.duration); });
     au.addEventListener("timeupdate", ()=>{
@@ -870,8 +870,8 @@ function podGet(card){
       fill.style.width = p.toFixed(2)+"%"; cur.textContent = podFmt(au.currentTime);
       bar.setAttribute("aria-valuenow", String(Math.round(p)));
     });
-    au.addEventListener("play", ()=>{ card.classList.add("on"); const b = card.querySelector(".pod-play"); b.innerHTML = POD_ICON_PAUSE; b.setAttribute("aria-label","إيقاف مؤقت"); });
-    const stop = ()=>{ card.classList.remove("on"); const b = card.querySelector(".pod-play"); b.innerHTML = POD_ICON_PLAY; b.setAttribute("aria-label","تشغيل"); };
+    au.addEventListener("play", ()=>{ card.classList.add("on"); const b = card.querySelector(".pdp-play"); b.innerHTML = POD_ICON_PAUSE; b.setAttribute("aria-label","إيقاف مؤقت"); });
+    const stop = ()=>{ card.classList.remove("on"); const b = card.querySelector(".pdp-play"); b.innerHTML = POD_ICON_PLAY; b.setAttribute("aria-label","تشغيل"); };
     au.addEventListener("pause", stop); au.addEventListener("ended", stop);
     au.addEventListener("error", ()=>{ dur.textContent = "تعذّر التشغيل"; });
   }
@@ -881,27 +881,27 @@ function podToggle(card){
   const st = podGet(card);
   if(st.au.paused){
     POD_LIVE.forEach(o=>{ if(o !== st) o.au.pause(); });
-    const pr = st.au.play(); if(pr && pr.catch) pr.catch(()=>{ card.querySelector(".pod-dur").textContent = "تعذّر التشغيل"; });
+    const pr = st.au.play(); if(pr && pr.catch) pr.catch(()=>{ card.querySelector(".pdp-dur").textContent = "تعذّر التشغيل"; });
   } else st.au.pause();
 }
 function podSeek(card, clientX){
   const st = podGet(card); if(!st.au.duration) return;
-  const bar = card.querySelector(".pod-bar"), r = bar.getBoundingClientRect();
+  const bar = card.querySelector(".pdp-bar"), r = bar.getBoundingClientRect();
   if(!r.width) return;
   const rtl = getComputedStyle(bar).direction === "rtl";
   let k = rtl ? (r.right - clientX)/r.width : (clientX - r.left)/r.width;
   k = Math.max(0, Math.min(1, k));
   st.au.currentTime = k * st.au.duration;
-  card.querySelector(".pod-fill").style.width = (k*100).toFixed(2)+"%";
+  card.querySelector(".pdp-fill").style.width = (k*100).toFixed(2)+"%";
 }
 document.addEventListener("click", e=>{
-  const btn = e.target.closest && e.target.closest(".pod-play");
+  const btn = e.target.closest && e.target.closest(".pdp-play");
   if(btn){ const c = btn.closest(".podcard"); if(c){ e.preventDefault(); podToggle(c); return; } }
-  const bar = e.target.closest && e.target.closest(".pod-bar");
+  const bar = e.target.closest && e.target.closest(".pdp-bar");
   if(bar){ const c = bar.closest(".podcard"); if(c){ e.preventDefault(); podSeek(c, e.clientX); return; } }
 });
 document.addEventListener("keydown", e=>{
-  const bar = e.target.closest && e.target.closest(".pod-bar"); if(!bar) return;
+  const bar = e.target.closest && e.target.closest(".pdp-bar"); if(!bar) return;
   const c = bar.closest(".podcard"); if(!c) return;
   const st = podGet(c);
   if(e.key === " " || e.key === "Enter"){ e.preventDefault(); podToggle(c); return; }
@@ -912,14 +912,14 @@ document.addEventListener("keydown", e=>{
 window.addEventListener("hashchange", ()=>{ POD_LIVE.forEach(o=>o.au.pause()); });
 function podCard(id){
   const p = POD[id]; if(!p) return "";
-  const drv = p.drive ? `<a class="pod-open" href="https://drive.google.com/file/d/${p.drive}/view" target="_blank" rel="noopener">${I("ext",14)} افتح البودكاست في درايف</a>` : "";
+  const drv = p.drive ? `<a class="pdp-open" href="https://drive.google.com/file/d/${p.drive}/view" target="_blank" rel="noopener">${I("ext",14)} افتح البودكاست في درايف</a>` : "";
   return `<div class="card podcard" data-src="${podSrc(id)}"><div class="h"><b>بودكاست المادة</b><span class="num">${p.len||""}</span></div>
     <div class="podbody">
-      <div class="pod">
-        <button class="pod-play" type="button" aria-label="تشغيل">${POD_ICON_PLAY}</button>
-        <div class="pod-mid">
-          <div class="pod-bar" role="slider" tabindex="0" aria-label="موضع التشغيل" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="pod-fill"></div></div>
-          <div class="pod-times"><span class="pod-cur">0:00</span><span class="pod-dur">${p.len||"--:--"}</span></div>
+      <div class="pdp">
+        <button class="pdp-play" type="button" aria-label="تشغيل">${POD_ICON_PLAY}</button>
+        <div class="pdp-mid">
+          <div class="pdp-bar" role="slider" tabindex="0" aria-label="موضع التشغيل" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="pdp-fill"></div></div>
+          <div class="pdp-times"><span class="pdp-cur">0:00</span><span class="pdp-dur">${p.len||"--:--"}</span></div>
         </div>
       </div>
       ${drv}
