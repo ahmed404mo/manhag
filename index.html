@@ -2245,6 +2245,8 @@ function route(keepScroll){
   }
   const y = window.scrollY;
   app.innerHTML = shell(inner, active, extra);
+  /* الصفحة اتبنت من جديد، فلوحة الكتاب بتتقفل معاها — نشيل علاماتها من الـbody */
+  document.body.classList.remove("cp-on","cp-full-on");
   if(keepScroll===true && lastHash===h) window.scrollTo(0,y); else window.scrollTo(0,0);
   lastHash = h;
   if(name==="quiz" && p[1] && document.getElementById('qbox')) startQuiz(p[1], p[2]);
