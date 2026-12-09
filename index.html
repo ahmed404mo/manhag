@@ -511,7 +511,15 @@ form.card>.t2{margin-bottom:12px}
 .cp-x{width:40px;height:40px;border-radius:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
 .cp-pdf{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 12px;cursor:pointer;flex:none;font-family:inherit}
 .cp-b{flex:1;min-height:0;overflow:auto;padding:16px 18px 80px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.cp-b.cp-b-pdf{padding:0;overflow:hidden}
+.cp-b.cp-b-pdf{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.cp-b-pdf .cp-pdframe{flex:1 1 auto;min-height:0;height:auto}
+.sum-pick{flex:none;display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--surface2);border-bottom:1px solid var(--line);overflow:hidden}
+.sum-pick>b{flex:none;font-size:12px;font-weight:700;color:var(--mute)}
+.sum-pick-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;padding:2px}
+.sum-pick-row::-webkit-scrollbar{display:none}
+.sum-ch{flex:none;min-width:36px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);font-size:13.5px;font-weight:600;font-family:inherit;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.sum-ch:hover{border-color:var(--brand);color:var(--brand-ink)}
+.sum-ch.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .cp-pdframe{display:block;width:100%;height:100%;min-height:60vh;border:0;background:#fff}
 .cp-txt{font-size:16.5px;line-height:2.05;color:var(--ink);text-align:start}
 .cp-txt p{margin:0 0 16px}
@@ -538,8 +546,6 @@ form.card>.t2{margin-bottom:12px}
 .pdp-fill::after{content:"";position:absolute;top:50%;inset-inline-end:-2px;width:15px;height:15px;margin-top:-7.5px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(20,22,28,.28),0 0 0 1.5px var(--brand);opacity:0;transition:opacity .2s}
 .podcard.on .pdp-fill::after{opacity:1}
 .pdp-times{display:flex;align-items:center;justify-content:space-between;margin-top:9px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
-.pdp-open{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:13px;font-weight:600;color:var(--brand-ink);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;transition:border-color .2s,background .2s}
-.pdp-open:hover{border-color:var(--brand);background:var(--brand-soft)}
 .sumcard{overflow:visible}
 .sumpdf{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0 0 14px;box-shadow:0 14px 34px -26px rgba(20,22,28,.55)}
 .sumpdf-f{display:block;width:100%;height:calc(100vh - 300px);min-height:480px;border:0;background:#fff}
@@ -665,6 +671,12 @@ body.bv-lock{overflow:hidden}
   .wrap.course>.podcard{grid-row:2;grid-column:1;align-self:start}
   .wrap.course>.cacts{grid-row:3;grid-column:1;align-self:start}
   .wrap.course>.card:not(.podcard){grid-row:2/span 2;grid-column:2;align-self:start}
+  /* صفحة الخطة: كروت المقررات في عمود، وترتيب الامتحانات والكروت التانية في العمود التاني — مفيش فراغ */
+  .wrap.plan{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .wrap.plan>.pls{grid-column:1;min-width:0;align-self:start}
+  .wrap.plan>.plside{grid-column:2;min-width:0;align-self:start;display:flex;flex-direction:column;gap:16px}
+  .wrap.plan>.plside>*{margin-bottom:0}
+  .wrap.plan>.plside>.sec-t{margin:0 2px -4px}
   .bgrid{grid-template-columns:repeat(3,1fr)}
   .chatbar{inset-inline-start:calc(252px + 24px);inset-inline-end:24px;bottom:22px;max-width:760px;margin-inline:auto}
   .chatpad{padding-bottom:100px!important}
@@ -854,11 +866,11 @@ const CH_SUM = {
 /* ===== بودكاست المادة — مشغل خاص بالمنصة، الصوت مستضاف على Cloudinary ===== */
 const POD_CLOUD = "dhvuw8yog";
 const POD = {
-  smart:  { pid:"الذكاء_الاصطناعي_في_بيئات_التعلم_للأطفال_dalanh", len:"24:57", drive:"15i0ELGZrOZVxyZPU-vFj8Jck61G-BX0F" },
-  elearn: { pid:"إزاي_نخلي_الشاشة_تعلم_الأطفال_صح_etmsjg", len:"11:29", drive:"15DJbT0dO3mN8dKGYY-nWo6mdhskyfELL" },
-  media:  { pid:"إزاي_التطبيقات_التفاعلية_بتشكل_عقل_الطفل_ehv62k", len:"14:45", drive:"1yp8S-itcxQ2PNvYjKm6HpdQTo9UF5cFv" },
-  psych:  { pid:"السر_المستخبي_ورا_تصرفات_الطفل_المزعجة_kjdnpy", len:"19:59", drive:"1S270hd_q-p97R-o_OzftSp7BHZABd1hP" },
-  ld:     { pid:"بودكاست_صعوبات_التعلم_ywn7xe", len:"18:49", drive:"1p8SkdeJHy4cfVwctAjYaXRwkMqxJvLuo" },
+  smart:  { pid:"الذكاء_الاصطناعي_في_بيئات_التعلم_للأطفال_dalanh", len:"24:57" },
+  elearn: { pid:"إزاي_نخلي_الشاشة_تعلم_الأطفال_صح_etmsjg", len:"11:29" },
+  media:  { pid:"إزاي_التطبيقات_التفاعلية_بتشكل_عقل_الطفل_ehv62k", len:"14:45" },
+  psych:  { pid:"السر_المستخبي_ورا_تصرفات_الطفل_المزعجة_kjdnpy", len:"19:59" },
+  ld:     { pid:"بودكاست_صعوبات_التعلم_ywn7xe", len:"18:49" },
   mobile: { pid:"إزاي_تبني_تطبيق_موبايل_من_فجما_لفلاتر_qyhpzg", len:"19:54" },
   group:  { pid:"إزاي_الشاشات_الرقمية_بتشكل_علاقات_الأطفال_v1iohh", len:"13:05" }
 };
@@ -920,7 +932,6 @@ document.addEventListener("keydown", e=>{
 window.addEventListener("hashchange", ()=>{ POD_LIVE.forEach(o=>o.au.pause()); });
 function podCard(id){
   const p = POD[id]; if(!p) return "";
-  const drv = p.drive ? `<a class="pdp-open" href="https://drive.google.com/file/d/${p.drive}/view" target="_blank" rel="noopener">${I("ext",14)} افتح البودكاست في درايف</a>` : "";
   return `<div class="card podcard" data-src="${podSrc(id)}"><div class="h"><b>بودكاست المادة</b></div>
     <div class="podbody">
       <div class="pdp">
@@ -930,7 +941,6 @@ function podCard(id){
           <div class="pdp-times"><span class="pdp-cur">0:00</span><span class="pdp-dur">${p.len||"--:--"}</span></div>
         </div>
       </div>
-      ${drv}
     </div></div>`;
 }
 const chapterPreview = key => CHAPTER_FILE[key] ? "https://drive.google.com/file/d/" + CHAPTER_FILE[key] + "/preview" : "";
@@ -1037,20 +1047,29 @@ async function openChapterText(id, i){
 function openSummaryPdf(id, i){
   const c = course(id); if(!c) return;
   const p = document.getElementById("cp"); if(!p) return;
-  const idx = (i==null || i==="") ? null : Number(i);
+  /* فصول ليها ملخص لوحدها */
+  const avail = c.chapters.map((_,k)=>k).filter(k=>!!CH_SUM[id+":"+k]);
+  let idx;
+  if(i==="all") idx = null;
+  else if(i==null || i==="") idx = avail.length ? avail[0] : null;
+  else { idx = Number(i); if(idx!=null && !CH_SUM[id+":"+idx]) idx = null; }
   const fileId = (idx!=null && CH_SUM[id+":"+idx]) || SUM_FILE[id] || "";
   if(!fileId){ toast("ملخص المادة مش مرفوع لسه"); return; }
   p.dataset.id = id; p.dataset.i = idx!=null ? String(idx) : "";
   const pdfBtn = document.getElementById("cp-pdf");
   if(pdfBtn){ pdfBtn.dataset.id = id; pdfBtn.dataset.i = idx!=null ? String(idx) : ""; }
   const t = document.getElementById("cp-t"), s = document.getElementById("cp-s");
-  if(t) t.textContent = idx!=null ? "ملخص " + c.chapters[idx] : "ملخص " + c.short;
-  if(s) s.textContent = idx!=null ? (c.short + " · الفصل " + (idx+1)) : (c.name + " · " + c.chapters.length + " فصول");
+  if(t) t.textContent = idx!=null ? "ملخص " + c.chapters[idx] : "ملخص " + c.short + " كامل";
+  if(s) s.textContent = idx!=null ? (c.short + " · الفصل " + (idx+1) + " من " + c.chapters.length) : (c.name + " · " + c.chapters.length + " فصول");
   p.classList.add("on","cp-full"); p.setAttribute("aria-hidden","false");
   document.body.classList.add("cp-on","cp-full-on");
   const body = document.getElementById("cp-b"); if(!body) return;
   body.classList.add("cp-b-pdf");
-  body.innerHTML = `<iframe class="cp-pdframe" src="https://drive.google.com/file/d/${fileId}/preview" title="ملخص المادة" allow="autoplay" referrerpolicy="no-referrer"></iframe>`;
+  const chips = avail.map(k=>`<button type="button" class="sum-ch${k===idx?" on":""}" data-act="sumpdf" data-id="${id}" data-i="${k}" aria-pressed="${k===idx}">${k+1}</button>`).join("")
+    + (SUM_FILE[id] ? `<button type="button" class="sum-ch${idx===null?" on":""}" data-act="sumpdf" data-id="${id}" data-i="all" aria-pressed="${idx===null}">كامل المادة</button>` : "");
+  const pick = (avail.length>1 || (avail.length && SUM_FILE[id]))
+    ? `<div class="sum-pick"><b>الفصل</b><div class="sum-pick-row">${chips}</div></div>` : "";
+  body.innerHTML = pick + `<iframe class="cp-pdframe" src="https://drive.google.com/file/d/${fileId}/preview" title="ملخص المادة" allow="autoplay" referrerpolicy="no-referrer"></iframe>`;
   body.scrollTop = 0;
 }
 function closeChapterText(){
@@ -1510,6 +1529,7 @@ function viewPlan(){
   return `<h1>خطة الفاينل</h1><p class="sub">لكل مقرر: الأيام اللي فاضلة لحد امتحانه، والفصول اللي عليك، وسؤال النهاردة. اللي مخلصتوش بيتأخر ويظهر لك النهاردة.</p>
     <div class="sec-t"><b>خطة كل مقرر لحد امتحانه</b><span>${EXAMS.filter(e=>examDate(e)).length} مقررات</span></div>
     <div class="pls">${examPlans()}</div>
+    <div class="plside">
     <div class="sec-t"><b>ترتيب الامتحانات</b><span>حسب الجدول</span></div>
     <div class="weekstrip">${strip}</div>
     <div class="card"><div class="h"><b>النهاردة · ${fmt(TODAY)}</b><span>${todays.length} مهمة</span></div>${todays.length?todays.map(taskRow).join(""):`<div class="empty">مفيش مهام النهاردة — يمكن خلصت كل حاجة 👏</div>`}</div>
@@ -1519,6 +1539,7 @@ function viewPlan(){
       <div class="step"><span class="sn">1</span><div class="t2"><b>ترتيب الامتحانات</b><span>الأقرب الأول</span></div></div>
       <div class="step"><span class="sn">2</span><div class="t2"><b>الأيام بين امتحانين</b><span>كل مقرر بياخد الأيام اللي قبله</span></div></div>
       <div class="step"><span class="sn">3</span><div class="t2"><b>فصول كل كتاب</b><span>تقسيم متساوي على الأيام</span></div></div>
+    </div>
     </div>`;
 }
 function viewBooks(){
@@ -2328,7 +2349,7 @@ document.addEventListener('click', e=>{
   else if(a==="scroll"){ e.preventDefault(); const el=document.getElementById(t.dataset.t); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }
   else if(a==="avopen") openAvSheet();
   else if(a==="bookopen"){ e.preventDefault(); openBook(t.dataset.id, t.dataset.i); }
-  else if(a==="sumpdf"){ e.preventDefault(); openSummaryPdf(t.dataset.id); }
+  else if(a==="sumpdf"){ e.preventDefault(); openSummaryPdf(t.dataset.id, t.dataset.i); }
   else if(a==="bookclose"){ e.preventDefault(); closeBook(); }
   else if(a==="textopen"){ e.preventDefault(); openChapterText(t.dataset.id, t.dataset.i); }
   else if(a==="textclose"){ e.preventDefault(); closeChapterText(); }
@@ -2374,7 +2395,7 @@ function route(keepScroll){
   PLAN = buildPlan();
   let inner, active = TAB[name]||"", extra="";
   switch(name){
-    case "plan": inner = viewPlan(); break;
+    case "plan": inner = viewPlan(); active="#/plan"; extra="plan"; break;
     case "books": inner = viewBooks(); break;
     case "course": inner = viewCourse(p[1]); active="#/books"; extra="course"; break;
     case "read": inner = viewRead(p[1], p[2]); extra="wide"; break;
