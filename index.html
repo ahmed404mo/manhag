@@ -322,7 +322,8 @@ a.chip:hover{border-color:var(--brand);color:var(--brand-ink)}
 /* صفحة المساعد: المحادثة بتملا عمودها، والمحرر ثابت تحت المحادثة بعرضها الكامل */
 .chatpage{display:flex;flex-direction:column;height:calc(100dvh - 200px);min-height:320px}
 .chatpage>.chathead{flex:none;margin-bottom:12px}
-.chatpage>#chatbox{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin:0}
+.chatpage>#chatbox{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin:0;display:flex;flex-direction:column}
+.chatpage>#chatbox>*:first-child{margin-top:auto}
 .chatpage>.qr{flex:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px 0 0;padding-bottom:2px}
 .chatpage>.qr::-webkit-scrollbar{display:none}
 .chatpage>.qr button{flex:none}
@@ -1939,6 +1940,8 @@ function msgHtml(m){ const me = m.r==='me'; return `<div class="cmsg ${me?'me':'
 const WELCOME = {r:'bot', t:"أهلاً! أنا مساعد من الآخر. اسألني عن مواعيد الامتحانات، خطة المذاكرة، أو أي فصل في المقررات."};
 function viewChat(){
   const msgs = (S.chat.length ? S.chat : [WELCOME]).map(msgHtml).join("");
+  /* المحادثة بتفتح على آخر رسالة */
+  setTimeout(()=>{ const b=document.getElementById("chatbox"); if(b) b.scrollTop = b.scrollHeight; }, 0);
   return `<div class="chatpage">
     <div class="chathead"><span class="botm">آ</span><div><h1 style="font-size:20px;margin:0">مساعد من الآخر</h1><p class="sub" style="margin:0">بيسأل الكتب ويلخّص · بيجاوب من بيانات المنصة</p></div></div>
     <div class="card chat" id="chatbox">${msgs}</div>
