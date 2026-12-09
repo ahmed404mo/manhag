@@ -918,6 +918,8 @@ function closeChapterText(){
   const p = document.getElementById("cp"); if(!p) return;
   p.classList.remove("on","cp-full"); p.setAttribute("aria-hidden","true");
   document.body.classList.remove("cp-on","cp-full-on");
+  const m = /^#\/sum\/([^\/]+)\/([^\/]+)/.exec(location.hash || "");
+  if(m) location.hash = "#/read/" + m[1] + "/" + m[2];
 }
 function bookViewer(){
   return `<div class="bv" id="bv" aria-hidden="true">
@@ -1525,15 +1527,12 @@ function sumPageNav(id, i, n, total){
 function viewSum(id, i, pg){
   const c = course(id); i = Number(i);
   if(!c || !Number.isInteger(i) || i<0 || i>=c.chapters.length) return viewBooks();
-  const fileId = SUM_FILE[id] || "";
-  const next = i < c.chapters.length-1 ? `<a class="btn ghost" href="#/sum/${id}/${i+1}">الملخص اللي بعده ${I("arrow",16)}</a>` : "";
-  const pdf = fileId
-    ? `<div class="sumpdf"><iframe class="sumpdf-f" src="https://drive.google.com/file/d/${fileId}/preview" title="ملخص ${esc(c.short)}" allow="autoplay" referrerpolicy="no-referrer" loading="eager"></iframe></div>`
-    : `<div class="card"><div class="cp-msg"><b>ملخص المادة مش مرفوع لسه</b><p>هنرفعه هنا أول ما يبقى جاهز.</p></div></div>`;
-  return `<div class="cbanner" style="--cc:${c.color}"><h1>الملخص</h1><p>${esc(c.chapters[i])} · ${esc(c.name)}</p></div>
-    ${pdf}
-    <div class="nav-pn"><a class="btn ghost" href="#/read/${id}/${i}">${I("arrowR",16)} رجوع للفصل</a>${next}</div>
+  if(!SUM_FILE[id]) return `<div class="cbanner" style="--cc:${c.color}"><h1>الملخص</h1><p>${esc(c.chapters[i])} · ${esc(c.name)}</p></div>
+    <div class="card"><div class="cp-msg"><b>ملخص المادة مش مرفوع لسه</b><p>هنرفعه هنا أول ما يبقى جاهز.</p></div></div>
     <a class="btn ghost" href="#/course/${id}">كل فصول المقرر</a>`;
+  /* الملخص بيفتح على طول في نفس لوحة الكتاب بالشاشة الكاملة */
+  setTimeout(()=>openSummaryPdf(id), 0);
+  return "";
 }
 async function fillSum(id, i, pg){
   const box = document.getElementById("sum-body"); if(!box) return;
