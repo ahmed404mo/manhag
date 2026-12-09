@@ -525,6 +525,9 @@ form.card>.t2{margin-bottom:12px}
 .readbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 18px 4px}
 .readbtns .btn{margin:0;height:46px;font-size:14px}
 .sumcard{overflow:visible}
+.sumpdf{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0 0 14px;box-shadow:0 14px 34px -26px rgba(20,22,28,.55)}
+.sumpdf-f{display:block;width:100%;height:calc(100vh - 300px);min-height:480px;border:0;background:#fff}
+@media(max-width:600px){.sumpdf{border-radius:14px}.sumpdf-f{height:calc(100vh - 250px);min-height:420px}}
 .sum-body{padding:6px 18px 28px;max-width:44rem;margin-inline:auto}
 .sum-body p{margin:0 0 15px;font-size:16.6px;line-height:1.95;color:var(--ink);text-align:start;letter-spacing:0}
 .sum-body p:last-child{margin-bottom:0}
@@ -1522,12 +1525,13 @@ function sumPageNav(id, i, n, total){
 function viewSum(id, i, pg){
   const c = course(id); i = Number(i);
   if(!c || !Number.isInteger(i) || i<0 || i>=c.chapters.length) return viewBooks();
-  setTimeout(()=>fillSum(id, i, pg), 0);
+  const fileId = SUM_FILE[id] || "";
   const next = i < c.chapters.length-1 ? `<a class="btn ghost" href="#/sum/${id}/${i+1}">الملخص اللي بعده ${I("arrow",16)}</a>` : "";
+  const pdf = fileId
+    ? `<div class="sumpdf"><iframe class="sumpdf-f" src="https://drive.google.com/file/d/${fileId}/preview" title="ملخص ${esc(c.short)}" allow="autoplay" referrerpolicy="no-referrer" loading="eager"></iframe></div>`
+    : `<div class="card"><div class="cp-msg"><b>ملخص المادة مش مرفوع لسه</b><p>هنرفعه هنا أول ما يبقى جاهز.</p></div></div>`;
   return `<div class="cbanner" style="--cc:${c.color}"><h1>الملخص</h1><p>${esc(c.chapters[i])} · ${esc(c.name)}</p></div>
-    <button class="btn ghost" data-act="sumpdf" data-id="${id}" style="margin:0 0 14px">${I("doc",16)} ملخص المادة كامل (PDF)</button>
-    <div class="card sumcard"><div class="h"><b>ملخص الفصل ${i+1}</b><span>${esc(c.short)}</span></div>
-      <div class="sum-body" id="sum-body"><p class="cp-empty">بنجيب الملخص…</p></div></div>
+    ${pdf}
     <div class="nav-pn"><a class="btn ghost" href="#/read/${id}/${i}">${I("arrowR",16)} رجوع للفصل</a>${next}</div>
     <a class="btn ghost" href="#/course/${id}">كل فصول المقرر</a>`;
 }
