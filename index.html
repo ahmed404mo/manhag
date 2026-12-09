@@ -532,9 +532,11 @@ form.card>.t2{margin-bottom:12px}
 .pdp-play:hover{background:var(--brand2)}
 .pdp-play:active{transform:scale(.95)}
 .pdp-mid{flex:1;min-width:0}
-.pdp-bar{position:relative;height:8px;border-radius:999px;background:var(--line2);cursor:pointer;touch-action:none}
+.pdp-bar{position:relative;height:9px;border-radius:999px;background:var(--line);cursor:pointer;touch-action:none}
 .podcard.on .pdp-bar{background:var(--brand-soft)}
 .pdp-fill{position:absolute;inset-block:0;inset-inline-start:0;width:0;border-radius:999px;background:var(--brand);transition:width .12s linear}
+.pdp-fill::after{content:"";position:absolute;top:50%;inset-inline-end:-2px;width:15px;height:15px;margin-top:-7.5px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(20,22,28,.28),0 0 0 1.5px var(--brand);opacity:0;transition:opacity .2s}
+.podcard.on .pdp-fill::after{opacity:1}
 .pdp-times{display:flex;align-items:center;justify-content:space-between;margin-top:9px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
 .pdp-open{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:13px;font-weight:600;color:var(--brand-ink);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;transition:border-color .2s,background .2s}
 .pdp-open:hover{border-color:var(--brand);background:var(--brand-soft)}
