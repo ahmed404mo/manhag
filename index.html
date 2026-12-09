@@ -796,6 +796,40 @@ const SUM_FILE = {
   psych: "1XuWbipkPdMtZF-mAVXR71t8LEpv_1d9J",
   group: "1xGtXuRhsD7IUi-7VwY4vVqjF5-w39x8W"
 };
+const CH_SUM = {
+  "elearn:0":"1Q6JB5rnLCfu8Jwf2gBrI3AzsK51288aB",
+  "elearn:1":"1gHmDVfdrzBt04lEQP5A1fW7z4nyuQev0",
+  "elearn:2":"1RmWo9bbaeAPelDTL9BsCZEn6-KqQhTGV",
+  "elearn:3":"1O0U0knHCScCeZuq2dN3_Zcx1I2BbR8f2",
+  "elearn:4":"1sA_2UXwGEkbZr2troDJZCEI4GJjC-dma",
+  "group:0":"1Qxmq3OctCnE-bGRRaH5fZd3zVHmfcaK9",
+  "group:1":"1dqitT3ZuYfsl5GJ61YZxL_sBZoseOqAt",
+  "group:2":"1wXXZRgh5H11AUWYXZDCHzOYG499Wy5IJ",
+  "group:3":"1jODbT4RPhj9WTeyt4YR5qoUnintR8bjN",
+  "group:4":"1o4OXggQQI-5V1t7SoyqQbuhFWo85pEhz",
+  "ld:0":"13edxZzeOBK9Mg_fSYZCwUFIDrjtieWY9",
+  "ld:1":"12IYfiZKI6Nd5UQ4bmrDv8133DR4RqF3O",
+  "ld:2":"1cchKj6Ur8W7vruzzOXxW5hGTEJ7mTZgo",
+  "ld:3":"1u9vCn5kaOZTZ_v_LEWJrymJrB538XoX8",
+  "ld:4":"1G2DODSthC8xNKvXd2ookaNg3Mer70SSS",
+  "media:0":"1j2RTHD7jGyEcrIASGK-wcJxVoXiTy4H7",
+  "media:1":"1mjn1Np9Kyn2fYbDRg6nYydZTuVQj9Y4c",
+  "media:2":"10y0WhYHvvvtnvi7MMfdNpYfWyzbZQtFl",
+  "media:3":"1jO-VgRaEtcoZVHosHH84b0REeBUesR5K",
+  "mobile:0":"1gd1MBrXtlOaafukBiiKa5p56hisj4pKC",
+  "mobile:1":"1hQxOzYYpSSSiykZ8cBwBna7zKe5mp-yf",
+  "mobile:2":"1lHl3pkE08q58APG54YxMZNHeU1u0KPKF",
+  "mobile:3":"1tN2EEMT-deBXxdidhU4luQ7xHff3649q",
+  "mobile:4":"1KhZao-ZBekNHbxyKRPCMWxfRzZ2cgv3w",
+  "smart:0":"1b4LmtwnVRtcGSrXkaYszAc20nfrz5d13",
+  "smart:1":"1VwS9X4XinhtDY2MilRINdPNByk_0h5g2",
+  "smart:2":"1aBcSf4AGSsFIwQsBt7McPF_nhc-GfsNR",
+  "smart:3":"1AKZiOXtmHWuFGRXOucfa4LOjMOh1uLYh",
+  "smart:4":"1wXIpodfBst-xHn5d8MlKc0TbuU7bsDsq",
+  "smart:5":"1g0nv_kNww9YR-Rflyg0xOJNzJ2iebwad",
+  "smart:6":"1hihmYP2sOdyTwhDso6uKgd1NPXVccWau",
+  "smart:7":"1JdwjbL5ZDjvZLtAIe056LMmcv7ieZEla"
+};
 const chapterPreview = key => CHAPTER_FILE[key] ? "https://drive.google.com/file/d/" + CHAPTER_FILE[key] + "/preview" : "";
 const pageSrc = (id,i,n) => "pages/" + id + "/" + i + "/" + String(n).padStart(2,"0") + ".webp";
 function pagesHtml(id, i, n){
@@ -897,17 +931,18 @@ async function openChapterText(id, i){
   body.innerHTML = `<div class="cp-txt">${TEXT_CACHE[key]}</div>`;
   body.scrollTop = 0;
 }
-function openSummaryPdf(id){
+function openSummaryPdf(id, i){
   const c = course(id); if(!c) return;
   const p = document.getElementById("cp"); if(!p) return;
-  const fileId = SUM_FILE[id] || "";
+  const idx = (i==null || i==="") ? null : Number(i);
+  const fileId = (idx!=null && CH_SUM[id+":"+idx]) || SUM_FILE[id] || "";
   if(!fileId){ toast("ملخص المادة مش مرفوع لسه"); return; }
-  p.dataset.id = id; p.dataset.i = "";
+  p.dataset.id = id; p.dataset.i = idx!=null ? String(idx) : "";
   const pdfBtn = document.getElementById("cp-pdf");
-  if(pdfBtn){ pdfBtn.dataset.id = id; pdfBtn.dataset.i = ""; }
+  if(pdfBtn){ pdfBtn.dataset.id = id; pdfBtn.dataset.i = idx!=null ? String(idx) : ""; }
   const t = document.getElementById("cp-t"), s = document.getElementById("cp-s");
-  if(t) t.textContent = "ملخص " + c.short;
-  if(s) s.textContent = c.name + " · " + c.chapters.length + " فصول";
+  if(t) t.textContent = idx!=null ? "ملخص " + c.chapters[idx] : "ملخص " + c.short;
+  if(s) s.textContent = idx!=null ? (c.short + " · الفصل " + (idx+1)) : (c.name + " · " + c.chapters.length + " فصول");
   p.classList.add("on","cp-full"); p.setAttribute("aria-hidden","false");
   document.body.classList.add("cp-on","cp-full-on");
   const body = document.getElementById("cp-b"); if(!body) return;
@@ -1528,11 +1563,11 @@ function sumPageNav(id, i, n, total){
 function viewSum(id, i, pg){
   const c = course(id); i = Number(i);
   if(!c || !Number.isInteger(i) || i<0 || i>=c.chapters.length) return viewBooks();
-  if(!SUM_FILE[id]) return `<div class="cbanner" style="--cc:${c.color}"><h1>الملخص</h1><p>${esc(c.chapters[i])} · ${esc(c.name)}</p></div>
+  if(!CH_SUM[id+":"+i] && !SUM_FILE[id]) return `<div class="cbanner" style="--cc:${c.color}"><h1>الملخص</h1><p>${esc(c.chapters[i])} · ${esc(c.name)}</p></div>
     <div class="card"><div class="cp-msg"><b>ملخص المادة مش مرفوع لسه</b><p>هنرفعه هنا أول ما يبقى جاهز.</p></div></div>
     <a class="btn ghost" href="#/course/${id}">كل فصول المقرر</a>`;
   /* الملخص بيفتح على طول في نفس لوحة الكتاب بالشاشة الكاملة */
-  setTimeout(()=>openSummaryPdf(id), 0);
+  setTimeout(()=>openSummaryPdf(id, i), 0);
   return "";
 }
 async function fillSum(id, i, pg){
