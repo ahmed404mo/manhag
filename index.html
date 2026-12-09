@@ -525,9 +525,15 @@ form.card>.t2{margin-bottom:12px}
 .cp-pgn{position:absolute;inset-inline-end:8px;top:8px;min-width:22px;height:22px;border-radius:999px;background:rgba(17,24,39,.62);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px}
 .readbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 18px 4px}
 .readbtns .btn{margin:0;height:46px;font-size:14px}
-.podcard .podbody{padding:4px 14px 16px}
+.podcard{background:#17181d;border-color:#17181d;box-shadow:0 20px 42px -30px rgba(10,11,14,.8)}
+.podcard .h{padding:16px 18px 10px}
+.podcard .h b{color:#f3f4f7}
+.podcard .h span{color:#9aa1ad}
+.podcard .podbody{padding:0 12px 14px}
 .pod-frame{display:block;width:100%;height:225px;margin:0 0 12px;border:0;border-radius:16px;background:#202124}
-.podcard .podbody .btn{margin:0}
+.podcard .podbody .btn{margin:0;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);color:#f2f4f7}
+.podcard .podbody .btn:hover{border-color:rgba(255,255,255,.32);color:#fff}
+[data-theme="dark"] .podcard{border-color:#2b2d34;background:#131418}
 .sumcard{overflow:visible}
 .sumpdf{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0 0 14px;box-shadow:0 14px 34px -26px rgba(20,22,28,.55)}
 .sumpdf-f{display:block;width:100%;height:calc(100vh - 300px);min-height:480px;border:0;background:#fff}
