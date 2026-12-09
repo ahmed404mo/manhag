@@ -525,15 +525,19 @@ form.card>.t2{margin-bottom:12px}
 .cp-pgn{position:absolute;inset-inline-end:8px;top:8px;min-width:22px;height:22px;border-radius:999px;background:rgba(17,24,39,.62);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px}
 .readbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 18px 4px}
 .readbtns .btn{margin:0;height:46px;font-size:14px}
-.podcard{background:#17181d;border-color:#17181d;box-shadow:0 20px 42px -30px rgba(10,11,14,.8)}
-.podcard .h{padding:16px 18px 10px}
-.podcard .h b{color:#f3f4f7}
-.podcard .h span{color:#9aa1ad}
-.podcard .podbody{padding:0 12px 14px}
-.pod-frame{display:block;width:100%;height:225px;margin:0 0 12px;border:0;border-radius:16px;background:#202124}
-.podcard .podbody .btn{margin:0;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);color:#f2f4f7}
-.podcard .podbody .btn:hover{border-color:rgba(255,255,255,.32);color:#fff}
-[data-theme="dark"] .podcard{border-color:#2b2d34;background:#131418}
+.podcard .h{padding:16px 18px 4px}
+.podcard .podbody{padding:8px 18px 18px}
+.pod{display:flex;align-items:center;gap:14px}
+.pod-play{flex:0 0 52px;width:52px;height:52px;border-radius:50%;border:0;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 12px 24px -14px rgba(255,91,46,.95);transition:transform .15s var(--ease),background .2s}
+.pod-play:hover{background:var(--brand2)}
+.pod-play:active{transform:scale(.95)}
+.pod-mid{flex:1;min-width:0}
+.pod-bar{position:relative;height:8px;border-radius:999px;background:var(--line2);cursor:pointer;touch-action:none}
+.podcard.on .pod-bar{background:var(--brand-soft)}
+.pod-fill{position:absolute;inset-block:0;inset-inline-start:0;width:0;border-radius:999px;background:var(--brand);transition:width .12s linear}
+.pod-times{display:flex;align-items:center;justify-content:space-between;margin-top:9px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.pod-open{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:13px;font-weight:600;color:var(--brand-ink);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;transition:border-color .2s,background .2s}
+.pod-open:hover{border-color:var(--brand);background:var(--brand-soft)}
 .sumcard{overflow:visible}
 .sumpdf{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0 0 14px;box-shadow:0 14px 34px -26px rgba(20,22,28,.55)}
 .sumpdf-f{display:block;width:100%;height:calc(100vh - 300px);min-height:480px;border:0;background:#fff}
@@ -839,20 +843,86 @@ const CH_SUM = {
   "smart:6":"1hihmYP2sOdyTwhDso6uKgd1NPXVccWau",
   "smart:7":"1JdwjbL5ZDjvZLtAIe056LMmcv7ieZEla"
 };
-const POD_FILE = {
-  smart: "15i0ELGZrOZVxyZPU-vFj8Jck61G-BX0F",
-  elearn:"15DJbT0dO3mN8dKGYY-nWo6mdhskyfELL",
-  media: "1yp8S-itcxQ2PNvYjKm6HpdQTo9UF5cFv",
-  psych: "1S270hd_q-p97R-o_OzftSp7BHZABd1hP",
-  ld:    "1p8SkdeJHy4cfVwctAjYaXRwkMqxJvLuo"
+/* ===== بودكاست المادة — مشغل خاص بالمنصة، الصوت مستضاف على Cloudinary ===== */
+const POD_CLOUD = "dhvuw8yog";
+const POD = {
+  smart:  { pid:"الذكاء_الاصطناعي_في_بيئات_التعلم_للأطفال_dalanh", len:"24:57", drive:"15i0ELGZrOZVxyZPU-vFj8Jck61G-BX0F" },
+  elearn: { pid:"إزاي_نخلي_الشاشة_تعلم_الأطفال_صح_etmsjg", len:"11:29", drive:"15DJbT0dO3mN8dKGYY-nWo6mdhskyfELL" },
+  media:  { pid:"إزاي_التطبيقات_التفاعلية_بتشكل_عقل_الطفل_ehv62k", len:"14:45", drive:"1yp8S-itcxQ2PNvYjKm6HpdQTo9UF5cFv" },
+  psych:  { pid:"السر_المستخبي_ورا_تصرفات_الطفل_المزعجة_kjdnpy", len:"19:59", drive:"1S270hd_q-p97R-o_OzftSp7BHZABd1hP" },
+  ld:     { pid:"بودكاست_صعوبات_التعلم_ywn7xe", len:"18:49", drive:"1p8SkdeJHy4cfVwctAjYaXRwkMqxJvLuo" },
+  mobile: { pid:"إزاي_تبني_تطبيق_موبايل_من_فجما_لفلاتر_qyhpzg", len:"19:54" },
+  group:  { pid:"إزاي_الشاشات_الرقمية_بتشكل_علاقات_الأطفال_v1iohh", len:"13:05" }
 };
-const POD_LEN = { smart:"24:57", elearn:"11:29", media:"14:45", psych:"19:59", ld:"18:49" };
+const POD_ICON_PLAY = '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M8 5.4v13.2a1 1 0 0 0 1.53.85l10.2-6.6a1 1 0 0 0 0-1.7L9.53 4.55A1 1 0 0 0 8 5.4Z" fill="currentColor"/></svg>';
+const POD_ICON_PAUSE = '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><rect x="6.8" y="4.8" width="3.8" height="14.4" rx="1.5" fill="currentColor"/><rect x="13.4" y="4.8" width="3.8" height="14.4" rx="1.5" fill="currentColor"/></svg>';
+const POD_LIVE = [];
+function podSrc(id){ const p = POD[id]; return p ? "https://res.cloudinary.com/"+POD_CLOUD+"/video/upload/"+encodeURIComponent(p.pid)+".mp3" : ""; }
+function podFmt(t){ if(!isFinite(t) || t<0) return "--:--"; t = Math.round(t); return Math.floor(t/60)+":"+String(t%60).padStart(2,"0"); }
+function podGet(card){
+  if(!card.__pod){
+    const au = new Audio(); au.preload = "metadata"; au.src = card.dataset.src;
+    const fill = card.querySelector(".pod-fill"), cur = card.querySelector(".pod-cur"), dur = card.querySelector(".pod-dur"), bar = card.querySelector(".pod-bar");
+    const st = { au }; card.__pod = st; POD_LIVE.push(st);
+    au.addEventListener("loadedmetadata", ()=>{ dur.textContent = podFmt(au.duration); });
+    au.addEventListener("timeupdate", ()=>{
+      const p = au.duration ? (au.currentTime/au.duration)*100 : 0;
+      fill.style.width = p.toFixed(2)+"%"; cur.textContent = podFmt(au.currentTime);
+      bar.setAttribute("aria-valuenow", String(Math.round(p)));
+    });
+    au.addEventListener("play", ()=>{ card.classList.add("on"); const b = card.querySelector(".pod-play"); b.innerHTML = POD_ICON_PAUSE; b.setAttribute("aria-label","إيقاف مؤقت"); });
+    const stop = ()=>{ card.classList.remove("on"); const b = card.querySelector(".pod-play"); b.innerHTML = POD_ICON_PLAY; b.setAttribute("aria-label","تشغيل"); };
+    au.addEventListener("pause", stop); au.addEventListener("ended", stop);
+    au.addEventListener("error", ()=>{ dur.textContent = "تعذّر التشغيل"; });
+  }
+  return card.__pod;
+}
+function podToggle(card){
+  const st = podGet(card);
+  if(st.au.paused){
+    POD_LIVE.forEach(o=>{ if(o !== st) o.au.pause(); });
+    const pr = st.au.play(); if(pr && pr.catch) pr.catch(()=>{ card.querySelector(".pod-dur").textContent = "تعذّر التشغيل"; });
+  } else st.au.pause();
+}
+function podSeek(card, clientX){
+  const st = podGet(card); if(!st.au.duration) return;
+  const bar = card.querySelector(".pod-bar"), r = bar.getBoundingClientRect();
+  if(!r.width) return;
+  const rtl = getComputedStyle(bar).direction === "rtl";
+  let k = rtl ? (r.right - clientX)/r.width : (clientX - r.left)/r.width;
+  k = Math.max(0, Math.min(1, k));
+  st.au.currentTime = k * st.au.duration;
+  card.querySelector(".pod-fill").style.width = (k*100).toFixed(2)+"%";
+}
+document.addEventListener("click", e=>{
+  const btn = e.target.closest && e.target.closest(".pod-play");
+  if(btn){ const c = btn.closest(".podcard"); if(c){ e.preventDefault(); podToggle(c); return; } }
+  const bar = e.target.closest && e.target.closest(".pod-bar");
+  if(bar){ const c = bar.closest(".podcard"); if(c){ e.preventDefault(); podSeek(c, e.clientX); return; } }
+});
+document.addEventListener("keydown", e=>{
+  const bar = e.target.closest && e.target.closest(".pod-bar"); if(!bar) return;
+  const c = bar.closest(".podcard"); if(!c) return;
+  const st = podGet(c);
+  if(e.key === " " || e.key === "Enter"){ e.preventDefault(); podToggle(c); return; }
+  if(!st.au.duration) return;
+  if(e.key === "ArrowLeft"){ e.preventDefault(); st.au.currentTime = Math.max(0, st.au.currentTime - 5); }
+  if(e.key === "ArrowRight"){ e.preventDefault(); st.au.currentTime = Math.min(st.au.duration, st.au.currentTime + 5); }
+});
+window.addEventListener("hashchange", ()=>{ POD_LIVE.forEach(o=>o.au.pause()); });
 function podCard(id){
-  const f = POD_FILE[id]; if(!f) return "";
-  return `<div class="card podcard"><div class="h"><b>بودكاست المادة</b><span class="num">${POD_LEN[id]||""}</span></div>
+  const p = POD[id]; if(!p) return "";
+  const drv = p.drive ? `<a class="pod-open" href="https://drive.google.com/file/d/${p.drive}/view" target="_blank" rel="noopener">${I("ext",14)} افتح البودكاست في درايف</a>` : "";
+  return `<div class="card podcard" data-src="${podSrc(id)}"><div class="h"><b>بودكاست المادة</b><span class="num">${p.len||""}</span></div>
     <div class="podbody">
-      <iframe class="pod-frame" src="https://drive.google.com/file/d/${f}/preview" title="بودكاست المادة" allow="autoplay" loading="lazy"></iframe>
-      <a class="btn ghost" href="https://drive.google.com/file/d/${f}/view" target="_blank" rel="noopener">${I("ext",14)} افتح البودكاست في درايف</a>
+      <div class="pod">
+        <button class="pod-play" type="button" aria-label="تشغيل">${POD_ICON_PLAY}</button>
+        <div class="pod-mid">
+          <div class="pod-bar" role="slider" tabindex="0" aria-label="موضع التشغيل" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="pod-fill"></div></div>
+          <div class="pod-times"><span class="pod-cur">0:00</span><span class="pod-dur">${p.len||"--:--"}</span></div>
+        </div>
+      </div>
+      ${drv}
     </div></div>`;
 }
 const chapterPreview = key => CHAPTER_FILE[key] ? "https://drive.google.com/file/d/" + CHAPTER_FILE[key] + "/preview" : "";
