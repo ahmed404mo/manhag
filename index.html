@@ -319,6 +319,14 @@ a.chip:hover{border-color:var(--brand);color:var(--brand-ink)}
 .qr button{border:1px solid var(--line);background:var(--surface);color:var(--ink2);font-size:12.5px;font-weight:500;padding:8px 14px;border-radius:999px;cursor:pointer;transition:all .2s}
 .qr button:hover{border-color:var(--brand);color:var(--brand-ink);transform:translateY(-2px)}
 .chatpad{padding-bottom:84px!important}
+/* صفحة المساعد: المحادثة بتملا عمودها، والمحرر ثابت تحت المحادثة بعرضها الكامل */
+.chatpage{display:flex;flex-direction:column;height:calc(100dvh - 200px);min-height:320px}
+.chatpage>.chathead{flex:none;margin-bottom:12px}
+.chatpage>#chatbox{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin:0}
+.chatpage>.qr{flex:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px 0 0;padding-bottom:2px}
+.chatpage>.qr::-webkit-scrollbar{display:none}
+.chatpage>.qr button{flex:none}
+.chatpage>.chatbar{flex:none;position:static;inset:auto;bottom:auto;max-width:none;margin:10px 0 0}
 .chathead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .chathead .botm{width:44px;height:44px;border-radius:15px;font-size:23px}
 
@@ -680,6 +688,9 @@ body.bv-lock{overflow:hidden}
   .bgrid{grid-template-columns:repeat(3,1fr)}
   .chatbar{inset-inline-start:calc(252px + 24px);inset-inline-end:24px;bottom:22px;max-width:760px;margin-inline:auto}
   .chatpad{padding-bottom:100px!important}
+  /* صفحة المساعد على اللاب: عمود واحد واسع، والمحادثة والمحرر بنفس العرض */
+  .wrap.chatshell{grid-template-columns:minmax(0,1fr);max-width:900px}
+  .wrap.chatshell>.chatpage{grid-column:1/-1;min-width:0;height:calc(100dvh - 160px)}
   .toast{bottom:34px}
   .hero2{padding:30px}
   .hero2 h2{font-size:26px}
@@ -1928,10 +1939,12 @@ function msgHtml(m){ const me = m.r==='me'; return `<div class="cmsg ${me?'me':'
 const WELCOME = {r:'bot', t:"أهلاً! أنا مساعد من الآخر. اسألني عن مواعيد الامتحانات، خطة المذاكرة، أو أي فصل في المقررات."};
 function viewChat(){
   const msgs = (S.chat.length ? S.chat : [WELCOME]).map(msgHtml).join("");
-  return `<div class="chathead"><span class="botm">آ</span><div><h1 style="font-size:20px;margin:0">مساعد من الآخر</h1><p class="sub" style="margin:0">بيسأل الكتب ويلخّص · بيجاوب من بيانات المنصة</p></div></div>
+  return `<div class="chatpage">
+    <div class="chathead"><span class="botm">آ</span><div><h1 style="font-size:20px;margin:0">مساعد من الآخر</h1><p class="sub" style="margin:0">بيسأل الكتب ويلخّص · بيجاوب من بيانات المنصة</p></div></div>
     <div class="card chat" id="chatbox">${msgs}</div>
     <div class="qr">${["امتى امتحان الصحة النفسية؟","خطة النهاردة","فاضل كام يوم؟","إزاي بتحسب الخطة؟","نقاطي"].map(q=>`<button data-act="ask" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
-    <div class="chatbar"><input id="cin" placeholder="اكتب سؤالك…" autocomplete="off" aria-label="سؤالك"><button data-act="send" aria-label="إرسال">${I("send",18)}</button></div>`;
+    <div class="chatbar"><input id="cin" placeholder="اكتب سؤالك…" autocomplete="off" aria-label="سؤالك"><button data-act="send" aria-label="إرسال">${I("send",18)}</button></div>
+  </div>`;
 }
 
 function botReply(text){
@@ -2403,7 +2416,7 @@ function route(keepScroll){
     case "quiz": inner = p[1] ? viewQuiz(p[1], p[2]) : viewQuizList(); break;
     case "leaderboard": inner = viewLeaderboard(); break;
     case "profile": inner = viewProfile(); active=""; break;
-    case "chat": inner = viewChat(); extra="chatpad"; break;
+    case "chat": inner = viewChat(); active="#/chat"; extra="chatshell"; break;
     case "admin": inner = viewAdmin(p[1], p[2]); active=""; break;
     default: inner = viewHome(); active="#/home";
   }
