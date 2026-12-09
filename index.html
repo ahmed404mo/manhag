@@ -860,7 +860,7 @@ const POD_ICON_PLAY = '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidd
 const POD_ICON_PAUSE = '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><rect x="6.8" y="4.8" width="3.8" height="14.4" rx="1.5" fill="currentColor"/><rect x="13.4" y="4.8" width="3.8" height="14.4" rx="1.5" fill="currentColor"/></svg>';
 const POD_LIVE = [];
 function podSrc(id){ const p = POD[id]; return p ? "https://res.cloudinary.com/"+POD_CLOUD+"/video/upload/"+encodeURIComponent(p.pid)+".mp3" : ""; }
-function podFmt(t){ if(!isFinite(t) || t<0) return "--:--"; t = Math.round(t); return Math.floor(t/60)+":"+String(t%60).padStart(2,"0"); }
+function podFmt(t){ if(!isFinite(t) || t<0) return "--:--"; t = Math.floor(t); return Math.floor(t/60)+":"+String(t%60).padStart(2,"0"); }
 function podGet(card){
   if(!card.__pod){
     const au = new Audio(); au.preload = "metadata"; au.src = card.dataset.src;
@@ -915,7 +915,7 @@ window.addEventListener("hashchange", ()=>{ POD_LIVE.forEach(o=>o.au.pause()); }
 function podCard(id){
   const p = POD[id]; if(!p) return "";
   const drv = p.drive ? `<a class="pdp-open" href="https://drive.google.com/file/d/${p.drive}/view" target="_blank" rel="noopener">${I("ext",14)} افتح البودكاست في درايف</a>` : "";
-  return `<div class="card podcard" data-src="${podSrc(id)}"><div class="h"><b>بودكاست المادة</b><span class="num">${p.len||""}</span></div>
+  return `<div class="card podcard" data-src="${podSrc(id)}"><div class="h"><b>بودكاست المادة</b></div>
     <div class="podbody">
       <div class="pdp">
         <button class="pdp-play" type="button" aria-label="تشغيل">${POD_ICON_PLAY}</button>
