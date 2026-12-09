@@ -284,11 +284,12 @@ a.chip:hover{border-color:var(--brand);color:var(--brand-ink)}
 /* ---------- avatar sheet ---------- */
 .sheet{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center}
 .sh-bg{position:absolute;inset:0;background:rgba(10,12,18,.55);backdrop-filter:blur(3px);animation:pageIn .25s both}
-.sh-p{position:relative;width:100%;max-width:520px;background:var(--surface);border-radius:28px 28px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));animation:sheetUp .4s var(--ease) both;max-height:88vh;overflow:auto}
+.sh-p{position:relative;width:100%;max-width:520px;background:var(--surface);border-radius:28px 28px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));animation:sheetUp .4s var(--ease) both;max-height:88vh;overflow-y:auto;overflow-x:hidden}
 .sh-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .sh-h b{font-size:17px;font-weight:600}
-.avgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;justify-items:center}
-.avopt{border:0;background:transparent;padding:4px;border-radius:50%;cursor:pointer;transition:transform .25s var(--ease);position:relative}
+.avgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;justify-items:center;width:100%}
+.avopt{border:0;background:transparent;padding:3px;border-radius:50%;cursor:pointer;transition:transform .25s var(--ease);position:relative;width:100%;max-width:88px;line-height:0}
+.avopt .ava{width:100%;height:auto;aspect-ratio:1/1;display:block;box-shadow:none}
 .avopt:hover{transform:scale(1.1) rotate(-3deg)}
 .avopt.on{box-shadow:0 0 0 3px var(--brand);animation:pop .4s var(--ease)}
 @media(min-width:600px){.sheet{align-items:center}.sh-p{border-radius:28px;padding-bottom:22px}}
@@ -604,7 +605,7 @@ body.bv-lock{overflow:hidden}
   .lp-courses{grid-template-columns:1fr 1fr}
   .lp-steps{grid-template-columns:repeat(3,1fr)}
   .lp-nav{display:flex}
-  .avgrid{grid-template-columns:repeat(6,1fr)}
+  .avgrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 }
 @media(min-width:900px){
   .lp-hero{grid-template-columns:1.1fr .9fr;padding-block:54px 36px}
@@ -1181,7 +1182,7 @@ function myAv(){ if(S.avatar!=null) return S.avatar; return S.user ? lsGet(K_AV+
 function hasAv(){ return S.avatar!=null || (S.user && lsGet(K_AV+S.user.email,null)!=null); }
 function setMyAv(i){ S.avatar=i; if(S.user) lsSet(K_AV+S.user.email,i); save(); }
 const myAvHtml=(size,cls)=>avHtml(avSeedFor(avBase(),myAv()),size,cls);
-const avOptHtml=(i,size)=>avHtml(avSeedFor(avBase(),i),size);
+const avOptHtml=(i)=>`<span class="ava">${avSvgFor(avSeedFor(avBase(),i))}</span>`;
 
 /* ================= المظهر (فاتح/داكن) ================= */
 const curTheme=()=>document.documentElement.dataset.theme==="dark"?"dark":"light";
@@ -2010,7 +2011,7 @@ function openAvSheet(){
   d.className = 'sheet'; d.id = 'avsheet';
   d.innerHTML = `<div class="sh-bg" data-act="avclose"></div><div class="sh-p" role="dialog" aria-modal="true" aria-label="اختار أفاتارك">
     <div class="sh-h"><b>اختار أفاتارك</b><button class="iconbtn" data-act="avclose" aria-label="إغلاق">${I("x",18)}</button></div>
-    <div class="avgrid">${AVI.map(i=>`<button class="avopt ${i===cur?'on':''}" data-act="avpick" data-i="${i}" aria-label="أفاتار ${i+1}">${avOptHtml(i,72)}</button>`).join("")}</div></div>`;
+    <div class="avgrid">${AVI.map(i=>`<button class="avopt ${i===cur?'on':''}" data-act="avpick" data-i="${i}" aria-label="أفاتار ${i+1}">${avOptHtml(i)}</button>`).join("")}</div></div>`;
   document.body.appendChild(d);
 }
 function closeAvSheet(){ const d = document.getElementById('avsheet'); if(d) d.remove(); }
