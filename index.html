@@ -673,6 +673,16 @@ body.bv-lock{overflow:hidden}
 .srvbar{position:sticky;top:0;z-index:60;display:flex;flex-direction:column;gap:2px;background:#FDECEC;border-bottom:1px solid #F3C9C9;color:#8E2F2F;padding:9px 14px;font-size:11px;font-weight:800;line-height:1.7}
 .srvbar b{font-size:12px;color:#7A1F1F}
 .srvbar span{font-weight:700;color:#9A4A4A}
+/* ---------- شاشة التحميل ---------- */
+.splash{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px calc(24px + env(safe-area-inset-left)) calc(24px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-right));text-align:center}
+.splash-in{display:grid;justify-items:center;gap:10px;animation:rise .5s var(--ease) both}
+.splash .mk{width:72px;height:72px;border-radius:24px;background:linear-gradient(145deg,var(--brand),#FF8A3D);color:#fff;display:grid;place-items:center;font-weight:700;font-size:36px;line-height:1;box-shadow:0 20px 38px -18px rgba(255,91,46,.8);margin-bottom:6px}
+.splash b{font-size:22px;font-weight:700;letter-spacing:-.2px}
+.splash small{font-size:13px;font-weight:500;color:var(--mute)}
+.splash .bar{position:relative;width:140px;height:4px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.splash .bar i{position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,var(--brand) 42%,var(--brand2) 58%,transparent 100%);background-size:220% 100%;animation:spload 1.35s linear infinite}
+@keyframes spload{0%{background-position:160% 0}100%{background-position:-60% 0}}
+@media(prefers-reduced-motion:reduce){.splash-in{animation:none}.splash .bar i{animation:none;background:linear-gradient(90deg,var(--brand),var(--brand2))}}
 </style>
 </head>
 <body>
@@ -2314,16 +2324,19 @@ async function serverCheck(){
   if(p && p.ok && p.service === "manhag"){ SERVER_STALE = false; AI_ON = !!p.ai; }
   else { SERVER_STALE = true; }
 }
+const splashHtml = () => `<div class="splash" role="status" aria-busy="true" aria-label="بنجهّز حسابك">
+  <div class="splash-in"><span class="mk">آ</span><b>من الآخر</b><small>بنجهّز حسابك…</small><div class="bar"><i></i></div></div></div>`;
 (async function start(){
   /* ارسم حاجة على الشاشة على طول بدل ما الصفحة تفضل فاضية مستنية السيرفر */
-  if(SESSION && !S.user){
-    app.innerHTML = '<div style="min-height:55vh;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--mute)">بنجهّز حسابك…</div>';
-  } else {
-    route();
-  }
+  let painted = false;
+  if(SESSION && !S.user){ app.innerHTML = splashHtml(); }
+  else { route(); painted = true; }
   try{ await bootRemote(); }catch(e){}
+  /* أول ما الحساب يجهز ارسم الصفحة، من غير ما تستنى رد السيرفر */
+  if(!painted){ route(true); painted = true; }
+  const stale0 = SERVER_STALE, ai0 = AI_ON;
   try{ await serverCheck(); }catch(e){}
-  route(true);
+  if(SERVER_STALE !== stale0 || AI_ON !== ai0) route(true);
 })();
 
 /* ============ الإدارة (أدمن) ============ */
