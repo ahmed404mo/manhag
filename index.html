@@ -8,7 +8,7 @@
 <title>من الآخر — منصة الفرقة الرابعة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap"></noscript>
 <script>
 try{var t=localStorage.getItem("manhag_theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches)t="dark";document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(t==="dark")document.querySelector('meta[name=theme-color]').content="#0E1016";}catch(e){document.documentElement.dataset.theme="light";}
 </script>
@@ -826,7 +826,7 @@ async function openChapterText(id, i){
   const key = id + "#" + ch;
   const fileId = CHAPTER_FILE[key] || "";
   if(fileId){
-    body.innerHTML = `<iframe class="cp-pdframe" src="https://drive.google.com/file/d/${fileId}/preview" title="كتاب الفصل" allow="autoplay" referrerpolicy="no-referrer" loading="eager"></iframe>`;
+    body.innerHTML = `<iframe class="cp-pdframe" src="https://drive.google.com/file/d/${fileId}/preview" title="كتاب الفصل" allow="autoplay" referrerpolicy="no-referrer" loading="lazy"></iframe>`;
     body.classList.add("cp-b-pdf"); body.scrollTop = 0; return;
   }
   body.classList.remove("cp-b-pdf");
@@ -2315,9 +2315,15 @@ async function serverCheck(){
   else { SERVER_STALE = true; }
 }
 (async function start(){
+  /* ارسم حاجة على الشاشة على طول بدل ما الصفحة تفضل فاضية مستنية السيرفر */
+  if(SESSION && !S.user){
+    app.innerHTML = '<div style="min-height:55vh;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--mute)">بنجهّز حسابك…</div>';
+  } else {
+    route();
+  }
   try{ await bootRemote(); }catch(e){}
   try{ await serverCheck(); }catch(e){}
-  route();
+  route(true);
 })();
 
 /* ============ الإدارة (أدمن) ============ */
