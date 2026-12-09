@@ -659,6 +659,12 @@ body.bv-lock{overflow:hidden}
   .wrap>.card,.wrap>.hero2,.wrap>.tiles,.wrap>.greet,.wrap>h1,.wrap>.sub{margin-bottom:0}
   .wrap>h1,.wrap>.sub,.wrap>.hero2,.wrap>.tiles,.wrap>.greet,.wrap>.banner,.wrap>.btn,.wrap>.msg,.wrap>.stats,.wrap>.qr,.wrap>.weekstrip,.wrap>.sec-t,.wrap>.hs,.wrap>.cbanner,.wrap>.bgrid,.wrap>.nav-pn,.wrap>.adm-tabs,.wrap>.chathead,.wrap>#qbox{grid-column:1/-1}
   .wrap>.card:only-of-type{grid-column:1/-1}
+  /* صفحة المقرر: المشغل والأزرار في عمود واحد، والفصول في العمود التاني — مفيش فراغ في النص */
+  .wrap.course{grid-template-rows:auto auto 1fr}
+  .wrap.course>.cbanner{grid-row:1}
+  .wrap.course>.podcard{grid-row:2;grid-column:1;align-self:start}
+  .wrap.course>.cacts{grid-row:3;grid-column:1;align-self:start}
+  .wrap.course>.card:not(.podcard){grid-row:2/span 2;grid-column:2;align-self:start}
   .bgrid{grid-template-columns:repeat(3,1fr)}
   .chatbar{inset-inline-start:calc(252px + 24px);inset-inline-end:24px;bottom:22px;max-width:760px;margin-inline:auto}
   .chatpad{padding-bottom:100px!important}
@@ -1538,7 +1544,7 @@ function viewCourse(id){
       <p>${c.chapters.length} فصول${ex&&examDate(ex)?" · امتحان "+examInfo(ex).text:""} · خلصت ${chaptersDone(id)} من ${c.chapters.length}</p>${progBar(p)}</div>
     ${podCard(id)}
     <div class="card"><div class="h"><b>الفصول</b><span class="num">${p}%</span></div>${rows}</div>
-    <div>
+    <div class="cacts">
       <a class="btn g" href="#/read/${id}/${nextChapterOf(id)}">${chaptersDone(id)?"كمّل من حيث وقفت":"ابدأ المذاكرة"} ${I("arrow",16)}</a>
       <button class="btn ghost" data-act="bookopen" data-id="${id}">${I("books",16)} افتح الكتاب جوه المنصة</button>
       <button class="btn ghost" data-act="sumpdf" data-id="${id}">${I("doc",16)} ملخصات المادة (PDF)</button>
@@ -2370,7 +2376,7 @@ function route(keepScroll){
   switch(name){
     case "plan": inner = viewPlan(); break;
     case "books": inner = viewBooks(); break;
-    case "course": inner = viewCourse(p[1]); active="#/books"; break;
+    case "course": inner = viewCourse(p[1]); active="#/books"; extra="course"; break;
     case "read": inner = viewRead(p[1], p[2]); extra="wide"; break;
     case "sum": inner = viewSum(p[1], p[2], p[3]); active="#/books"; extra="wide"; break;
     case "quiz": inner = p[1] ? viewQuiz(p[1], p[2]) : viewQuizList(); break;
