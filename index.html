@@ -683,6 +683,16 @@ body.bv-lock{overflow:hidden}
 .splash .bar i{position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,var(--brand) 42%,var(--brand2) 58%,transparent 100%);background-size:220% 100%;animation:spload 1.35s linear infinite}
 @keyframes spload{0%{background-position:160% 0}100%{background-position:-60% 0}}
 @media(prefers-reduced-motion:reduce){.splash-in{animation:none}.splash .bar i{animation:none;background:linear-gradient(90deg,var(--brand),var(--brand2))}}
+/* ---------- قراءة بعرض الشاشة ---------- */
+@media(min-width:900px){
+  .wrap.wide{display:block;max-width:none;padding:24px 34px 40px}
+  .wrap.wide>*{margin-bottom:14px}
+  .wrap.wide .sum-body{max-width:62rem}
+}
+/* لوحة كتاب الفصل بتتمدد على الشاشة كلها لما تعرض PDF */
+.cp.cp-full{width:100%;border-right:0;box-shadow:none}
+.cp.cp-full .cp-pdf{display:none}
+@media(min-width:900px){body.cp-on.cp-full-on .main{margin-left:0}}
 </style>
 </head>
 <body>
@@ -820,6 +830,7 @@ async function openChapterText(id, i){
   const p = document.getElementById("cp"); if(!p) return;
   const ch = (i===undefined||i===null||i==="") ? null : Number(i);
   p.dataset.id = id; p.dataset.i = (ch===null?"":String(ch));
+  p.classList.remove("cp-full"); document.body.classList.remove("cp-full-on");
   const pdf = document.getElementById("cp-pdf");
   if(pdf){ pdf.dataset.id = id; pdf.dataset.i = (ch===null?"":String(ch)); }
   document.getElementById("cp-t").textContent = (ch!==null && c.chapters[ch]) ? c.chapters[ch] : c.name;
@@ -837,7 +848,9 @@ async function openChapterText(id, i){
   const fileId = CHAPTER_FILE[key] || "";
   if(fileId){
     body.innerHTML = `<iframe class="cp-pdframe" src="https://drive.google.com/file/d/${fileId}/preview" title="كتاب الفصل" allow="autoplay" referrerpolicy="no-referrer" loading="lazy"></iframe>`;
-    body.classList.add("cp-b-pdf"); body.scrollTop = 0; return;
+    body.classList.add("cp-b-pdf"); body.scrollTop = 0;
+    p.classList.add("cp-full"); document.body.classList.add("cp-full-on");
+    return;
   }
   body.classList.remove("cp-b-pdf");
   const pagesN1 = PAGE_COUNT[key] || 0;
@@ -869,8 +882,8 @@ async function openChapterText(id, i){
 }
 function closeChapterText(){
   const p = document.getElementById("cp"); if(!p) return;
-  p.classList.remove("on"); p.setAttribute("aria-hidden","true");
-  document.body.classList.remove("cp-on");
+  p.classList.remove("on","cp-full"); p.setAttribute("aria-hidden","true");
+  document.body.classList.remove("cp-on","cp-full-on");
 }
 function bookViewer(){
   return `<div class="bv" id="bv" aria-hidden="true">
@@ -2221,8 +2234,8 @@ function route(keepScroll){
     case "plan": inner = viewPlan(); break;
     case "books": inner = viewBooks(); break;
     case "course": inner = viewCourse(p[1]); active="#/books"; break;
-    case "read": inner = viewRead(p[1], p[2]); break;
-    case "sum": inner = viewSum(p[1], p[2], p[3]); active="#/books"; break;
+    case "read": inner = viewRead(p[1], p[2]); extra="wide"; break;
+    case "sum": inner = viewSum(p[1], p[2], p[3]); active="#/books"; extra="wide"; break;
     case "quiz": inner = p[1] ? viewQuiz(p[1], p[2]) : viewQuizList(); break;
     case "leaderboard": inner = viewLeaderboard(); break;
     case "profile": inner = viewProfile(); active=""; break;
