@@ -779,6 +779,16 @@ const CHAPTER_FILE = {
   "psych#4": "1iFMegMgQ5IoMi8W5KhTgDomehnCzRp-D",
   "psych#5": "1ZoU7ggzBvWD8TqidFdIFKE0pmJO-YX_x"
 };
+/* ملخصات المواد PDF — ملف واحد لكل مادة في مجلد درايف */
+const SUM_FILE = {
+  mobile:"1KZxLo6pE0OG0AtMdRP2w5egFrdvwQjBg",
+  media: "1P568gfl1MQ0Zdwp-zjtzBb-hk3UmDKBD",
+  smart: "19_aDX38FytQrmZgLxUMAtEGlG7IBLtIz",
+  elearn:"1M77TLWhsvUYpMOWEzo5ZKSPYpW2DXV7C",
+  ld:    "1rDNaeqKYSz3-XAqTPRe9SNmv-c3xYzBm",
+  psych: "1XuWbipkPdMtZF-mAVXR71t8LEpv_1d9J",
+  group: "1xGtXuRhsD7IUi-7VwY4vVqjF5-w39x8W"
+};
 const chapterPreview = key => CHAPTER_FILE[key] ? "https://drive.google.com/file/d/" + CHAPTER_FILE[key] + "/preview" : "";
 const pageSrc = (id,i,n) => "pages/" + id + "/" + i + "/" + String(n).padStart(2,"0") + ".webp";
 function pagesHtml(id, i, n){
@@ -878,6 +888,24 @@ async function openChapterText(id, i){
   }
   TEXT_CACHE[key] = textHtml(txt);
   body.innerHTML = `<div class="cp-txt">${TEXT_CACHE[key]}</div>`;
+  body.scrollTop = 0;
+}
+function openSummaryPdf(id){
+  const c = course(id); if(!c) return;
+  const p = document.getElementById("cp"); if(!p) return;
+  const fileId = SUM_FILE[id] || "";
+  if(!fileId){ toast("ملخص المادة مش مرفوع لسه"); return; }
+  p.dataset.id = id; p.dataset.i = "";
+  const pdfBtn = document.getElementById("cp-pdf");
+  if(pdfBtn){ pdfBtn.dataset.id = id; pdfBtn.dataset.i = ""; }
+  const t = document.getElementById("cp-t"), s = document.getElementById("cp-s");
+  if(t) t.textContent = "ملخص " + c.short;
+  if(s) s.textContent = c.name + " · " + c.chapters.length + " فصول";
+  p.classList.add("on","cp-full"); p.setAttribute("aria-hidden","false");
+  document.body.classList.add("cp-on","cp-full-on");
+  const body = document.getElementById("cp-b"); if(!body) return;
+  body.classList.add("cp-b-pdf");
+  body.innerHTML = `<iframe class="cp-pdframe" src="https://drive.google.com/file/d/${fileId}/preview" title="ملخص المادة" allow="autoplay" referrerpolicy="no-referrer"></iframe>`;
   body.scrollTop = 0;
 }
 function closeChapterText(){
@@ -1406,6 +1434,7 @@ function viewCourse(id){
     <div>
       <a class="btn g" href="#/read/${id}/${nextChapterOf(id)}">${chaptersDone(id)?"كمّل من حيث وقفت":"ابدأ المذاكرة"} ${I("arrow",16)}</a>
       <button class="btn ghost" data-act="bookopen" data-id="${id}">${I("books",16)} افتح الكتاب جوه المنصة</button>
+      <button class="btn ghost" data-act="sumpdf" data-id="${id}">${I("doc",16)} ملخصات المادة (PDF)</button>
       <a class="btn ghost" href="#/plan">${I("plan",16)} خطة المقرر لحد الامتحان</a>
       <a class="btn ghost" href="#/quiz/${id}">${I("quiz",16)} اختبر نفسك — فصل فصل</a>
     </div>`;
@@ -1427,6 +1456,7 @@ function viewRead(id,i){
       <div style="padding:6px 18px 18px"><button class="btn ${d?'ghost':'g'}" style="margin:0" data-act="mark" data-id="${id}" data-i="${i}">${d?"رجّعه لغير مقروء":"✓ خلصت الفصل ده"}</button></div>
     </div>
     <div class="nav-pn">${prev}${next}</div>
+    <button class="btn ghost" data-act="sumpdf" data-id="${id}">${I("doc",16)} ملخص المادة كامل (PDF)</button>
     <a class="btn ghost" href="#/course/${id}">كل فصول المقرر</a>`;
 }
 /* ---------- شاشة الملخص ---------- */
@@ -1527,6 +1557,7 @@ function viewSum(id, i, pg){
   setTimeout(()=>fillSum(id, i, pg), 0);
   const next = i < c.chapters.length-1 ? `<a class="btn ghost" href="#/sum/${id}/${i+1}">الملخص اللي بعده ${I("arrow",16)}</a>` : "";
   return `<div class="cbanner" style="--cc:${c.color}"><h1>الملخص</h1><p>${esc(c.chapters[i])} · ${esc(c.name)}</p></div>
+    <button class="btn ghost" data-act="sumpdf" data-id="${id}" style="margin:0 0 14px">${I("doc",16)} ملخص المادة كامل (PDF)</button>
     <div class="card sumcard"><div class="h"><b>ملخص الفصل ${i+1}</b><span>${esc(c.short)}</span></div>
       <div class="sum-body" id="sum-body"><p class="cp-empty">بنجيب الملخص…</p></div></div>
     <div class="nav-pn"><a class="btn ghost" href="#/read/${id}/${i}">${I("arrowR",16)} رجوع للفصل</a>${next}</div>
@@ -2186,6 +2217,7 @@ document.addEventListener('click', e=>{
   else if(a==="scroll"){ e.preventDefault(); const el=document.getElementById(t.dataset.t); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }
   else if(a==="avopen") openAvSheet();
   else if(a==="bookopen"){ e.preventDefault(); openBook(t.dataset.id, t.dataset.i); }
+  else if(a==="sumpdf"){ e.preventDefault(); openSummaryPdf(t.dataset.id); }
   else if(a==="bookclose"){ e.preventDefault(); closeBook(); }
   else if(a==="textopen"){ e.preventDefault(); openChapterText(t.dataset.id, t.dataset.i); }
   else if(a==="textclose"){ e.preventDefault(); closeChapterText(); }
