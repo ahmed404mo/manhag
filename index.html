@@ -1207,7 +1207,7 @@ function pdfjsLoad(){
   return pdfjsLoading;
 }
 const PDF_DOCS = {};
-const PDFR = { s:1, rs:1, x:0, y:0, view:null, stage:null, doc:null, file:"", pts:new Map(), pinch:null, tapT:0, tapX:0, tapY:0 };
+const PDFR = { s:1, rs:1, x:0, y:0, view:null, stage:null, doc:null, file:"", pts:new Map(), pinch:null, tapT:0, tapX:0, tapY:0, pages:null, paint:{} };
 let pdfTimer = null;
 function pdfApply(){
   const st = PDFR.stage, v = PDFR.view; if(!st || !v) return;
@@ -1234,38 +1234,53 @@ function pdfZoomAt(ns, cx, cy){
 function pdfSettle(){
   clearTimeout(pdfTimer);
   pdfTimer = setTimeout(()=>{
-    if(Math.abs(PDFR.s - PDFR.rs) < 0.02){ PDFR.s = PDFR.rs; pdfApply(); return; }
-    pdfRender();
+    if(PDFR.s < 1.02){ PDFR.s = 1; }
+    pdfApply(); pdfPaint();
   }, 200);
 }
+/* كل صفحة بتترسم مرة واحدة بدقة ثابتة، والتكبير بيبقى transform بس — مفيش إعادة رسم تفرّغ الصفحة */
 async function pdfRender(){
   const view = PDFR.view, stage = PDFR.stage, doc = PDFR.doc;
   if(!view || !stage || !doc) return;
-  const s = PDFR.s, W = view.clientWidth;
-  if(!W) return;
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = view.clientWidth; if(!W) return;
+  const cssW = Math.max(120, W - 2);
   const frag = document.createDocumentFragment();
-  const keep = [];
+  PDFR.pages = []; PDFR.paint = {};
+  let y = 0;
   for(let n=1; n<=doc.numPages; n++){
     const page = await doc.getPage(n);
     const base = page.getViewport({scale:1});
-    const cssW = Math.max(120, W*s - 2);
-    const ratio = (cssW*dpr)/base.width;
+    const cssH = cssW * base.height / base.width;
+    const ratio = (cssW * Math.min(2, window.devicePixelRatio || 1) * 1.5) / base.width;
     const vp = page.getViewport({scale: ratio});
     const c = document.createElement("canvas");
     c.width = Math.round(vp.width); c.height = Math.round(vp.height);
-    c.style.width = cssW + "px"; c.style.height = (cssW*base.height/base.width) + "px";
+    c.style.width = cssW + "px"; c.style.height = cssH + "px";
     c.className = "pdfr-pg";
-    frag.appendChild(c); keep.push([c, page, vp]);
+    frag.appendChild(c);
+    PDFR.pages.push({c, page, vp, top:y, h:cssH + 10});
+    y += cssH + 10;
   }
-  stage.style.width = (W*s) + "px";
+  stage.style.width = cssW + "px";
   stage.innerHTML = "";
   stage.appendChild(frag);
-  for(const [c, page, vp] of keep){
-    try{ await page.render({canvasContext:c.getContext("2d"), viewport:vp}).promise; }catch(e){}
-  }
-  PDFR.rs = s;
+  PDFR.rs = 1;
   pdfApply();
+  pdfPaint();
+}
+/* بنرسم بس الصفحات اللي في الشاشة (واحدة فوق وواحدة تحت) — ملفات 97 صفحة مش هتتخنق */
+function pdfPaint(){
+  const v = PDFR.view;
+  if(!v || !PDFR.pages) return;
+  const s = PDFR.s || 1, vh = v.clientHeight || 600;
+  const winTop = (-PDFR.y) / s - vh;
+  const winBot = (-PDFR.y + vh) / s + vh;
+  PDFR.pages.forEach((p, i)=>{
+    if(p.top > winBot || p.top + p.h < winTop) return;
+    if(PDFR.paint[i]) return;
+    PDFR.paint[i] = 1;
+    p.page.render({canvasContext:p.c.getContext("2d"), viewport:p.vp}).promise.catch(()=>{ PDFR.paint[i] = 0; });
+  });
 }
 async function pdfLoad(fileId){
   const view = document.getElementById("pdfr-view"), stage = document.getElementById("pdfr-stage");
