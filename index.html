@@ -1290,7 +1290,7 @@ async function pdfLoad(fileId){
   stage.innerHTML = `<div class="pdfr-msg">بنجهّز الملخص…</div>`;
   try{
     const lib = await pdfjsLoad();
-    const doc = PDF_DOCS[fileId] || (PDF_DOCS[fileId] = await lib.getDocument({url:pdfURL(fileId), withCredentials:false}).promise);
+    const doc = PDF_DOCS[fileId] || (PDF_DOCS[fileId] = await lib.getDocument({url:pdfURL(fileId), withCredentials:false, disableFontFace:true, useSystemFonts:false}).promise);
     if(PDFR.file !== fileId) return;
     PDFR.doc = doc;
     pdfBind();
