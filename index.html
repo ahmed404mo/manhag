@@ -1554,7 +1554,42 @@ const MIDTERM = [
  {q:"يعتمد التقويم الذكي على التتبع المستمر والاختبارات التكيفية والتصحيح الآلي والتغذية الراجعة الفورية والتفسيرية.",
   o:["صواب","خطأ"],a:0}
 ];
-function isMidtermChapter(id,i){ const c = course(id); return !!(c && c.chapters[i] === MIDTERM_TITLE); }
+const MIDTERM2_TITLE = "امتحان الميد — تصميم وتطوير تطبيقات الهواتف";
+/* أسئلة ميد تطبيقات الهواتف — 29 سؤال صح/خطأ بنصها زي ما جاءت في الصور.
+   السؤال 13 (صياغته ملخبطة: «ينفي الاستغناء…») والسؤال 29 (جملته مقطوعة في الصورة)
+   محتاجين مراجعة من صاحب المادة. */
+const MIDTERM2 = [
+ {q:"يمكن استخدام Frames متداخلة لتنظيم بطاقة درس تحتوي على صورة ونص وزر.", o:["صواب","خطأ"], a:0},
+ {q:"يستنتج Dart النوع double للمتغير عند تعريفه باستخدام var price = 12.5;", o:["صواب","خطأ"], a:0},
+ {q:"عند ضبط زر لينتقل المستخدم إلى شاشة الاختبار بعد النقر، يكون النقر Trigger والانتقال إلى الشاشة Action.", o:["صواب","خطأ"], a:0},
+ {q:"يساعد Auto Layout على تنظيم العناصر تلقائيًا عند تغيّر المحتوى، وفق إعدادات التخطيط والحجم.", o:["صواب","خطأ"], a:0},
+ {q:"يكفي تمييز الإجابة الصحيحة باللون الأخضر والخاطئة بالأحمر لضمان إتاحة التغذية الراجعة لجميع المستخدمين.", o:["صواب","خطأ"], a:1},
+ {q:"يشير Padding إلى المسافة بين العناصر المتجاورة، بينما يشير Spacing إلى المسافة بين حدود الحاوية ومحتواها.", o:["صواب","خطأ"], a:1},
+ {q:"يسمح استخدام final بإعادة إسناد قيمة جديدة إلى المتغير بشرط بقاء نوع البيانات نفسه.", o:["صواب","خطأ"], a:1},
+ {q:"في التعبير: int.tryParse(stdin.readLineSync() ?? \"\") ?? 0 تكون النتيجة 0 إذا كان الإدخال نصًا غير صالح لتمثيل عدد صحيح أو كانت نتيجة القراءة null.", o:["صواب","خطأ"], a:0},
+ {q:"يهدف التطوير متعدد المنصات إلى تقليل تكرار العمل باستخدام قاعدة كود مشتركة لعدة منصات.", o:["صواب","خطأ"], a:0},
+ {q:"يساعد Wireframe على مراجعة ترتيب عناصر الشاشة قبل الانشغال بالتفاصيل البصرية النهائية.", o:["صواب","خطأ"], a:0},
+ {q:"يحدد Trigger طريقة ظهور الحركة البصرية، بينما تحدد Animation الحدث الذي يبدأ التفاعل.", o:["صواب","خطأ"], a:1},
+ {q:"بعد تنفيذ var data = {'a': 1, 'b': 2}; data['a'] = 5; تصبح قيمة data.length مساوية لـ 3.", o:["صواب","خطأ"], a:1},
+ {q:"ينفي الاستغناء عن جمع الموقع الجغرافي في تطبيق لا يحتاج إليه مع مبدأ تقليل البيانات.", o:["صواب","خطأ"], a:0},
+ {q:"يمكن استخدام متغير محلي من النوع int في عملية حسابية قبل إسناد قيمة إليه.", o:["صواب","خطأ"], a:1},
+ {q:"يُعد حساب الدرجة النهائية للاختبار وعرضها للمستخدم متطلبًا وظيفيًا للتطبيق.", o:["صواب","خطأ"], a:0},
+ {q:"قد يعرض Mockup المظهر النهائي للشاشة دون أن يتيح اختيار التنقل التفاعلي بين الشاشات.", o:["صواب","خطأ"], a:0},
+ {q:"تصف المتطلبات غير الوظيفية عدد الشاشات التي يجب أن يحتوي عليها التطبيق فقط.", o:["صواب","خطأ"], a:1},
+ {q:"بعد تنفيذ int x = 1; while (x < 10) { x *= 2; } تكون قيمة x النهائية هي 10.", o:["صواب","خطأ"], a:1},
+ {q:"يُعد تثبيت عرض الزر حلًا أفضل دائمًا من تكييفه مع المحتوى عندما تختلف أطوال تسمياته.", o:["صواب","خطأ"], a:1},
+ {q:"إذا كانت البطاقة تستخدم Auto Layout رأسيًا وكان الوصف يسمح بزيادة ارتفاعه، فيمكن أن ينتقل الزر إلى أسفل مع تمدد الوصف بدل بقائه في موضع ثابت.", o:["صواب","خطأ"], a:0},
+ {q:"يجب أن يكون كل Prototype عالي الدقة البصرية، حتى عندما يكون الهدف اختيار ترتيب الخطوات فقط.", o:["صواب","خطأ"], a:1},
+ {q:"عند تعريف الدالة void greet({required String name}) { print(name); }، يكون الاستدعاء greet(name: 'Mona'); صحيحًا، بينما لا يصح حذف المعامل name", o:["صواب","خطأ"], a:0},
+ {q:"إذا ضاع المستخدم بين شاشات واضحة منفردة، فإن توحيد ألوان الأزرار يكفي لإثبات إصلاح مشكلة التنقل.", o:["صواب","خطأ"], a:1},
+ {q:"إذا احتاج المستخدم إلى تأكيد نجاح حفظ إجابته، فإن إظهار حالة الحفظ يقدم تغذية راجعة تساعد على فهم نتيجة الإجراء.", o:["صواب","خطأ"], a:0},
+ {q:"إذا استخدم جميع المشاركين زرًا على نحو مخالف للمقصود، فالأفضل افتراض نقص خبرتهم قبل مراجعة دلالة الزر.", o:["صواب","خطأ"], a:1},
+ {q:"يسمح المتغير (في Dart) المعرّف باستخدام var بإعادة إسناد قيمة جديدة إليه إذا كانت متوافقة مع نوعه المستنتج.", o:["صواب","خطأ"], a:0},
+ {q:"إذا كانت القائمة items = ['A', 'B', 'C']، فإن التعبير items[1] يعيد 'B'.", o:["صواب","خطأ"], a:0},
+ {q:"نجاح المستخدم في إكمال المهمة بعد شرح خطواتها له يثبت أن التصميم واضح عند الاستخدام دون مساعدة.", o:["صواب","خطأ"], a:1},
+ {q:"إذا كانت قيمة isAdmin هي true، فإن تقييم التعبير الموجود يمين المعامل المنطقي «أو» في isAdmin || checkPermission() أثناء هذا التقييم.", o:["صواب","خطأ"], a:0}
+];
+function isMidtermChapter(id,i){ const c = course(id); const t = c && c.chapters[i]; return !!(t && (t === MIDTERM_TITLE || t === MIDTERM2_TITLE)); }
 function injectMidterm(){
   const c = course("smart"); if(!c) return;
   if(!QUESTIONS["smart"]) QUESTIONS["smart"] = [];
@@ -1562,6 +1597,15 @@ function injectMidterm(){
   let idx = c.chapters.indexOf(MIDTERM_TITLE);
   if(idx < 0){ c.chapters.push(MIDTERM_TITLE); idx = c.chapters.length-1; }
   MIDTERM.forEach(x=>{ QUESTIONS["smart"].push({q:x.q, o:x.o.slice(), a:x.a, ch:idx, midterm:true}); });
+  TOTAL_CH = COURSES.reduce((n,cc)=>n+cc.chapters.length,0);
+}
+function injectMidterm2(){
+  const c = course("mobile"); if(!c) return;
+  if(!QUESTIONS["mobile"]) QUESTIONS["mobile"] = [];
+  if(QUESTIONS["mobile"].some(x=>x && x.midterm2)) return;
+  let idx = c.chapters.indexOf(MIDTERM2_TITLE);
+  if(idx < 0){ c.chapters.push(MIDTERM2_TITLE); idx = c.chapters.length-1; }
+  MIDTERM2.forEach(x=>{ QUESTIONS["mobile"].push({q:x.q, o:x.o.slice(), a:x.a, ch:idx, midterm2:true}); });
   TOTAL_CH = COURSES.reduce((n,cc)=>n+cc.chapters.length,0);
 }
 
@@ -2121,9 +2165,11 @@ function viewQuizList(){
 let QZ = null;
 /* الفصل بيتقسم أجزاء كل جزء PART_SIZE سؤال */
 const PART_SIZE = 25;
-const partCount = (id,ch) => Math.ceil(chapterQs(id,ch).length / PART_SIZE);
+const partCount = (id,ch) => { const n = chapterQs(id,ch).length; if(!n) return 0; return isMidtermChapter(id,ch) ? 1 : Math.ceil(n/PART_SIZE); };
 const partRange = (id,ch,p) => {
-  const n = chapterQs(id,ch).length, off = Math.max(0, (Number(p)||1)-1)*PART_SIZE;
+  const n = chapterQs(id,ch).length;
+  if(isMidtermChapter(id,ch)) return {off:0, end:n};
+  const off = Math.max(0, (Number(p)||1)-1)*PART_SIZE;
   return {off:off, end:Math.min(n, off+PART_SIZE)};
 };
 const partBest = (id,ch,p) => ((S.parts||{})[id+"#"+ch+"#"+(Number(p)||1)]);
@@ -2159,7 +2205,7 @@ function startQuiz(id, ch, part){
   if(!has){ if(box0) box0.innerHTML = quizMsg("اختار الفصل الأول", "كل اختبار بقى بالفصل. ارجع واختار الفصل اللي عايز تختبره.", id); return; }
   const all = chapterQs(id, ch);
   if(!all.length){ if(box0) box0.innerHTML = quizMsg("مفيش أسئلة للفصل ده لسه", "الفصل ده مالوش أسئلة في قاعدة البيانات لحد دلوقتي. جرّب فصل تاني.", id); return; }
-  const nP = Math.max(1, Math.ceil(all.length/PART_SIZE));
+  const nP = Math.max(1, partCount(id,ch));
   const p = Math.max(1, Math.min(nP, Number(part)||1));
   const r = partRange(id, ch, p);
   const pool = all.slice(r.off, r.end);
@@ -2899,6 +2945,7 @@ function hydrate(c){
   if(c.exams && c.exams.length){ EXAMS.length=0; c.exams.forEach(x=>EXAMS.push(x)); }
   TOTAL_CH = COURSES.reduce((n,x)=>n+x.chapters.length,0);
   injectMidterm();
+  injectMidterm2();
 }
 function applyUser(j){
   S = Object.assign(fresh(), j.state||{});
@@ -2960,6 +3007,7 @@ function applyOverrides(){
 }
 applyOverrides();
 injectMidterm();
+injectMidterm2();
 
 async function apiSend(to, code, mode){
   if(!MAIL_API.url) return {demo:true};
