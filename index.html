@@ -1999,6 +1999,9 @@ function viewCourse(id){
   return `<div class="cbanner" style="--cc:${c.color}"><h1>${esc(c.name)}</h1>
       <p>${c.chapters.length} فصول${ex&&examDate(ex)?" · امتحان "+examInfo(ex).text:""} · خلصت ${chaptersDone(id)} من ${c.chapters.length}</p>${progBar(p)}</div>
     ${podCard(id)}
+    ${ESSAY_MIDTERM[id] ? `<div class="card"><div class="h"><b>امتحان الميد — الجزء المقالي</b><span class="num">${ESSAY_MIDTERM[id].items.length}</span></div>
+      <a class="row" href="#/essay/${id}"><div class="ic" style="background:${c.color}1f;color:${c.color}">${I("doc",19)}</div>
+      <div class="t2"><b>أسئلة مقالية</b><span>من غير اختيارات ومن غير درجات</span></div><span class="go">${I("arrow",17)}</span></a></div>` : ""}
     <div class="card"><div class="h"><b>الفصول</b><span class="num">${p}%</span></div>${rows}</div>
     <div class="cacts">
       <a class="btn g" href="#/read/${id}/${nextChapterOf(id)}">${chaptersDone(id)?"كمّل من حيث وقفت":"ابدأ المذاكرة"} ${I("arrow",16)}</a>
@@ -2178,6 +2181,9 @@ function viewQuizChapters(id){
   }).join("");
   return `<div class="cbanner" style="--cc:${c.color}"><h1>${esc(c.short)}</h1><p>اختار الفصل — كل فصل بأسئلته لوحده</p></div>
     <div class="card"><div class="h"><b>فصول المقرر</b><span class="num">${c.chapters.length}</span></div>${rows}</div>
+    ${ESSAY_MIDTERM[id] ? `<div class="card"><div class="h"><b>الجزء المقالي من الميد</b><span class="num">${ESSAY_MIDTERM[id].items.length}</span></div>
+      <a class="row" href="#/essay/${id}"><div class="ic" style="background:${c.color}1f;color:${c.color}">${I("doc",19)}</div>
+      <div class="t2"><b>أسئلة مقالية</b><span>من غير اختيارات ومن غير درجات</span></div><span class="go">${I("arrow",17)}</span></a></div>` : ""}
     <a class="btn ghost" href="#/quiz">كل الاختبارات</a>`;
 }
 function viewQuizList(){
@@ -2191,6 +2197,27 @@ function viewQuizList(){
     <div class="card">${list}</div>`;
 }
 
+/* ================= الجزء المقالي من امتحان الميد =================
+   نص الأسئلة زي ما جاء في النموذج بالحرف. مفيش اختيارات ومفيش درجات ومفيش إجابات نموذجية. */
+const ESSAY_MIDTERM = {
+  elearn: {
+    label: "امتحان الميد — التعليم الإلكتروني · الجزء الثاني (مقالي)",
+    note: "أسئلة مقالية زي ما جاءت في النموذج — من غير اختيارات ومن غير درجات.",
+    items: [
+      "السؤال الأول ::  وضح أهمية التعلم النقال في الطفولة المبكرة (الاجابة فى حدود 5 - 7 سطور بخط اليد)",
+      "السؤال الثاني :: مفهوم التعلم المدمج، وكيف توظفه فى تعليم الأطفال.(الاجابة فى حدود 5 - 7 سطور بخط اليد)"
+    ]
+  }
+};
+function viewEssay(id){
+  const c = course(id); if(!c) return viewBooks();
+  const e = ESSAY_MIDTERM[id];
+  if(!e) return viewCourse(id);
+  return `<div class="cbanner" style="--cc:${c.color}"><h1>${esc(c.short)}</h1><p>${esc(e.label)}</p></div>
+    ${e.items.map(function(t,k){ return `<div class="qcard"><div class="qt">${esc(t)}</div></div>`; }).join("")}
+    <div class="card"><div class="empty">${esc(e.note)}</div></div>
+    <a class="btn ghost" href="#/course/${id}">ارجع للمقرر</a>`;
+}
 let QZ = null;
 /* الفصل بيتقسم أجزاء كل جزء PART_SIZE سؤال */
 const PART_SIZE = 25;
@@ -2895,6 +2922,7 @@ function route(keepScroll){
     case "read": inner = viewRead(p[1], p[2]); extra="wide"; break;
     case "sum": inner = viewSum(p[1], p[2], p[3]); active="#/books"; extra="wide"; break;
     case "quiz": inner = p[1] ? viewQuiz(p[1], p[2], p[3]) : viewQuizList(); break;
+    case "essay": inner = viewEssay(p[1]); active="#/books"; break;
     case "leaderboard": inner = viewLeaderboard(); break;
     case "profile": inner = viewProfile(); active=""; break;
     case "chat": inner = viewChat(); active="#/chat"; extra="chatshell"; break;
