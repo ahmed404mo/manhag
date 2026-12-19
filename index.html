@@ -242,6 +242,27 @@ a.chip:hover{border-color:var(--brand);color:var(--brand-ink)}
 .done{text-align:center;padding:28px 18px 14px}
 .done .ringw{margin:0 auto 14px}
 .done .lbl{font-size:14px;color:var(--ink2);margin:0 0 18px;line-height:1.9}
+/* ---------- تقرير آخر الاختبار ---------- */
+.rep{margin-top:12px}
+.rep .rhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 12px;flex-wrap:wrap}
+.rep .rhead b{font-size:15px}
+.rep .rsum{display:flex;gap:6px}
+.rep .ritem{border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:9px;background:var(--surface);animation:rise .4s var(--ease) both}
+.rep .ritem.ok{border-color:var(--mint);background:var(--mint-soft)}
+.rep .ritem.no{border-color:var(--danger);background:var(--danger-soft)}
+.rep .rq{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;line-height:1.65}
+.rep .rq .qt2{flex:1;min-width:0}
+.rep .rn{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none;background:var(--surface);border:1px solid var(--line2);color:var(--ink2)}
+.rep .ritem.ok .rn{background:var(--mint);border-color:var(--mint);color:#fff}
+.rep .ritem.no .rn{background:var(--danger);border-color:var(--danger);color:#fff}
+.rep .ra{font-size:13px;line-height:1.95;margin:8px 0 0 36px;color:var(--ink2)}
+.rep .ra b{color:var(--ink)}
+.rep .ra .y{color:var(--danger);font-weight:600}
+.rep .ra .c{color:var(--mint);font-weight:600}
+.rep .rtag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--surface);color:var(--ink2);flex:none;border:1px solid var(--line2)}
+.rep .ritem.ok .rtag{background:var(--mint);color:#fff;border-color:var(--mint)}
+.rep .ritem.no .rtag{background:var(--danger);color:#fff;border-color:var(--danger)}
+.rep .rfoot{display:flex;gap:8px;flex-wrap:wrap;padding-top:6px}
 .conf{position:fixed;top:0;width:9px;height:14px;z-index:80;pointer-events:none;border-radius:2px;animation:confetti 2.4s ease-in forwards}
 
 /* ---------- leaderboard ---------- */
@@ -1485,6 +1506,65 @@ const K_SESS="manhag_session", K_ACC="manhag_accounts", K_DATA="manhag_data_";
    2) التوكن اللي حطيته جوه السكربت
    حطهم تحت بين علامتي التنصيص، وبس.
    لو سبتهم فاضيين: التطبيق يشتغل تجريبي والكود يظهر على الشاشة. */
+/* ================= أسئلة امتحان الميد — بيئات التعلم الذكية =================
+   دي أسئلة الميد اللي بعتها (20 سؤال) بترتيبها، والإجابة الصح متأكدة من كتاب المقرر.
+   سؤالين كانوا غلط في الميد واتصلحوا هنا: تعريف مكارثي، والنموذج البنائي.
+   خمس أسئلة (أرقام 2، 4، 7، 9، 11) البدائل التانية فيها مش مقروءة من الصور،
+   فمكتوبة من مصطلحات الكتاب نفسه — لو بعت صور الميد تاني بتتظبط حرفيًا. */
+const MIDTERM_TITLE = "امتحان الميد — بيئات التعلم الذكية";
+const MIDTERM = [
+ {q:"تعريف جون مكارثي الذكاء الاصطناعي في مؤتمر دارتموث بأنه:",
+  o:["البرمجة الصريحة للحواسيب لنقل المعارف","محاكاة التفكير البشري فقط دون بناء أنظمة","تصميم الأجهزة الرقمية لتحل محل الحواسيب","علم وهندسة صنع الآلات والبرامج الذكية"],a:3},
+ {q:"ظهر مصطلح الذكاء الاصطناعي لأول مرة عام 1956م على يد العالم … في مؤتمر دارتموث بولاية نيويورك:",
+  o:["آلان تورنج","جون مكارثي","مارفن مينسكي","نوربرت وينر"],a:1},
+ {q:"التقنية الأساسية التي تُشغّل الأنظمة الرقمية من التعلم وتطوّر ذاتها من البيانات دون برمجة صريحة تُعرف بـ:",
+  o:["معالجة اللغة الطبيعية (NLP)","الشبكات العصبية البشرية","تعلّم الآلة (Machine Learning)","البرمجة الخطية البادية"],a:2},
+ {q:"المفهوم الذي يعبّر عن الاعتماد على الشبكات العصبية الاصطناعية متعددة الطبقات لمحاكاة طريقة عمل الدماغ البشري هو:",
+  o:["التعلّم العميق","تعلّم الآلة","الذكاء الاصطناعي التوليدي","معالجة اللغة الطبيعية"],a:0},
+ {q:"في مستويات توظيف الذكاء الاصطناعي في التعليم، يُعرف المستوى الذي تعمل فيه الأنظمة والتقنيات بجانب المعلم كمساعد إنتاجي وتفاعلي مع بقاء القرار النهائي بيد المعلم بـ:",
+  o:["مستوى الأداء المساعد","مستوى النظام المتكامل","مستوى الشريك الذكي","مستوى البرمجة التطبيقية"],a:2},
+ {q:"المكون المسؤول عن الاحتفاظ ببيانات وخصائص المتعلم ومستواه وتقدمه واحتياجاته التعليمية في البيئة الذكية هو:",
+  o:["محرك التكيف","نموذج المتعلم","واجهة التفاعل","قاعدة البيانات النصية"],a:1},
+ {q:"القدرة التي تمكّن بيئة التعلم الذكية من تعديل المحتوى والأنشطة ومستوى الصعوبة ومسار التعلم وفق أداء المتعلم تُسمى:",
+  o:["التكيف","التخصيص","الأتمتة","التوصية"],a:0},
+ {q:"يتكون النظام الذكي بحسب إطاره المفاهيمي من خمسة عناصر أساسية هي: المتعلم، النظام، البيانات، المعرفة، بالإضافة إلى:",
+  o:["اتخاذ القرار والتكيف الذاتي","التقنيات والأدوات الكاملة","الطباعة والتخزين السحابي","الإخلاء الشرطي والبرمجة السريعة"],a:0},
+ {q:"الإشارة التي تعرض للمعلم مؤشرات الأداء والتقدم والتفاعل لمساعدته في اتخاذ القرارات التربوية تُعرف بـ:",
+  o:["نظام التوصية","لوحة التحكم","نموذج المتعلم","محرك التكيف"],a:1},
+ {q:"تندرج عناصر (المتعلم، المعلم، التصميم التعليمي، الأهداف والاستراتيجيات) ضمن:",
+  o:["منظومة الذكاء والتكيف","المنظومة البشرية والتربوية","منظومة البيانات والتقويم","المنظومة التقنية والأخلاقية"],a:1},
+ {q:"في حلقة معالجة النظام الذكي، تُعد إجابات الطالب وزمن الاستجابة ونمط الأخطاء المتكررة بمثابة:",
+  o:["المخرجات","المدخلات","العمليات","التغذية الراجعة"],a:1},
+ {q:"تُعد البيئة التعليمية الرقمية والبيئة التعليمية الذكية مفهومين متطابقين تمامًا يؤديان نفس الوظائف بنفس القدرة على التكيف الديناميكي.",
+  o:["صواب","خطأ"],a:1},
+ {q:"الفرق الجوهري بين دور البيانات ودور الذكاء الاصطناعي في البيئات الذكية هو أن البيانات توفر المعلومات وتسجل الأداء، بينما الذكاء الاصطناعي:",
+  o:["يخزن البيانات في الأقراص","يحلل المعلومات ويساعد في التنبؤ والتوصية","يضمن صحة المخرجات بنسبة 100%","يلغي الحاجة للقرارات البشرية"],a:1},
+ {q:"نوع البيانات الذي يقيس النقرات والمشاركات وتفاعل الأنشطة داخل البيئة الذكية يُسمى:",
+  o:["بيانات الأداء","بيانات التفاعل","البيانات السحابية","البيانات الزمنية"],a:1},
+ {q:"يعتمد النموذج البنائي للبيئة الذكية على دورة مكتملة تبدأ بالمدخلات (بيانات المتعلم)، ثم العمليات (التحليل والاستدلال الذكي)، فالمخرجات (استجابات وتغذية راجعة)، وتكتمل بالتغذية الراجعة للتحسين المستمر.",
+  o:["صواب","خطأ"],a:0},
+ {q:"التعلم العميق أحد فروع الذكاء الاصطناعي القائم على الشبكات العصبية الاصطناعية متعددة الطبقات لمحاكاة طريقة عمل الدماغ البشري.",
+  o:["صواب","خطأ"],a:0},
+ {q:"يقتصر التقويم الذكي في البيئة الذكية على تقديم اختبار ورقي واحد في نهاية الفصل الدراسي دون أي تغذية راجعة فورية.",
+  o:["صواب","خطأ"],a:1},
+ {q:"تفسر وظيفة محرك التكيف (Adaptive Engine) في تسجيل حضور وغياب الطالب في بداية اليوم.",
+  o:["صواب","خطأ"],a:1},
+ {q:"كل نظام تكيفي في البيئات التعليمية يشترط بالضرورة وجود خوارزميات ذكاء اصطناعي للتعلم الذاتي.",
+  o:["صواب","خطأ"],a:1},
+ {q:"يعتمد التقويم الذكي على التتبع المستمر والاختبارات التكيفية والتصحيح الآلي والتغذية الراجعة الفورية والتفسيرية.",
+  o:["صواب","خطأ"],a:0}
+];
+function isMidtermChapter(id,i){ const c = course(id); return !!(c && c.chapters[i] === MIDTERM_TITLE); }
+function injectMidterm(){
+  const c = course("smart"); if(!c) return;
+  if(!QUESTIONS["smart"]) QUESTIONS["smart"] = [];
+  if(QUESTIONS["smart"].some(x=>x && x.midterm)) return;
+  let idx = c.chapters.indexOf(MIDTERM_TITLE);
+  if(idx < 0){ c.chapters.push(MIDTERM_TITLE); idx = c.chapters.length-1; }
+  MIDTERM.forEach(x=>{ QUESTIONS["smart"].push({q:x.q, o:x.o.slice(), a:x.a, ch:idx, midterm:true}); });
+  TOTAL_CH = COURSES.reduce((n,cc)=>n+cc.chapters.length,0);
+}
+
 const MAIL_API = { url: "https://script.google.com/macros/s/AKfycbwIlg5NuFXXPudVGPZ5b43roqXjVhatHwjpMV17hgSg-k6r9yu9OsjXt8hnC6tSMiTF/exec", token: "ahmed_404_ahmed_Panda" };
 const fresh = () => ({user:null, done:{}, awarded:{}, solved:{}, perfect:{}, best:{}, points:0, quizzes:0, correct:0, streak:0, lastDay:null, planStart:T_ISO, chans:{}, chat:[]});
 let S = fresh();
@@ -1527,9 +1607,11 @@ function buildPlan(){
     const end = examDate(ex);
     if(!end || end <= start) return;
     const span = Math.max(1, diffDays(start, end));
-    const n = c.chapters.length;
-    for(let i=0;i<n;i++){
-      const off = Math.min(span-1, Math.floor(i*span/n));
+    const idxs = c.chapters.map((_,i)=>i).filter(i=>!isMidtermChapter(c.id,i));
+    const n = idxs.length;
+    for(let k=0;k<n;k++){
+      const i = idxs[k];
+      const off = Math.min(span-1, Math.floor(k*span/n));
       const d = iso(addDays(start, off));
       (plan[d] = plan[d] || []).push({course:c.id, chapter:i});
     }
@@ -1551,8 +1633,8 @@ function tasksToday(){
 }
 function nextExam(){ return EXAMS.filter(e=>{ const d=examDate(e); return d && iso(d)>=T_ISO; }).sort((a,b)=>examDate(a)-examDate(b))[0] || null; }
 function currentCourse(){ const ne = nextExam(); return ne ? course(ne.course) : COURSES[COURSES.length-1]; }
-function chaptersDone(id){ const c=course(id); return c.chapters.filter((_,i)=>isDone(id,i)).length; }
-function progressOf(id){ const c=course(id); return c ? Math.round(chaptersDone(id)*100/c.chapters.length) : 0; }
+function chaptersDone(id){ const c=course(id); return c.chapters.filter((_,i)=>!isMidtermChapter(id,i)&&isDone(id,i)).length; }
+function progressOf(id){ const c=course(id); const n=c?c.chapters.filter((_,i)=>!isMidtermChapter(id,i)).length:0; return (c&&n) ? Math.round(chaptersDone(id)*100/n) : 0; }
 function totalDone(){ return COURSES.reduce((a,c)=>a+chaptersDone(c.id),0); }
 /* تاريخ الامتحان ممكن ييجي ناقص أو بصيغة غريبة — منسيبش NaN يوصل للشاشة */
 function examDate(e){
@@ -1664,7 +1746,7 @@ function growRings(){
     document.querySelectorAll('.rf[data-p]').forEach(el=>{ el.style.strokeDashoffset = String(113.097*(1-Math.max(0,Math.min(100,Number(el.dataset.p)))/100)); });
   }));
 }
-function nextChapterOf(id){ const c=course(id); const i=c.chapters.findIndex((_,k)=>!isDone(id,k)); return i<0?0:i; }
+function nextChapterOf(id){ const c=course(id); const i=c.chapters.findIndex((_,k)=>!isMidtermChapter(id,k)&&!isDone(id,k)); return i<0?0:i; }
 const dayWord = d => d===0 ? "النهاردة" : d===1 ? "بكرة" : d+" يوم";
 
 /* ---------- مكوّنات صغيرة ---------- */
@@ -1834,6 +1916,10 @@ function viewCourse(id){
   const ex = examOf(id), p = progressOf(id);
   const rows = c.chapters.map((ch,i)=>{
     const d = isDone(id,i);
+    if(isMidtermChapter(id,i)){ const qn = chapterQs(id,i).length;
+      return `<a class="task" href="#/quiz/${id}/${i}"><span class="tick">${I("quiz",14)}</span>
+      <span class="t2"><b>${esc(ch)}</b><small>${qn} سؤال · اختبار</small></span><span class="go">${I("arrow",17)}</span></a>`;
+    }
     return `<a class="task ${d?'is-done':''}" href="#/read/${id}/${i}"><span class="tick">${d?I("check",14):""}</span>
       <span class="t2"><b class="${d?'done-line':''}">الفصل ${i+1} · ${esc(ch)}</b><small>${d?"تم ✓":"لسه"}</small></span><span class="go">${I("arrow",17)}</span></a>`;
   }).join("");
@@ -2014,7 +2100,7 @@ function viewQuizChapters(id){
   const rows = c.chapters.map((ch,i)=>{
     const n = chapterQs(id,i).length, d = chDone(id,i);
     return `<a class="row" href="#/quiz/${id}/${i}"><div class="ic" style="background:${c.color}1f;color:${c.color}">${i+1}</div>
-      <div class="t2"><b>${esc(ch)}</b><span>${n?n+" سؤال":"مفيش أسئلة"}</span></div>
+      <div class="t2"><b>${esc(ch)}</b><span>${n?n+" سؤال · "+Math.ceil(n/PART_SIZE)+" "+(Math.ceil(n/PART_SIZE)===1?"جزء":"أجزاء"):"مفيش أسئلة"}</span></div>
       <span class="chip ${d?'g':''}">${d?"خلصت":"ابدأ"}</span></a>`;
   }).join("");
   return `<div class="cbanner" style="--cc:${c.color}"><h1>${esc(c.short)}</h1><p>اختار الفصل — كل فصل بأسئلته لوحده</p></div>
@@ -2033,28 +2119,56 @@ function viewQuizList(){
 }
 
 let QZ = null;
-function viewQuiz(id, ch){
+/* الفصل بيتقسم أجزاء كل جزء PART_SIZE سؤال */
+const PART_SIZE = 25;
+const partCount = (id,ch) => Math.ceil(chapterQs(id,ch).length / PART_SIZE);
+const partRange = (id,ch,p) => {
+  const n = chapterQs(id,ch).length, off = Math.max(0, (Number(p)||1)-1)*PART_SIZE;
+  return {off:off, end:Math.min(n, off+PART_SIZE)};
+};
+const partBest = (id,ch,p) => ((S.parts||{})[id+"#"+ch+"#"+(Number(p)||1)]);
+function viewQuiz(id, ch, part){
   if(!course(id)) return viewQuizList();
   if(ch==null || ch==="" || isNaN(Number(ch))) return viewQuizChapters(id);
   if(!(QUESTIONS[id]||[]).length) return viewQuizChapters(id);
+  if(part==null || part==="" || isNaN(Number(part))) return viewQuizParts(id, ch);
   return `<div id="qbox" class="full"></div>`;
+}
+function viewQuizParts(id, ch){
+  const c = course(id); if(!c) return viewQuizList();
+  const all = chapterQs(id,ch).length, n = partCount(id,ch);
+  if(!n) return quizMsg("مفيش أسئلة للفصل ده لسه", "الفصل ده مالوش أسئلة في قاعدة البيانات لحد دلوقتي. جرّب فصل تاني.", id);
+  const rows = Array.from({length:n}, (_,k)=>{
+    const p = k+1, r = partRange(id,ch,p), b = partBest(id,ch,p), cnt = r.end-r.off;
+    return `<a class="row" href="#/quiz/${id}/${ch}/${p}"><div class="ic" style="background:${c.color}1f;color:${c.color}">${p}</div>
+      <div class="t2"><b>الجزء ${p}</b><span>${cnt} سؤال${b!=null?" · أفضل نتيجة "+b+"%":""}</span></div>
+      <span class="chip ${b===100?'g':''}">${b==null?"ابدأ":(b===100?"خلصت ✓":"جرّبه تاني")}</span></a>`;
+  }).join("");
+  return `<div class="cbanner" style="--cc:${c.color}"><h1>${esc(c.short)}</h1><p>${esc(c.chapters[ch]||"")}</p></div>
+    <div class="card"><div class="h"><b>${all} سؤال في ${n} ${n===1?"جزء":"أجزاء"}</b>${n>1?`<span class="num">كل جزء ${PART_SIZE} سؤال</span>`:`<span class="num">${all} سؤال</span>`}</div>${rows}</div>
+    <a class="btn ghost" href="#/quiz/${id}">فصول تانية</a>`;
 }
 function chapterQs(id, ch){
   const all = QUESTIONS[id]||[];
   if(ch==null || ch==="" || isNaN(Number(ch))) return [];
   return all.filter(q=>Number(q.ch)===Number(ch));
 }
-function startQuiz(id, ch){
+function startQuiz(id, ch, part){
   const box0 = document.getElementById('qbox');
   const has = !(ch==null || ch==="" || isNaN(Number(ch)));
   if(!has){ if(box0) box0.innerHTML = quizMsg("اختار الفصل الأول", "كل اختبار بقى بالفصل. ارجع واختار الفصل اللي عايز تختبره.", id); return; }
-  const pool = chapterQs(id, ch);
-  if(!pool.length){ if(box0) box0.innerHTML = quizMsg("مفيش أسئلة للفصل ده لسه", "الفصل ده مالوش أسئلة في قاعدة البيانات لحد دلوقتي. جرّب فصل تاني.", id); return; }
-  const qs = shuffle(pool.map((q,qi)=>{
-    const idx = shuffle(q.o.map((_,k)=>k));
-    return {qi, q:q.q, opts:idx.map(k=>q.o[k]), ans:idx.indexOf(q.a)};
+  const all = chapterQs(id, ch);
+  if(!all.length){ if(box0) box0.innerHTML = quizMsg("مفيش أسئلة للفصل ده لسه", "الفصل ده مالوش أسئلة في قاعدة البيانات لحد دلوقتي. جرّب فصل تاني.", id); return; }
+  const nP = Math.max(1, Math.ceil(all.length/PART_SIZE));
+  const p = Math.max(1, Math.min(nP, Number(part)||1));
+  const r = partRange(id, ch, p);
+  const pool = all.slice(r.off, r.end);
+  if(!pool.length){ if(box0) box0.innerHTML = quizMsg("الجزء ده فاضي", "ارجع واختار جزء تاني.", id); return; }
+  const qs = shuffle(pool.map((q,k)=>{
+    const idx = shuffle(q.o.map((_,j)=>j));
+    return {qi:r.off+k, q:q.q, opts:idx.map(j=>q.o[j]), ans:idx.indexOf(q.a), pick:null};
   }));
-  QZ = {id, ch: has?Number(ch):null, i:0, correct:0, newPts:0, qs, locked:false};
+  QZ = {id:id, ch:Number(ch), part:p, parts:nP, i:0, correct:0, newPts:0, qs:qs, locked:false};
   drawQ();
 }
 function drawQ(){
@@ -2066,11 +2180,11 @@ function drawQinner(box){
   if(!c || !total){ box.innerHTML = quizMsg("مفيش أسئلة", "الفصل ده مالوش أسئلة محمّلة.", QZ.id); return; }
   if(QZ.i >= total) return endQuiz(box);
   const q = QZ.qs[QZ.i];
-  box.innerHTML = `<div class="qhead"><a class="iconbtn" href="#/quiz" aria-label="إنهاء الاختبار">${I("x",18)}</a>
+  box.innerHTML = `<div class="qhead"><a class="iconbtn" href="#/quiz/${QZ.id}/${QZ.ch}" aria-label="إنهاء الاختبار">${I("x",18)}</a>
       <div class="segs">${QZ.qs.map((_,k)=>`<i class="${k<QZ.i?'d':k===QZ.i?'c':''}"></i>`).join("")}</div>
-      ${QZ.ch!=null && c.chapters[QZ.ch] ? `<button class="iconbtn" data-act="textopen" data-id="${QZ.id}" data-i="${QZ.ch}" aria-label="كتاب الفصل">${I("books",18)}</button>` : ""}
+      ${QZ.ch!=null && c.chapters[QZ.ch] && !isMidtermChapter(QZ.id,QZ.ch) ? `<button class="iconbtn" data-act="textopen" data-id="${QZ.id}" data-i="${QZ.ch}" aria-label="كتاب الفصل">${I("books",18)}</button>` : ""}
       <span class="chip num">${QZ.i+1}/${total}</span></div>
-    <p class="qcourse" style="color:${c.color}">${esc(c.short)}${QZ.ch!=null && c.chapters[QZ.ch] ? " · "+esc(c.chapters[QZ.ch]) : ""}</p>
+    <p class="qcourse" style="color:${c.color}">${esc(c.short)} · الجزء ${QZ.part} من ${QZ.parts}${QZ.ch!=null && c.chapters[QZ.ch] ? " · "+esc(c.chapters[QZ.ch]) : ""}</p>
     <div class="qcard"><div class="qt">${esc(q.q)}</div>
       <div class="opts2">${q.opts.map((o,k)=>`<button class="opt" data-act="ans" data-k="${k}"><span class="k">${"أبجد"[k]||k+1}</span><span>${esc(o)}</span></button>`).join("")}</div></div>`;
 }
@@ -2080,6 +2194,7 @@ function answerQ(k){
   QZ.locked = true;
   if(QZ.ch!=null && QZ.ch!==""){ const ck = QZ.id+"#"+QZ.ch; S.chans = S.chans || {}; S.chans[ck] = (S.chans[ck]||0) + 1; save(); }
   const q = QZ.qs[QZ.i];
+  q.pick = k;
   document.querySelectorAll('.opt').forEach((el,idx)=>{
     if(idx===q.ans) el.classList.add('right');
     else if(idx===k) el.classList.add('wrong');
@@ -2100,21 +2215,38 @@ function endQuiz(box){
   const pts = QZ.newPts + bonus;
   S.points += pts; S.quizzes++; S.correct += QZ.correct;
   S.best[QZ.id] = Math.max(S.best[QZ.id]||0, pct);
+  S.parts = S.parts || {};
+  const pk = QZ.id+"#"+QZ.ch+"#"+QZ.part;
+  S.parts[pk] = Math.max(S.parts[pk]||0, pct);
   save(); bumpPoints();
   const msg = pct===100?"ممتاز! كل الإجابات صح 🔥":pct>=67?"شغل حلو، كمّل 👏":"محتاج مراجعة تانية للفصول 📖";
-  const id = QZ.id, qch = QZ.ch;
+  const id = QZ.id, qch = QZ.ch, part = QZ.part, parts = QZ.parts;
+  const wrong = QZ.qs.filter(q=>q.pick!==q.ans).length;
+  const rows = QZ.qs.map((q,k)=>{
+    const ok = q.pick===q.ans;
+    const ansTxt = esc(q.opts[q.ans]);
+    const pickTxt = (q.pick==null) ? "مفتوح" : esc(q.opts[q.pick]);
+    return `<div class="ritem ${ok?'ok':'no'}">
+        <div class="rq"><span class="rn">${k+1}</span><span class="qt2">${esc(q.q)}</span><span class="rtag">${ok?"صح":"غلط"}</span></div>
+        <div class="ra">${ok?`إجابتك: <b>${ansTxt}</b>`:`إجابتك: <span class="y">${pickTxt}</span> · الإجابة الصح: <span class="c">${ansTxt}</span>`}</div>
+      </div>`;
+  }).join("");
   box.innerHTML = `<div class="card"><div class="done">
       ${ring(pct,128,QZ.correct+"/"+total,pct+"%")}
       <div class="lbl">${msg}<br>${pts>0?`<b style="color:var(--brand-ink)">+${pts} نقطة</b>`:"من غير نقاط جديدة (اتحلّت قبل كده)"}</div>
-      <a class="btn g" href="#/quiz/${id}${qch!=null?"/"+qch:""}" data-act="again">جرّب تاني</a>
+      <a class="btn g" href="#/quiz/${id}/${qch}/${part}" data-act="again">جرّب الجزء ده تاني</a>
+      ${parts>1?`<a class="btn ghost" href="#/quiz/${id}/${qch}">باقي الأجزاء (${parts-1})</a>`:""}
       <a class="btn ghost" href="#/leaderboard">${I("trophy",16)} شوف ترتيبك</a>
       <a class="btn ghost" href="#/course/${id}">ارجع للمقرر</a>
-    </div></div>`;
+    </div></div>
+    <div class="card rep">
+      <div class="rhead"><b>تقرير الإجابات — الجزء ${part}</b><span class="rsum"><span class="chip g">صح ${QZ.correct}</span><span class="chip red">غلط ${wrong}</span></span></div>
+      ${rows}
+    </div>`;
   growRings();
   if(pct>=67) confetti();
   QZ = null;
 }
-
 function confetti(){
   const cols = ["#FF5B2E","#FFC83D","#0FA37F","#5B4BE6","#E0364F","#14161C"];
   for(let i=0;i<46;i++){
@@ -2687,7 +2819,7 @@ function route(keepScroll){
     case "course": inner = viewCourse(p[1]); active="#/books"; extra="course"; break;
     case "read": inner = viewRead(p[1], p[2]); extra="wide"; break;
     case "sum": inner = viewSum(p[1], p[2], p[3]); active="#/books"; extra="wide"; break;
-    case "quiz": inner = p[1] ? viewQuiz(p[1], p[2]) : viewQuizList(); break;
+    case "quiz": inner = p[1] ? viewQuiz(p[1], p[2], p[3]) : viewQuizList(); break;
     case "leaderboard": inner = viewLeaderboard(); break;
     case "profile": inner = viewProfile(); active=""; break;
     case "chat": inner = viewChat(); active="#/chat"; extra="chatshell"; break;
@@ -2702,7 +2834,7 @@ function route(keepScroll){
   document.body.classList.remove("cp-on","cp-full-on");
   if(keepScroll===true && lastHash===h) window.scrollTo(0,y); else window.scrollTo(0,0);
   lastHash = h;
-  if(name==="quiz" && p[1] && document.getElementById('qbox')) startQuiz(p[1], p[2]);
+  if(name==="quiz" && p[1] && document.getElementById('qbox')) startQuiz(p[1], p[2], p[3]);
   else QZ = null;
   growBars(); growRings(); countUp(); fx();
   if(name==="chat") setTimeout(()=>{ const b=document.getElementById('chatbox'); if(b&&b.lastElementChild) b.lastElementChild.scrollIntoView({block:'end'}); },60);
@@ -2756,7 +2888,7 @@ async function api(a, p){
   }catch(e){ return {ok:false, error:"network"}; }
 }
 function pickState(){
-  return { done:S.done||{}, awarded:S.awarded||{}, solved:S.solved||{}, perfect:S.perfect||{}, best:S.best||{},
+  return { done:S.done||{}, awarded:S.awarded||{}, solved:S.solved||{}, perfect:S.perfect||{}, best:S.best||{}, parts:S.parts||{},
            points:S.points||0, quizzes:S.quizzes||0, correct:S.correct||0, streak:S.streak||0,
            lastDay:S.lastDay||null, planStart:S.planStart||T_ISO, avatar:(S.avatar==null?null:S.avatar), chans:S.chans||{}, chat:(S.chat||[]).slice(-40) };
 }
@@ -2766,6 +2898,7 @@ function hydrate(c){
   if(c.questions){ Object.keys(QUESTIONS).forEach(k=>{ delete QUESTIONS[k]; }); Object.keys(c.questions).forEach(k=>{ QUESTIONS[k]=c.questions[k]; }); }
   if(c.exams && c.exams.length){ EXAMS.length=0; c.exams.forEach(x=>EXAMS.push(x)); }
   TOTAL_CH = COURSES.reduce((n,x)=>n+x.chapters.length,0);
+  injectMidterm();
 }
 function applyUser(j){
   S = Object.assign(fresh(), j.state||{});
@@ -2826,6 +2959,7 @@ function applyOverrides(){
   TOTAL_CH = COURSES.reduce((n,c)=>n+c.chapters.length,0);
 }
 applyOverrides();
+injectMidterm();
 
 async function apiSend(to, code, mode){
   if(!MAIL_API.url) return {demo:true};
