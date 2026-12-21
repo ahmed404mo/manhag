@@ -3647,6 +3647,8 @@ document.addEventListener('click', e=>{
   if(a==="mark") markDone(t.dataset.id, Number(t.dataset.i));
   else if(a==="ans") answerQ(Number(t.dataset.k));
   else if(a==="snd") toggleSnd();
+  else if(a==="qfixreload"){ e.preventDefault(); location.reload(); }
+  else if(a==="qfixclose"){ e.preventDefault(); try{ localStorage.setItem(K_QFIX,"1"); }catch(_){} const el=document.getElementById('qfixbar'); if(el) el.remove(); }
   else if(a==="retake"){ e.preventDefault(); e.stopPropagation(); retakePart(t.dataset.id, t.dataset.ch, t.dataset.p); }
   else if(a==="retakech"){ e.preventDefault(); e.stopPropagation(); retakeChapter(t.dataset.id, t.dataset.ch); }
   else if(a==="ask") ask(t.dataset.q);
@@ -3694,6 +3696,24 @@ document.addEventListener('keydown', e=>{
 
 /* ================= الراوتر ================= */
 let lastHash = null;
+/* ---------- بانر إصلاح مشكلة الأسئلة ---------- */
+const K_QFIX = "manhag_qfix_hidden";
+function mountQfix(){
+  try{
+    const app0 = document.getElementById('app'); if(!app0) return;
+    if(document.getElementById('qfixbar')) return;
+    if(localStorage.getItem(K_QFIX)==="1") return;
+    const d = document.createElement('div');
+    d.id = 'qfixbar';
+    d.setAttribute('role','status');
+    d.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 12px;font-size:13px;line-height:1.6;background:#0B3B63;color:#fff;text-align:center;position:relative;z-index:60';
+    d.innerHTML = '<span style="flex:1 1 200px;min-width:0">تم حل مشكلة الأسئلة — اعمل تحديث للصفحة عشان تظهر صح</span>'+
+      '<button type="button" data-act="qfixreload" style="border:0;border-radius:9px;padding:5px 12px;font:inherit;font-weight:700;background:#fff;color:#0B3B63;cursor:pointer">تحديث</button>'+
+      '<button type="button" data-act="qfixclose" aria-label="إغلاق التنبيه" style="border:0;background:transparent;color:#fff;font-size:19px;line-height:1;padding:2px 8px;cursor:pointer">×</button>';
+    app0.insertBefore(d, app0.firstChild);
+  }catch(e){}
+}
+
 function route(keepScroll){
   const h = location.hash || "#/home";
   const p = h.replace(/^#\/?/,"").split("/");
@@ -3702,6 +3722,7 @@ function route(keepScroll){
   if(!S.user){
     if(name!=="auth" && name!=="welcome"){ location.hash="#/welcome"; return; }
     app.innerHTML = name==="welcome" ? viewLanding() : viewAuth();
+    mountQfix();
     window.scrollTo(0,0); lastHash = h;
     if(name==="auth" && AUTH.step===2) startOtpTimer();
     fx();
@@ -3726,6 +3747,7 @@ function route(keepScroll){
   }
   const y = window.scrollY;
   app.innerHTML = shell(inner, active, extra);
+  mountQfix();
   /* أي مشغل بودكاست في الصفحة الجديدة بياخد حالته من المشغل الشغال (واحد لكل مادة) */
   setTimeout(podSyncAll, 0);
   /* الصفحة اتبنت من جديد، فلوحة الكتاب بتتقفل معاها — نشيل علاماتها من الـbody */
