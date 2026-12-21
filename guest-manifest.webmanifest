@@ -1,0 +1,19 @@
+{
+  "name": "من الآخر — دخول الزائر",
+  "short_name": "من الآخر زائر",
+  "description": "نسخة الزائر من منصة من الآخر — اختبارات ومذاكرة من غير تسجيل.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html?guest=1#/home",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#F6F3EB",
+  "theme_color": "#F6F3EB",
+  "icons": [
+    { "src": "guest-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "guest-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "guest-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
