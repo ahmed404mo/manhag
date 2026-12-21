@@ -2322,9 +2322,9 @@ function viewQuizChapters(id){
     <div class="card"><div class="empty">الأسئلة بتتحمّل من قاعدة البيانات أول ما تفتح التطبيق وانت داخل بحسابك. جرّب تحدّث الصفحة.</div></div>
     <a class="btn ghost" href="#/quiz">كل الاختبارات</a>`;
   const rows = c.chapters.map((ch,i)=>{
-    const n = chapterQs(id,i).length, d = chDone(id,i);
+    const n = chapterQs(id,i).length, d = chDone(id,i), pc = partCount(id,i);
     return `<a class="row" href="#/quiz/${id}/${i}"><div class="ic" style="background:${c.color}1f;color:${c.color}">${i+1}</div>
-      <div class="t2"><b>${esc(ch)}</b><span>${n?n+" سؤال · "+Math.ceil(n/PART_SIZE)+" "+(Math.ceil(n/PART_SIZE)===1?"جزء":"أجزاء"):"مفيش أسئلة"}</span></div>
+      <div class="t2"><b>${esc(ch)}</b><span>${n?n+" سؤال · "+pc+" "+(pc===1?"جزء":"أجزاء"):"مفيش أسئلة"}</span></div>
       <span class="chip ${d?'g':''}">${d?"خلصت":"ابدأ"}</span></a>`;
   }).join("");
   return `<div class="cbanner" style="--cc:${c.color}"><h1>${esc(c.short)}</h1><p>اختار الفصل — كل فصل بأسئلته لوحده</p></div>
