@@ -3152,7 +3152,13 @@ function answerQ(k){
     else el.classList.add('dim');
   });
   const fb = document.getElementById('qfb');
-  if(fb && q.why) fb.innerHTML = `<b style="display:block;margin-bottom:3px;color:${k===q.ans?'var(--mint)':'var(--danger)'}">${k===q.ans?'إجابة صح':'إجابة غلط'}</b><span>${esc(q.why)}</span>`;
+  if(fb){
+    const lastQ = (QZ.i+1 >= QZ.qs.length);
+    const head = `<b style="display:block;margin-bottom:3px;color:${k===q.ans?'var(--mint)':'var(--danger)'}">${k===q.ans?'إجابة صح':'إجابة غلط'}</b>`;
+    const body = q.why ? `<span>${esc(q.why)}</span>` : "";
+    const nextBtn = `<button type="button" class="btn g" data-act="next" style="margin:16px 0 2px">${lastQ?"إنهاء الجزء":"التالي"} ${I("arrow",16)}</button>`;
+    fb.innerHTML = head + body + nextBtn;
+  }
   if(k===q.ans){
     QZ.correct++;
     rightSnd();
@@ -3161,7 +3167,15 @@ function answerQ(k){
     if(navigator.vibrate) navigator.vibrate(18);
   } else { wrongSnd(); if(navigator.vibrate) navigator.vibrate([30,40,30]); }
   rsmSet(QZ.rk, {qs:QZ.qs, i:QZ.i, correct:QZ.correct});
-  setTimeout(()=>{ if(!QZ) return; QZ.i++; QZ.locked=false; rsmSet(QZ.rk, {qs:QZ.qs, i:QZ.i, correct:QZ.correct}); drawQ(); }, q.why ? 3200 : 950);
+  /* مفيش تنقّل تلقائي: الطالب بيدوس «التالي» بنفسه عشان مفيش سؤال يتخطى */
+}
+function nextQ(){
+  if(!QZ || !QZ.qs) return;
+  const q = QZ.qs[QZ.i];
+  if(!q || q.pick===undefined || q.pick===null) return; /* مينفعش نعدّي سؤال لسه ما اتحلش */
+  QZ.i++; QZ.locked = false;
+  rsmSet(QZ.rk, {qs:QZ.qs, i:QZ.i, correct:QZ.correct});
+  drawQ();
 }
 function endQuiz(box){
   const total = QZ.qs.length, pct = Math.round(QZ.correct*100/total);
@@ -3747,6 +3761,7 @@ document.addEventListener('click', e=>{
   const a = t.dataset.act;
   if(a==="mark") markDone(t.dataset.id, Number(t.dataset.i));
   else if(a==="ans") answerQ(Number(t.dataset.k));
+  else if(a==="next"){ e.preventDefault(); nextQ(); }
   else if(a==="snd") toggleSnd();
   else if(a==="qfixreload"){ e.preventDefault(); location.reload(); }
   else if(a==="qfixclose"){ e.preventDefault(); try{ localStorage.setItem(K_QFIX,"1"); }catch(_){} const el=document.getElementById('qfixbar'); if(el) el.remove(); }
