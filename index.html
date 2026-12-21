@@ -1881,8 +1881,8 @@ function applyTheme(t){
 
 /* ================= الهيكل ================= */
 const app = document.getElementById('app');
-const TAB = {home:"#/home",plan:"#/plan",books:"#/books",course:"#/books",read:"#/books",quiz:"#/quiz",leaderboard:"#/quiz",chat:"#/chat"};
-const NAV = [["#/home","home","الرئيسية"],["#/plan","plan","الخطة"],["#/books","books","المقررات"],["#/quiz","quiz","الاختبار"],["#/chat","chat","المساعد"]];
+const TAB = {home:"#/home",plan:"#/plan",books:"#/books",course:"#/books",read:"#/books",quiz:"#/quiz",leaderboard:"#/leaderboard",chat:"#/chat"};
+const NAV = [["#/home","home","الرئيسية"],["#/plan","plan","الخطة"],["#/books","books","المقررات"],["#/quiz","quiz","الاختبار"],["#/leaderboard","trophy","الترتيب"],["#/chat","chat","المساعد"]];
 const logoHtml = () => `<a class="brand" href="#/home"><span class="mark">آ</span><span class="bn"><b>من الآخر</b><small>منصة الفرقة الرابعة</small></span></a>`;
 function shell(inner, active, extra){
   const items = NAV.concat(isAdmin()?[["#/admin","admin","الإدارة"]]:[]);
@@ -2483,25 +2483,60 @@ const BOARD = [
  {name:"ملك حسن", pts:1260, crs:"التعليم الإلكتروني", c:"#0B3B63"},
  {name:"سارة فؤاد", pts:1190, crs:"ديناميات الجماعة", c:"#7C3AED"}
 ];
-function viewLeaderboard(){
-  let all;
-  if(API_LIVE && SERVER_BOARD && SERVER_BOARD.length){
-    all = SERVER_BOARD.map(x=>({name:x.name, pts:x.points, crs:"الفرقة الرابعة", me:!!x.me}));
-  } else {
-    const me = {name:S.user.name, pts:S.points, crs:currentCourse().short, me:true};
-    all = BOARD.map(b=>({name:b.name, pts:b.pts, crs:b.crs})).concat([me]).sort((a,b)=>b.pts-a.pts);
+let BOARD_TS = 0, BOARD_BUSY = false;
+const curRoute = () => (location.hash || "#/home").replace(/^#\/?/, "").split("/")[0] || "home";
+/* بنجيب الترتيب الطازج من السيرفر أول ما صفحة الترتيب تتفتح — قراءة بس، مفيش أي كتابة أو مسح */
+async function refreshBoard(){
+  if(!API_LIVE || !SESSION || BOARD_BUSY) return;
+  if(Date.now() - BOARD_TS < 45000) return;
+  BOARD_BUSY = true; BOARD_TS = Date.now();
+  const j = await api("state");
+  BOARD_BUSY = false;
+  if(j && j.ok && j.board && j.board.length){
+    SERVER_BOARD = j.board;
+    if(curRoute() === "leaderboard") route(true);
   }
-  const rank = Math.max(1, all.findIndex(x=>x.me)+1);
+}
+function boardRows(){
+  const myName = String((S.user && S.user.name) || "").trim();
+  const myMail = String((S.user && S.user.email) || "").trim().toLowerCase();
+  const isMe = x => !!x.me
+    || (!!myMail && String(x.email || "").trim().toLowerCase() === myMail)
+    || (!!myName && String(x.name || "").trim() === myName);
+  let rows;
+  if(API_LIVE && SERVER_BOARD && SERVER_BOARD.length){
+    rows = SERVER_BOARD.map(x=>({name:x.name || "", pts:+x.points || 0, crs:x.crs || "الفرقة الرابعة", me:isMe(x)}));
+  } else if(API_LIVE){
+    rows = [];
+  } else {
+    rows = BOARD.map(b=>({name:b.name, pts:b.pts, crs:b.crs, me:false}));
+  }
+  const mine = rows.find(r=>r.me);
+  if(mine){ mine.name = S.user.name || mine.name; mine.pts = Math.max(mine.pts, +S.points || 0); }
+  else rows.push({name:S.user.name, pts:+S.points || 0, crs:"الفرقة الرابعة", me:true});
+  rows.sort((a,b)=> b.pts - a.pts || String(a.name).localeCompare(String(b.name), "ar"));
+  return rows;
+}
+function viewLeaderboard(){
+  const all = boardRows();
+  const idx = all.findIndex(x=>x.me);
+  const rank = idx < 0 ? all.length : idx + 1;
   const av = (x,s) => x.me ? myAvHtml(s) : avByName(x.name,s);
-  const pod = [1,0,2].filter(i=>all[i]).map(i=>{ const x=all[i];
+  const podIdx = all.length > 1 ? [1,0,2].filter(i=>all[i]) : [];
+  const pod = podIdx.map(i=>{ const x=all[i];
     return `<div class="pod r${i+1}">${av(x,i===0?74:60)}<b>${esc(first(x.name))}${x.me?" (أنت)":""}</b><small class="num">${x.pts.toLocaleString("en")}</small><div class="blk">${i+1}</div></div>`; }).join("");
-  const rest = all.slice(3).map((x,k)=>`<div class="lb ${x.me?'me':''}" style="animation-delay:${k*.04}s">
-    <div class="rk num">${k+4}</div>${av(x,40)}
+  const listFrom = podIdx.length ? 3 : 0;
+  const rest = all.slice(listFrom).map((x,k)=>`<div class="lb ${x.me?'me':''}" style="animation-delay:${k*.04}s">
+    <div class="rk num">${k+listFrom+1}</div>${av(x,40)}
     <div class="t3"><b>${esc(x.name)}${x.me?" (أنت)":""}</b><span>${esc(x.crs)}</span></div>
     <div class="p num">${x.pts.toLocaleString("en")}</div></div>`).join("");
-  return `<h1>المتصدرين</h1><p class="sub">ترتيبك #${rank} من ${all.length}.${API_LIVE ? "" : " الأسماء الباقية عينة تجريبية لحد ما يتربط السيرفر."}</p>
-    <div class="card"><div class="podium">${pod}</div>${rest}</div>
-    <div class="card"><div class="h"><b>النقاط بتتحسب إزاي</b><span>الأنظمة</span></div>
+  const alone = API_LIVE && all.length === 1;
+  const sub = alone
+    ? "لسه مفيش طلاب تانيين في الترتيب — أول ما حد يحل اختبار هتلاقيه هنا."
+    : `ترتيبك #${rank} من ${all.length}.${API_LIVE ? "" : " الأسماء دي عيّنة تجريبية لحد ما يتربط السيرفر."}`;
+  return `<h1>الترتيب</h1><p class="sub">${sub}</p>
+    <div class="card full">${pod?`<div class="podium">${pod}</div>`:""}${rest}</div>
+    <div class="card full"><div class="h"><b>النقاط بتتحسب إزاي</b><span>الأنظمة</span></div>
       <div class="row"><div class="ic">${I("check",18)}</div><div class="t2"><b>أول إجابة صح لكل سؤال</b><span>+10 نقاط (التكرار مش بيزود النقاط)</span></div></div>
       <div class="row"><div class="ic">${I("star",18)}</div><div class="t2"><b>مقرر كامل صح لأول مرة</b><span>+50 نقطة بونص</span></div></div>
       <div class="row"><div class="ic">${I("doc",18)}</div><div class="t2"><b>خلصت فصل</b><span>+5 نقاط</span></div></div>
@@ -3039,6 +3074,7 @@ function route(keepScroll){
   else QZ = null;
   growBars(); growRings(); countUp(); fx();
   if(name==="chat") setTimeout(()=>{ const b=document.getElementById('chatbox'); if(b&&b.lastElementChild) b.lastElementChild.scrollIntoView({block:'end'}); },60);
+  if(name==="leaderboard") refreshBoard();
 }
 
 /* ================= طبقة السيرفر ================= */
