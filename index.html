@@ -2317,6 +2317,13 @@ function ch100Bank(id, ch){
   const b = CH100[Number(ch)];
   return (b && b.length) ? b : null;
 }
+/* عدد أسئلة المقرر كما تظهر فعليًا داخل فصوله (بما فيها البنوك الجديدة) */
+function courseQsCount(id){
+  const c = course(id); if(!c) return 0;
+  let n = 0;
+  for(let i=0;i<c.chapters.length;i++){ n += chapterQs(id, i).length; }
+  return n;
+}
 
 const MAIL_API = { url: "https://script.google.com/macros/s/AKfycbwIlg5NuFXXPudVGPZ5b43roqXjVhatHwjpMV17hgSg-k6r9yu9OsjXt8hnC6tSMiTF/exec", token: "ahmed_404_ahmed_Panda" };
 const fresh = () => ({user:null, done:{}, awarded:{}, solved:{}, perfect:{}, best:{}, points:0, quizzes:0, correct:0, streak:0, lastDay:null, planStart:T_ISO, chans:{}, chat:[]});
@@ -2850,7 +2857,7 @@ function quizMsg(title, sub, id){
 function viewQuizChapters(id){
   const c = course(id); if(!c) return viewQuizList();
   const all = QUESTIONS[id]||[];
-  if(!all.length) return `<h1>${esc(c.short)}</h1><p class="sub">لسه مفيش أسئلة محمّلة للمقرر ده.</p>
+  if(!all.length && !courseQsCount(id)) return `<h1>${esc(c.short)}</h1><p class="sub">لسه مفيش أسئلة محمّلة للمقرر ده.</p>
     <div class="card"><div class="empty">الأسئلة بتتحمّل من قاعدة البيانات أول ما تفتح التطبيق وانت داخل بحسابك. جرّب تحدّث الصفحة.</div></div>
     <a class="btn ghost" href="#/quiz">كل الاختبارات</a>`;
   /* الفصول اللي مالهاش أسئلة مبتظهرش هنا — الفصل نفسه وبياناته وكل حاجة تانية زي ما هي */
@@ -2871,7 +2878,7 @@ function viewQuizChapters(id){
 }
 function viewQuizList(){
   const list = COURSES.map(c=>{
-    const b = S.best[c.id], n = (QUESTIONS[c.id]||[]).length;
+    const b = S.best[c.id], n = courseQsCount(c.id);
     return `<a class="row" href="#/quiz/${c.id}"><div class="ic" style="background:${c.color}1f;color:${c.color}">${I("quiz",19)}</div>
     <div class="t2"><b>${esc(c.short)}</b><span>${c.chapters.length} فصول · ${n} سؤال${b!=null?" · أفضل نتيجة "+b+"%":""}</span></div><span class="chip ${b===100?'g':''}">${b===100?"ممتاز ✓":"اختار فصل"}</span></a>`;
   }).join("");
@@ -2915,7 +2922,7 @@ const partBest = (id,ch,p) => ((S.parts||{})[id+"#"+ch+"#"+(Number(p)||1)]);
 function viewQuiz(id, ch, part){
   if(!course(id)) return viewQuizList();
   if(ch==null || ch==="" || isNaN(Number(ch))) return viewQuizChapters(id);
-  if(!(QUESTIONS[id]||[]).length) return viewQuizChapters(id);
+  if(!(QUESTIONS[id]||[]).length && !courseQsCount(id)) return viewQuizChapters(id);
   if(part==null || part==="" || isNaN(Number(part))) return viewQuizParts(id, ch);
   return `<div id="qbox" class="full"></div>`;
 }
