@@ -2333,13 +2333,27 @@ function ch100Bank(id, ch){
   const b = CH100[Number(ch)];
   return (b && b.length) ? b : null;
 }
-/* عدد أسئلة المقرر كما تظهر فعليًا داخل فصوله (بما فيها البنوك الجديدة) */
+/* فصول إضافية (اختيارية): كل فصل بعد السابع في التعليم الإلكتروني وبيئات التعلم الذكية.
+   بتفضل ظاهرة ومفتوحة وبأسئلتها، لكن مش محسوبة في كارت المقرر ولا النقاط ولا التقدم ولا الخطة. */
+const EXTRA_FROM = { elearn:7, smart:7 };
+function isExtraChapter(id,i){
+  const f = EXTRA_FROM[id];
+  if(f==null) return false;
+  if(isMidtermChapter(id,i)) return false;
+  return Number(i) >= f;
+}
+function reqChIdx(id){ const c = course(id); return c ? c.chapters.map((_,i)=>i).filter(i=>!isExtraChapter(id,i)) : []; }
+function extraChIdx(id){ const c = course(id); return c ? c.chapters.map((_,i)=>i).filter(i=>isExtraChapter(id,i)) : []; }
+/* عدد أسئلة المقرر كما تظهر فعليًا داخل فصوله الأساسية (الفصول الإضافية برّا الحساب) */
 function courseQsCount(id){
   const c = course(id); if(!c) return 0;
   let n = 0;
-  for(let i=0;i<c.chapters.length;i++){ n += chapterQs(id, i).length; }
+  for(const i of reqChIdx(id)){ n += chapterQs(id, i).length; }
   return n;
 }
+function courseExtraQsCount(id){ let n=0; for(const i of extraChIdx(id)){ n += chapterQs(id,i).length; } return n; }
+/* إجمالي الفصول المطلوبة (بدون الفصول الإضافية) — للنسب في الرئيسية والملف والمقررات */
+function totalChaptersReq(){ let n=0; COURSES.forEach(c=>{ n += reqChIdx(c.id).length; }); return n; }
 
 const MAIL_API = { url: "https://script.google.com/macros/s/AKfycbwIlg5NuFXXPudVGPZ5b43roqXjVhatHwjpMV17hgSg-k6r9yu9OsjXt8hnC6tSMiTF/exec", token: "ahmed_404_ahmed_Panda" };
 const fresh = () => ({user:null, done:{}, awarded:{}, solved:{}, perfect:{}, best:{}, points:0, quizzes:0, correct:0, streak:0, lastDay:null, planStart:T_ISO, chans:{}, chat:[]});
@@ -2397,7 +2411,7 @@ function buildPlan(){
     const end = examDate(ex);
     if(!end || end <= start) return;
     const span = Math.max(1, diffDays(start, end));
-    const idxs = c.chapters.map((_,i)=>i).filter(i=>!isMidtermChapter(c.id,i));
+    const idxs = reqChIdx(c.id).filter(i=>!isMidtermChapter(c.id,i));
     const n = idxs.length;
     for(let k=0;k<n;k++){
       const i = idxs[k];
@@ -2423,8 +2437,8 @@ function tasksToday(){
 }
 function nextExam(){ return EXAMS.filter(e=>{ const d=examDate(e); return d && iso(d)>=T_ISO; }).sort((a,b)=>examDate(a)-examDate(b))[0] || null; }
 function currentCourse(){ const ne = nextExam(); return ne ? course(ne.course) : COURSES[COURSES.length-1]; }
-function chaptersDone(id){ const c=course(id); return c.chapters.filter((_,i)=>!isMidtermChapter(id,i)&&isDone(id,i)).length; }
-function progressOf(id){ const c=course(id); const n=c?c.chapters.filter((_,i)=>!isMidtermChapter(id,i)).length:0; return (c&&n) ? Math.round(chaptersDone(id)*100/n) : 0; }
+function chaptersDone(id){ const c=course(id); if(!c) return 0; return reqChIdx(id).filter(i=>!isMidtermChapter(id,i)&&isDone(id,i)).length; }
+function progressOf(id){ const c=course(id); const n=c?reqChIdx(id).filter(i=>!isMidtermChapter(id,i)).length:0; return (c&&n) ? Math.round(chaptersDone(id)*100/n) : 0; }
 function totalDone(){ return COURSES.reduce((a,c)=>a+chaptersDone(c.id),0); }
 /* تاريخ الامتحان ممكن ييجي ناقص أو بصيغة غريبة — منسيبش NaN يوصل للشاشة */
 function examDate(e){
@@ -2538,7 +2552,7 @@ function growRings(){
     document.querySelectorAll('.rf[data-p]').forEach(el=>{ el.style.strokeDashoffset = String(113.097*(1-Math.max(0,Math.min(100,Number(el.dataset.p)))/100)); });
   }));
 }
-function nextChapterOf(id){ const c=course(id); const i=c.chapters.findIndex((_,k)=>!isMidtermChapter(id,k)&&!isDone(id,k)); return i<0?0:i; }
+function nextChapterOf(id){ const c=course(id); const i=c.chapters.findIndex((_,k)=>!isMidtermChapter(id,k)&&!isExtraChapter(id,k)&&!isDone(id,k)); return i<0?0:i; }
 const dayWord = d => d===0 ? "النهاردة" : d===1 ? "بكرة" : d+" يوم";
 
 /* ---------- مكوّنات صغيرة ---------- */
@@ -2551,7 +2565,7 @@ function taskRow(k){
 function courseCard(c){
   const p = progressOf(c.id), ex = examOf(c.id);
   return `<a class="ccard" style="--cc:${c.color}" href="#/course/${c.id}"><div class="cic">${I("books",20)}</div>
-    <b>${esc(c.short)}</b><small>${c.chapters.length} فصول${ex?" · "+ex.label:""}</small>${progBar(p)}</a>`;
+    <b>${esc(c.short)}</b><small>${reqChIdx(c.id).length} فصول${extraChIdx(c.id).length?" + "+extraChIdx(c.id).length+" إضافية":""}${ex?" · "+ex.label:""}</small>${progBar(p)}</a>`;
 }
 function examRow(e){
   const c = course(e.course), info = examInfo(e);
@@ -2568,7 +2582,7 @@ function examRow(e){
 function viewHome(){
   const ne = nextExam(), cc = currentCourse(), tasks = tasksToday();
   const neDays = ne ? daysTo(ne) : 0;
-  const pct = Math.round(totalDone()*100/Math.max(1,TOTAL_CH));
+  const pct = Math.round(totalDone()*100/Math.max(1,totalChaptersReq()));
   const ci = nextChapterOf(cc.id);
   let h = `<section class="greet">${myAvHtml(60)}<div><h1>${greet()}، ${esc(first(S.user.name))} 👋</h1><p class="sub">${fmt(TODAY)}</p></div></section>`;
   if(!hasAv()) h += `<button class="banner" data-act="avopen">${myAvHtml(40)}<span><b>اختار أفاتارك</b>خلّي حسابك شبهك — دوس واختار</span></button>`;
@@ -2603,13 +2617,14 @@ const chAnswered = (id,ch) => ((S.chans||{})[id+"#"+ch] || 0);
 function chDone(id,ch){ const n = chQCount(id,ch); return isDone(id,ch) || (n>0 && chAnswered(id,ch) >= n); }
 function examPlanCard(c){
   const ex = examOf(c.id), info = examInfo(ex);
-  const n = c.chapters.length, done = c.chapters.filter((_,i)=>chDone(c.id,i)).length;
+  const reqIdx = reqChIdx(c.id);
+  const n = reqIdx.length, done = reqIdx.filter(i=>chDone(c.id,i)).length;
   if(!info.d) return `<div class="card"><div class="h"><b>${esc(c.short)}</b><span class="chip">مفيش موعد</span></div>
     <div class="empty">لسه مفيش موعد محدد للمقرر ده. أول ما الموعد يتحدد الخطة هتتحسب لوحدها.</div></div>`;
   const left = Math.max(0, diffDays(TODAY, info.d));
   const qs = c.chapters.map((_,i)=>chQCount(c.id,i));
-  const totalQ = qs.reduce((a,b)=>a+b,0);
-  const remIdx = c.chapters.map((_,i)=>i).filter(i=>!chDone(c.id,i));
+  const totalQ = reqIdx.reduce((a,i)=>a+qs[i],0);
+  const remIdx = reqIdx.filter(i=>!chDone(c.id,i));
   const remQ = remIdx.reduce((a,i)=>a+qs[i],0);
   const days = Math.max(1, left);
   const pace = remQ ? Math.ceil(remQ/days) : 0;
@@ -2646,7 +2661,7 @@ function viewPlan(){
   EXAMS.forEach((e,idx)=>{
     const c = course(e.course); if(!c) return;
     const end = examDate(e), info = examInfo(e);
-    const past = end ? iso(end) < T_ISO : false, done = chaptersDone(c.id), n = c.chapters.length;
+    const past = end ? iso(end) < T_ISO : false, done = chaptersDone(c.id), n = reqChIdx(c.id).length;
     if(!end){
       rows += `<div class="row"><div class="ic" style="background:${c.color}1f;color:${c.color}">${idx+1}</div><div class="t2"><b>${esc(c.short)}</b><span>لسه مفيش موعد محدد</span></div><span class="chip num">${done}/${n}</span></div>`;
       return;
@@ -2696,17 +2711,17 @@ function viewBooks(){
   const cards = COURSES.map((c,i)=>{
     const p = progressOf(c.id), ex = examOf(c.id);
     return `<a class="bcard" style="--cc:${c.color};animation-delay:${i*.05}s" href="#/course/${c.id}"><div class="cic">${I("books",22)}</div>
-      <b>${esc(c.name)}</b><small>${c.chapters.length} فصول · خلصت ${chaptersDone(c.id)}${ex?" · امتحان "+ex.label:""}</small>
+      <b>${esc(c.name)}</b><small>${reqChIdx(c.id).length} فصول · خلصت ${chaptersDone(c.id)}${ex?" · امتحان "+ex.label:""}</small>
       <div class="meta">${progBar(p)}<span class="chip num">${p}%</span></div></a>`;
   }).join("");
-  return `<h1>المقررات</h1><p class="sub">${COURSES.length} مقررات · ${TOTAL_CH} فصل من كتب الفرقة الرابعة.</p>
+  return `<h1>المقررات</h1><p class="sub">${COURSES.length} مقررات · ${totalChaptersReq()} فصل من كتب الفرقة الرابعة.</p>
     <a class="btn ghost" href="${BOOKS_FOLDER}" target="_blank" rel="noopener">${I("ext",16)} افتح مجلد الكتب على Google Drive</a>
     <div class="bgrid">${cards}</div>`;
 }
 function viewCourse(id){
   const c = course(id); if(!c) return viewBooks();
   const ex = examOf(id), p = progressOf(id);
-  const rows = c.chapters.map((ch,i)=>{
+  const rowOf = (ch,i)=>{
     const d = isDone(id,i);
     if(isMidtermChapter(id,i)){ const qn = chapterQs(id,i).length;
       return `<a class="task" href="#/quiz/${id}/${i}"><span class="tick">${I("quiz",14)}</span>
@@ -2714,14 +2729,18 @@ function viewCourse(id){
     }
     return `<a class="task ${d?'is-done':''}" href="#/read/${id}/${i}"><span class="tick">${d?I("check",14):""}</span>
       <span class="t2"><b class="${d?'done-line':''}">الفصل ${i+1} · ${esc(ch)}</b><small>${d?"تم ✓":"لسه"}</small></span><span class="go">${I("arrow",17)}</span></a>`;
-  }).join("");
+  };
+  const rows = reqChIdx(id).map(i=>rowOf(c.chapters[i],i)).join("");
+  const exRows = extraChIdx(id).map(i=>rowOf(c.chapters[i],i)).join("");
   return `<div class="cbanner" style="--cc:${c.color}"><h1>${esc(c.name)}</h1>
-      <p>${c.chapters.length} فصول${ex&&examDate(ex)?" · امتحان "+examInfo(ex).text:""} · خلصت ${chaptersDone(id)} من ${c.chapters.length}</p>${progBar(p)}</div>
+      <p>${reqChIdx(id).length} فصول${ex&&examDate(ex)?" · امتحان "+examInfo(ex).text:""} · خلصت ${chaptersDone(id)} من ${reqChIdx(id).length}${extraChIdx(id).length?" · +"+extraChIdx(id).length+" فصول إضافية":""}</p>${progBar(p)}</div>
     ${podCard(id)}
     ${ESSAY_MIDTERM[id] ? `<div class="card"><div class="h"><b>امتحان الميد — الجزء المقالي</b><span class="num">${ESSAY_MIDTERM[id].items.length}</span></div>
       <a class="row" href="#/essay/${id}"><div class="ic" style="background:${c.color}1f;color:${c.color}">${I("doc",19)}</div>
       <div class="t2"><b>أسئلة مقالية</b><span>من غير اختيارات ومن غير درجات</span></div><span class="go">${I("arrow",17)}</span></a></div>` : ""}
     <div class="card"><div class="h"><b>الفصول</b><span class="num">${p}%</span></div>${rows}</div>
+    ${exRows?`<div class="card"><div class="h"><b>فصول إضافية</b><span class="num">${extraChIdx(id).length}</span></div>
+      <div class="empty" style="padding:2px 0 12px">اختيارية — مفتوحة وبأسئلتها، ومش محسوبة في التقدم ولا في النقاط.</div>${exRows}</div>`:""}
     <div class="cacts">
       <a class="btn g" href="#/read/${id}/${nextChapterOf(id)}">${chaptersDone(id)?"كمّل من حيث وقفت":"ابدأ المذاكرة"} ${I("arrow",16)}</a>
       <button class="btn ghost" data-act="bookopen" data-id="${id}">${I("books",16)} افتح الكتاب جوه المنصة</button>
@@ -2893,16 +2912,21 @@ function viewQuizChapters(id){
     <div class="card"><div class="empty">الأسئلة بتتحمّل من قاعدة البيانات أول ما تفتح التطبيق وانت داخل بحسابك. جرّب تحدّث الصفحة.</div></div>
     <a class="btn ghost" href="#/quiz">كل الاختبارات</a>`;
   /* الفصول اللي مالهاش أسئلة مبتظهرش هنا — الفصل نفسه وبياناته وكل حاجة تانية زي ما هي */
-  const rows = c.chapters.map((ch,i)=>{
+  const rowOf = (ch,i)=>{
     const n = chapterQs(id,i).length, d = chDone(id,i), pc = partCount(id,i);
     if(!n) return "";
     return `<a class="row" href="#/quiz/${id}/${i}"><div class="ic" style="background:${c.color}1f;color:${c.color}">${i+1}</div>
       <div class="t2"><b>${esc(ch)}</b><span>${n+" سؤال · "+pc+" "+(pc===1?"جزء":"أجزاء")}</span></div>
       <span class="chip ${d?'g':''}">${d?"خلصت":"ابدأ"}</span></a>`;
-  }).filter(Boolean).join("");
-  const shown = c.chapters.filter((_,i)=>chapterQs(id,i).length).length;
+  };
+  const rows = reqChIdx(id).map(i=>rowOf(c.chapters[i],i)).filter(Boolean).join("");
+  const exRows = extraChIdx(id).map(i=>rowOf(c.chapters[i],i)).filter(Boolean).join("");
+  const shown = reqChIdx(id).filter(i=>chapterQs(id,i).length).length;
+  const exShown = extraChIdx(id).filter(i=>chapterQs(id,i).length).length;
   return `<div class="cbanner" style="--cc:${c.color}"><h1>${esc(c.short)}</h1><p>اختار الفصل — كل فصل بأسئلته لوحده</p></div>
     <div class="card"><div class="h"><b>فصول المقرر</b><span class="num">${shown}</span></div>${rows || `<div class="empty">مفيش فصول فيها أسئلة لحد دلوقتي.</div>`}</div>
+    ${exRows?`<div class="card"><div class="h"><b>فصول إضافية</b><span class="num">${exShown}</span></div>
+      <div class="empty" style="padding:2px 0 12px">اختيارية — مفتوحة وبأسئلتها، ومش محسوبة في نقاط المقرر ولا في التقدم.</div>${exRows}</div>`:""}
     ${ESSAY_MIDTERM[id] ? `<div class="card"><div class="h"><b>الجزء المقالي من الميد</b><span class="num">${ESSAY_MIDTERM[id].items.length}</span></div>
       <a class="row" href="#/essay/${id}"><div class="ic" style="background:${c.color}1f;color:${c.color}">${I("doc",19)}</div>
       <div class="t2"><b>أسئلة مقالية</b><span>من غير اختيارات ومن غير درجات</span></div><span class="go">${I("arrow",17)}</span></a></div>` : ""}
@@ -2912,7 +2936,7 @@ function viewQuizList(){
   const list = COURSES.map(c=>{
     const b = S.best[c.id], n = courseQsCount(c.id);
     return `<a class="row" href="#/quiz/${c.id}"><div class="ic" style="background:${c.color}1f;color:${c.color}">${I("quiz",19)}</div>
-    <div class="t2"><b>${esc(c.short)}</b><span>${c.chapters.length} فصول · ${n} سؤال${b!=null?" · أفضل نتيجة "+b+"%":""}</span></div><span class="chip ${b===100?'g':''}">${b===100?"ممتاز ✓":"اختار فصل"}</span></a>`;
+    <div class="t2"><b>${esc(c.short)}</b><span>${reqChIdx(c.id).length} فصول · ${n} سؤال${extraChIdx(c.id).length?" (+"+extraChIdx(c.id).length+" فصول إضافية برّا الحساب)":""}${b!=null?" · أفضل نتيجة "+b+"%":""}</span></div><span class="chip ${b===100?'g':''}">${b===100?"ممتاز ✓":"اختار فصل"}</span></a>`;
   }).join("");
   return `<h1>الاختبارات</h1><p class="sub">اختار المقرر وبعده الفصل — كل فصل بأسئلته لوحده.${GUEST?" وضع الزائر: بتحل من غير حساب، ومفيش ترتيب بين الطلبة.":" أول إجابة صح لكل سؤال = 10 نقاط."}</p>
     ${GUEST?"":`<a class="btn ghost" href="#/leaderboard">${I("trophy",17)} شوف ترتيبك بين الدفعة</a>`}
@@ -3098,7 +3122,7 @@ function answerQ(k){
     QZ.correct++;
     rightSnd();
     const key = QZ.id+":"+q.qi;
-    if(!S.solved[key]){ S.solved[key]=1; QZ.newPts += 10; }
+    if(!S.solved[key]){ S.solved[key]=1; if(!isExtraChapter(QZ.id, QZ.ch)) QZ.newPts += 10; }
     if(navigator.vibrate) navigator.vibrate(18);
   } else { wrongSnd(); if(navigator.vibrate) navigator.vibrate([30,40,30]); }
   rsmSet(QZ.rk, {qs:QZ.qs, i:QZ.i, correct:QZ.correct});
@@ -3107,7 +3131,7 @@ function answerQ(k){
 function endQuiz(box){
   const total = QZ.qs.length, pct = Math.round(QZ.correct*100/total);
   let bonus = 0;
-  if(QZ.correct===total && !S.perfect[QZ.id]){ S.perfect[QZ.id]=1; bonus = 50; }
+  if(QZ.correct===total && !S.perfect[QZ.id]){ S.perfect[QZ.id]=1; if(!isExtraChapter(QZ.id, QZ.ch)) bonus = 50; }
   const pts = QZ.newPts + bonus;
   S.points += pts; S.quizzes++; S.correct += QZ.correct;
   S.best[QZ.id] = Math.max(S.best[QZ.id]||0, pct);
@@ -3164,7 +3188,8 @@ function markDone(id,i){
   if(S.done[key]){ delete S.done[key]; toast("اتشال من المقروء"); }
   else {
     S.done[key]=1;
-    if(!S.awarded[key]){ S.awarded[key]=1; S.points += 5; toast("برافو! +5 نقاط 🎉"); confetti(); }
+    if(isExtraChapter(id,i)){ if(!S.awarded[key]) S.awarded[key]=1; toast("فصل إضافي — اتعلّم كمقروء ✓"); }
+    else if(!S.awarded[key]){ S.awarded[key]=1; S.points += 5; toast("برافو! +5 نقاط 🎉"); confetti(); }
     else toast("اتعلّم كمقروء ✓");
   }
   save(); route(true);
@@ -3241,7 +3266,7 @@ function viewLeaderboard(){
     </div>`;
 }
 function viewProfile(){
-  const ne = nextExam(), pct = Math.round(totalDone()*100/Math.max(1,TOTAL_CH));
+  const ne = nextExam(), pct = Math.round(totalDone()*100/Math.max(1,totalChaptersReq()));
   const B = [
     {t:"أول خطوة",d:"خلصت أول فصل",ok:totalDone()>=1,ic:"check"},
     {t:"مجتهد",d:"10 فصول",ok:totalDone()>=10,ic:"books"},
@@ -3252,7 +3277,7 @@ function viewProfile(){
   return `<div class="card full pcard"><div class="pav">${myAvHtml(104)}<button class="edit" data-act="avopen" aria-label="غيّر الأفاتار">${I("edit",15)}</button></div>
       <h1>${esc(S.user.name)}</h1>${GUEST?`<p>وضع الزائر — من غير حساب</p>`:`<p dir="ltr">${esc(S.user.email||"")}</p>`}</div>
     <div class="card"><div class="h"><b>إحصائياتك</b><span>${pct}% من المنهج</span></div><div class="pgrid">
-      <div class="pstat"><b class="num" data-count="${totalDone()}">0</b><small>فصل خلصته من ${TOTAL_CH}</small></div>
+      <div class="pstat"><b class="num" data-count="${totalDone()}">0</b><small>فصل خلصته من ${totalChaptersReq()}</small></div>
       <div class="pstat"><b class="num" data-count="${S.points}">0</b><small>نقطة</small></div>
       <div class="pstat"><b class="num" data-count="${S.quizzes}">0</b><small>اختبار · ${S.correct} إجابة صح</small></div>
       <div class="pstat"><b class="num" data-count="${S.streak}">0</b><small>يوم متتالي</small></div></div></div>
@@ -3302,7 +3327,7 @@ function botReply(text){
   if(/نقاط|ترتيب/.test(t)) return GUEST
     ? `في وضع الزائر مفيش ترتيب بين الطلبة — بتحل الاختبارات وبتشوف نتيجتك في كل جزء. النقاط عندك على الجهاز ده بس (${S.points}).`
     : `عندك ${S.points} نقطة. أول إجابة صح لكل سؤال = 10 نقاط، وخلاص فصل = 5، وبونص 50 للمقرر الكامل صح.`;
-  if(/فصول|مقرر|كتاب|كتب/.test(t)) return `عندك ${COURSES.length} مقررات بإجمالي ${TOTAL_CH} فصل. الكتب في مجلد Google Drive من صفحة المقررات.`;
+  if(/فصول|مقرر|كتاب|كتب/.test(t)) return `عندك ${COURSES.length} مقررات بإجمالي ${totalChaptersReq()} فصل. الكتب في مجلد Google Drive من صفحة المقررات.`;
   if(/سلام|أهلا|اهلا|هاي|ازيك|مرحبا/.test(t)) return "أهلاً! اسألني عن أي مقرر أو موعد امتحان.";
   return "مش متأكد إني فهمت. جرّب تسأل عن: موعد امتحان مقرر معين، خطة النهاردة، أو النقاط.";
 }
@@ -3499,7 +3524,7 @@ function viewLanding(){
   <div class="lp-in">
     <section class="lp-sec" id="lp-feat"><span class="kick rv">المميزات</span><h2 class="rv d1">كل اللي محتاجه عشان تخلّص</h2><p class="lead rv d2">من غير تشتت ولا جداول بتعملها بإيدك.</p>
       <div class="lp-feat">${feat.map((f,i)=>`<div class="fcd rv d${(i%3)+1}" style="--fb:${f[4]};--fc:${f[5]}"><div class="fi">${I(f[3],24)}</div><b>${f[1]}</b><p>${f[2]}</p></div>`).join("")}</div></section>
-    <section class="lp-sec" id="lp-courses"><span class="kick rv">المقررات</span><h2 class="rv d1">${COURSES.length} مقررات · ${TOTAL_CH} فصل</h2><p class="lead rv d2">كتب الفرقة الرابعة كلها متقسمة فصول، وكل فصل ليه مكانه في الخطة.</p>
+    <section class="lp-sec" id="lp-courses"><span class="kick rv">المقررات</span><h2 class="rv d1">${COURSES.length} مقررات · ${totalChaptersReq()} فصل</h2><p class="lead rv d2">كتب الفرقة الرابعة كلها متقسمة فصول، وكل فصل ليه مكانه في الخطة.</p>
       <div class="lp-courses">${COURSES.map((c,i)=>{ const ex=examOf(c.id); return `<a class="bcard rv d${(i%3)+1}" style="--cc:${c.color}" href="#/auth" data-act="auth" data-m="signup"><div class="cic">${I("books",22)}</div><b>${esc(c.name)}</b><small>${c.chapters.length} فصول${ex&&examDate(ex)?" · امتحان "+examInfo(ex).text:""}</small></a>`; }).join("")}</div></section>
     <section class="lp-sec" id="lp-schedule"><span class="kick rv">الجدول</span><h2 class="rv d1">جدول الفاينل</h2><p class="lead rv d2">${exCount} امتحانات، والخطة بتتحسب عليهم تلقائي.</p>
       <div class="lp-tl">${EXAMS.map(e=>{ const c=course(e.course), dd=daysTo(e); return `<div class="tlr rv" style="--c:${c.color}"><div class="dot"><i></i><u></u></div><div class="bx"><div class="t2"><b>${esc(c.name)}</b><span>${examInfo(e).text}</span></div><span class="chip num">${dd==null?"لسه":dd<0?"خلص":dayWord(dd)}</span></div></div>`; }).join("")}</div></section>
