@@ -720,7 +720,7 @@ body.bv-lock{overflow:hidden}
   .wrap.course>.cbanner{grid-row:1}
   .wrap.course>.podcard{grid-row:2;grid-column:1;align-self:start}
   .wrap.course>.cacts{grid-row:3;grid-column:1;align-self:start}
-  .wrap.course>.card:not(.podcard){grid-row:2/span 2;grid-column:2;align-self:start}
+  .wrap.course>.card:not(.podcard){grid-column:2;align-self:start}.wrap>.card.cchapters,.wrap>.card.extras{grid-column:1/-1}
   /* صفحة الخطة: كروت المقررات في عمود، وترتيب الامتحانات والكروت التانية في العمود التاني — مفيش فراغ */
   .wrap.plan{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .wrap.plan>.pls{grid-column:1;min-width:0;align-self:start}
@@ -2772,8 +2772,8 @@ function viewCourse(id){
     ${ESSAY_MIDTERM[id] ? `<div class="card"><div class="h"><b>امتحان الميد — الجزء المقالي</b><span class="num">${ESSAY_MIDTERM[id].items.length}</span></div>
       <a class="row" href="#/essay/${id}"><div class="ic" style="background:${c.color}1f;color:${c.color}">${I("doc",19)}</div>
       <div class="t2"><b>أسئلة مقالية</b><span>من غير اختيارات ومن غير درجات</span></div><span class="go">${I("arrow",17)}</span></a></div>` : ""}
-    <div class="card"><div class="h"><b>الفصول</b><span class="num">${p}%</span></div>${rows}</div>
-    ${exRows?`<div class="card"><div class="h"><b>فصول إضافية</b><span class="num">${extraChIdx(id).length}</span></div>
+    <div class="card cchapters"><div class="h"><b>الفصول</b><span class="num">${p}%</span></div>${rows}</div>
+    ${exRows?`<div class="card extras"><div class="h"><b>فصول إضافية</b><span class="num">${extraChIdx(id).length}</span></div>
       <div class="empty" style="padding:2px 0 12px">اختيارية — مفتوحة وبأسئلتها، ومش محسوبة في التقدم ولا في النقاط.</div>${exRows}</div>`:""}
     <div class="cacts">
       <a class="btn g" href="#/read/${id}/${nextChapterOf(id)}">${chaptersDone(id)?"كمّل من حيث وقفت":"ابدأ المذاكرة"} ${I("arrow",16)}</a>
@@ -2958,8 +2958,8 @@ function viewQuizChapters(id){
   const shown = reqChIdx(id).filter(i=>chapterQs(id,i).length).length;
   const exShown = extraChIdx(id).filter(i=>chapterQs(id,i).length).length;
   return `<div class="cbanner" style="--cc:${c.color}"><h1>${esc(c.short)}</h1><p>اختار الفصل — كل فصل بأسئلته لوحده</p></div>
-    <div class="card"><div class="h"><b>فصول المقرر</b><span class="num">${shown}</span></div>${rows || `<div class="empty">مفيش فصول فيها أسئلة لحد دلوقتي.</div>`}</div>
-    ${exRows?`<div class="card"><div class="h"><b>فصول إضافية</b><span class="num">${exShown}</span></div>
+    <div class="card cchapters"><div class="h"><b>فصول المقرر</b><span class="num">${shown}</span></div>${rows || `<div class="empty">مفيش فصول فيها أسئلة لحد دلوقتي.</div>`}</div>
+    ${exRows?`<div class="card extras"><div class="h"><b>فصول إضافية</b><span class="num">${exShown}</span></div>
       <div class="empty" style="padding:2px 0 12px">اختيارية — مفتوحة وبأسئلتها، ومش محسوبة في نقاط المقرر ولا في التقدم.</div>${exRows}</div>`:""}
     ${ESSAY_MIDTERM[id] ? `<div class="card"><div class="h"><b>الجزء المقالي من الميد</b><span class="num">${ESSAY_MIDTERM[id].items.length}</span></div>
       <a class="row" href="#/essay/${id}"><div class="ic" style="background:${c.color}1f;color:${c.color}">${I("doc",19)}</div>
