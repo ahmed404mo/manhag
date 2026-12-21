@@ -1,0 +1,23 @@
+{
+  "name": "من الآخر — منصة الفرقة الرابعة",
+  "short_name": "من الآخر",
+  "description": "منصة مذاكرة الفرقة الرابعة: خطة يومية، اختبارات، ومتصدرين.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#F6F3EB",
+  "theme_color": "#F6F3EB",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "الخطة", "short_name": "الخطة", "url": "./#/plan" },
+    { "name": "المتصدرين", "short_name": "المتصدرين", "url": "./#/leaderboard" }
+  ]
+}
