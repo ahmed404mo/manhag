@@ -784,6 +784,14 @@ body.bv-lock{overflow:hidden}
 .cp.cp-full .cp-pdf{display:none}
 @media(min-width:900px){body.cp-on.cp-full-on .main{margin-left:0}}
 </style>
+<!--pwa:start-->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="من الآخر">
+<!--pwa:end-->
 </head>
 <body>
 <div id="app"></div>
@@ -4235,5 +4243,8 @@ document.addEventListener("submit", async e=>{
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeAvSheet(); });
 
 </script>
+<!--pwa-sw:start-->
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){});});}</script>
+<!--pwa-sw:end-->
 </body>
 </html>
