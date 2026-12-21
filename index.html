@@ -2333,10 +2333,18 @@ function courseQsCount(id){
 const MAIL_API = { url: "https://script.google.com/macros/s/AKfycbwIlg5NuFXXPudVGPZ5b43roqXjVhatHwjpMV17hgSg-k6r9yu9OsjXt8hnC6tSMiTF/exec", token: "ahmed_404_ahmed_Panda" };
 const fresh = () => ({user:null, done:{}, awarded:{}, solved:{}, perfect:{}, best:{}, points:0, quizzes:0, correct:0, streak:0, lastDay:null, planStart:T_ISO, chans:{}, chat:[]});
 let S = fresh();
+/* ---------- وضع الزائر (لينك منفصل للطلبة) ----------
+   الزائر بيدخل من guest.html أو من ?guest=1، بيلاقي المقررات والاختبارات على طول
+   من غير تسجيل، ومفيش عنده ترتيب ولا أي نقاط لطلبة تانيين. حالته بتتحفظ في مفتاح
+   لوحده (K_GUEST_STATE) عشان ما تلمسش بيانات أي حساب طالب على نفس الجهاز، ومفيش
+   أي كتابة على السيرفر في الوضع ده. */
+const GUEST = (()=>{ try{ return /(^|[?&])guest=1(&|$)/.test(location.search); }catch(e){ return false; } })();
+const K_GUEST_STATE = "manhag_guest_state";
 const accs = () => lsGet(K_ACC, []);
 const setAccs = a => lsSet(K_ACC, a);
 function save(){
   if(!S.user) return;
+  if(GUEST){ lsSet(K_GUEST_STATE, S); return; }   /* الزائر: على الجهاز ده بس، من غير سيرفر */
   if(API_LIVE && SESSION){
     clearTimeout(saveTimer);
     saveTimer = setTimeout(()=>{ api("save", {state: pickState()}); }, 500);
@@ -2357,6 +2365,12 @@ function touchStreak(){
   S.lastDay = T_ISO;
 }
 (function boot(){
+  if(GUEST){
+    S = Object.assign(fresh(), lsGet(K_GUEST_STATE, {}));
+    S.user = {name:"زائر", email:"", guest:true};
+    if(!S.planStart) S.planStart = T_ISO;
+    return;
+  }
   const em = lsGet(K_SESS,null);
   if(em){ const a = accs().find(x=>x.mail===em); if(a) loadUser(a); }
 })();
@@ -2476,7 +2490,9 @@ function applyTheme(t){
 /* ================= الهيكل ================= */
 const app = document.getElementById('app');
 const TAB = {home:"#/home",plan:"#/plan",books:"#/books",course:"#/books",read:"#/books",quiz:"#/quiz",leaderboard:"#/leaderboard",chat:"#/chat"};
-const NAV = [["#/home","home","الرئيسية"],["#/plan","plan","الخطة"],["#/books","books","المقررات"],["#/quiz","quiz","الاختبار"],["#/leaderboard","trophy","الترتيب"],["#/chat","chat","المساعد"]];
+const NAV_ALL = [["#/home","home","الرئيسية"],["#/plan","plan","الخطة"],["#/books","books","المقررات"],["#/quiz","quiz","الاختبار"],["#/leaderboard","trophy","الترتيب"],["#/chat","chat","المساعد"]];
+/* الزائر مالوش ترتيب — البند بيتشال من التنقل خالص */
+const NAV = GUEST ? NAV_ALL.filter(x=>x[0]!=="#/leaderboard") : NAV_ALL;
 const logoHtml = () => `<a class="brand" href="#/home"><span class="mark">آ</span><span class="bn"><b>من الآخر</b><small>منصة الفرقة الرابعة</small></span></a>`;
 function shell(inner, active, extra){
   const items = NAV.concat(isAdmin()?[["#/admin","admin","الإدارة"]]:[]);
@@ -2486,7 +2502,7 @@ function shell(inner, active, extra){
     <div class="main">
       <header class="top">${logoHtml()}<div class="sp"></div>
         <a class="pill fl num" href="#/profile" title="أيام متتالية">${I("flame",16)}<span>${S.streak}</span></a>
-        <a class="pill num" href="#/leaderboard" title="نقاطك">${I("bolt",16)}<span class="js-pts">${S.points}</span></a>
+        <a class="pill num" href="${GUEST?"#/profile":"#/leaderboard"}" title="نقاطك">${I("bolt",16)}<span class="js-pts">${S.points}</span></a>
         <button class="iconbtn js-theme" data-act="theme" aria-label="تغيير المظهر">${I(curTheme()==="dark"?"sun":"moon",17)}</button>
         <a class="top-av" href="#/profile" aria-label="ملفي">${myAvHtml(38)}</a>
       </header>
@@ -2887,8 +2903,8 @@ function viewQuizList(){
     return `<a class="row" href="#/quiz/${c.id}"><div class="ic" style="background:${c.color}1f;color:${c.color}">${I("quiz",19)}</div>
     <div class="t2"><b>${esc(c.short)}</b><span>${c.chapters.length} فصول · ${n} سؤال${b!=null?" · أفضل نتيجة "+b+"%":""}</span></div><span class="chip ${b===100?'g':''}">${b===100?"ممتاز ✓":"اختار فصل"}</span></a>`;
   }).join("");
-  return `<h1>الاختبارات</h1><p class="sub">اختار المقرر وبعده الفصل — كل فصل بأسئلته لوحده. أول إجابة صح لكل سؤال = 10 نقاط.</p>
-    <a class="btn ghost" href="#/leaderboard">${I("trophy",17)} شوف ترتيبك بين الدفعة</a>
+  return `<h1>الاختبارات</h1><p class="sub">اختار المقرر وبعده الفصل — كل فصل بأسئلته لوحده.${GUEST?" وضع الزائر: بتحل من غير حساب، ومفيش ترتيب بين الطلبة.":" أول إجابة صح لكل سؤال = 10 نقاط."}</p>
+    ${GUEST?"":`<a class="btn ghost" href="#/leaderboard">${I("trophy",17)} شوف ترتيبك بين الدفعة</a>`}
     <div class="card">${list}</div>`;
 }
 
@@ -3107,7 +3123,7 @@ function endQuiz(box){
       <div class="lbl">${msg}<br>${pts>0?`<b style="color:var(--brand-ink)">+${pts} نقطة</b>`:"من غير نقاط جديدة (اتحلّت قبل كده)"}</div>
       <a class="btn g" href="#/quiz/${id}/${qch}/${part}" data-act="again">جرّب الجزء ده تاني</a>
       ${parts>1?`<a class="btn ghost" href="#/quiz/${id}/${qch}">باقي الأجزاء (${parts-1})</a>`:""}
-      <a class="btn ghost" href="#/leaderboard">${I("trophy",16)} شوف ترتيبك</a>
+      ${GUEST?"":`<a class="btn ghost" href="#/leaderboard">${I("trophy",16)} شوف ترتيبك</a>`}
       <a class="btn ghost" href="#/course/${id}">ارجع للمقرر</a>
     </div></div>
     <div class="card rep">
@@ -3158,7 +3174,7 @@ let BOARD_TS = 0, BOARD_BUSY = false;
 const curRoute = () => (location.hash || "#/home").replace(/^#\/?/, "").split("/")[0] || "home";
 /* بنجيب الترتيب الطازج من السيرفر أول ما صفحة الترتيب تتفتح — قراءة بس، مفيش أي كتابة أو مسح */
 async function refreshBoard(){
-  if(!API_LIVE || !SESSION || BOARD_BUSY) return;
+  if(GUEST || !API_LIVE || !SESSION || BOARD_BUSY) return;
   if(Date.now() - BOARD_TS < 45000) return;
   BOARD_BUSY = true; BOARD_TS = Date.now();
   const j = await api("state");
@@ -3223,7 +3239,7 @@ function viewProfile(){
     {t:"مولّع",d:"3 أيام متتالية",ok:S.streak>=3,ic:"flame"},
     {t:"ألف نقطة",d:"1000 نقطة",ok:S.points>=1000,ic:"trophy"}];
   return `<div class="card full pcard"><div class="pav">${myAvHtml(104)}<button class="edit" data-act="avopen" aria-label="غيّر الأفاتار">${I("edit",15)}</button></div>
-      <h1>${esc(S.user.name)}</h1><p dir="ltr">${esc(S.user.email||"")}</p></div>
+      <h1>${esc(S.user.name)}</h1>${GUEST?`<p>وضع الزائر — من غير حساب</p>`:`<p dir="ltr">${esc(S.user.email||"")}</p>`}</div>
     <div class="card"><div class="h"><b>إحصائياتك</b><span>${pct}% من المنهج</span></div><div class="pgrid">
       <div class="pstat"><b class="num" data-count="${totalDone()}">0</b><small>فصل خلصته من ${TOTAL_CH}</small></div>
       <div class="pstat"><b class="num" data-count="${S.points}">0</b><small>نقطة</small></div>
@@ -3232,10 +3248,10 @@ function viewProfile(){
     <div class="card"><div class="h"><b>إنجازاتك</b><span>${B.filter(b=>b.ok).length}/${B.length}</span></div>
       <div class="badges">${B.map(b=>`<div class="bdg ${b.ok?'ok':''}"><i>${I(b.ic,20)}</i><b>${b.t}</b><small>${b.d}</small></div>`).join("")}</div></div>
     <div class="card"><div class="row"><div class="ic">${I("plan",19)}</div><div class="t2"><b>الامتحان الجاي</b><span>${ne?esc(course(ne.course).short)+" · "+ne.wd+" "+ne.label:"خلصت"}</span></div><span class="chip g num">${ne?dayWord(daysTo(ne)):"—"}</span></div>
-      <a class="row" href="#/leaderboard"><div class="ic">${I("trophy",19)}</div><div class="t2"><b>المتصدرين</b><span>شوف ترتيبك بين الدفعة</span></div><span class="chip">افتح</span></a>
+      ${GUEST?"":`<a class="row" href="#/leaderboard"><div class="ic">${I("trophy",19)}</div><div class="t2"><b>المتصدرين</b><span>شوف ترتيبك بين الدفعة</span></div><span class="chip">افتح</span></a>`}
       ${isAdmin()?`<a class="row" href="#/admin"><div class="ic">${I("admin",19)}</div><div class="t2"><b>لوحة الإدارة</b><span>المحتوى والطلبة والنتائج</span></div><span class="chip gold">أدمن</span></a>`:""}
       <button class="row" style="width:100%;border:0;background:none;text-align:start;cursor:pointer" data-act="theme"><div class="ic">${I(curTheme()==="dark"?"sun":"moon",19)}</div><div class="t2"><b>المظهر</b><span>بدّل بين الفاتح والداكن</span></div></button></div>
-    <button class="btn ghost full" data-act="logout">${I("out",17)} تسجيل خروج</button>`;
+    ${GUEST?"":`<button class="btn ghost full" data-act="logout">${I("out",17)} تسجيل خروج</button>`}`;
 }
 /* ---------- المساعد ---------- */
 function msgHtml(m){ const me = m.r==='me'; return `<div class="cmsg ${me?'me':''}"><div class="av">${me?myAvHtml(34):`<span class="botm">آ</span>`}</div><div class="b">${esc(m.t)}</div></div>`; }
@@ -3272,7 +3288,9 @@ function botReply(text){
     if(!ts.length) return "مفيش مهام محددة النهاردة. افتح صفحة الخطة وشوف الأيام الجاية.";
     return "مهامك النهاردة: " + ts.map(k=>course(k.course).chapters[k.chapter]).join(" — ");
   }
-  if(/نقاط|ترتيب/.test(t)) return `عندك ${S.points} نقطة. أول إجابة صح لكل سؤال = 10 نقاط، وخلاص فصل = 5، وبونص 50 للمقرر الكامل صح.`;
+  if(/نقاط|ترتيب/.test(t)) return GUEST
+    ? `في وضع الزائر مفيش ترتيب بين الطلبة — بتحل الاختبارات وبتشوف نتيجتك في كل جزء. النقاط عندك على الجهاز ده بس (${S.points}).`
+    : `عندك ${S.points} نقطة. أول إجابة صح لكل سؤال = 10 نقاط، وخلاص فصل = 5، وبونص 50 للمقرر الكامل صح.`;
   if(/فصول|مقرر|كتاب|كتب/.test(t)) return `عندك ${COURSES.length} مقررات بإجمالي ${TOTAL_CH} فصل. الكتب في مجلد Google Drive من صفحة المقررات.`;
   if(/سلام|أهلا|اهلا|هاي|ازيك|مرحبا/.test(t)) return "أهلاً! اسألني عن أي مقرر أو موعد امتحان.";
   return "مش متأكد إني فهمت. جرّب تسأل عن: موعد امتحان مقرر معين، خطة النهاردة، أو النقاط.";
@@ -3731,7 +3749,11 @@ function route(keepScroll){
   const p = h.replace(/^#\/?/,"").split("/");
   const name = p[0] || "home";
   authClear();
-  if(!S.user){
+  if(GUEST){
+    /* الزائر بيدخل على طول — مفيش صفحة ترحيب ولا تسجيل، ومفيش ترتيب ولا إدارة */
+    if(name==="auth" || name==="welcome"){ location.hash="#/home"; return; }
+    if(name==="leaderboard" || name==="admin"){ location.hash="#/quiz"; return; }
+  } else if(!S.user){
     if(name!=="auth" && name!=="welcome"){ location.hash="#/welcome"; return; }
     app.innerHTML = name==="welcome" ? viewLanding() : viewAuth();
     mountQfix();
@@ -3751,7 +3773,7 @@ function route(keepScroll){
     case "sum": inner = viewSum(p[1], p[2], p[3]); active="#/books"; extra="wide"; break;
     case "quiz": inner = p[1] ? viewQuiz(p[1], p[2], p[3]) : viewQuizList(); break;
     case "essay": inner = viewEssay(p[1]); active="#/books"; break;
-    case "leaderboard": inner = viewLeaderboard(); break;
+    case "leaderboard": inner = GUEST ? viewQuizList() : viewLeaderboard(); break;
     case "profile": inner = viewProfile(); active=""; break;
     case "chat": inner = viewChat(); active="#/chat"; extra="chatshell"; break;
     case "admin": inner = viewAdmin(p[1], p[2]); active=""; break;
@@ -3779,7 +3801,7 @@ const K_SESS2 = "manhag_sess";
 let SESSION = "", ROLE = "student", SERVER_BOARD = null, saveTimer = null;
 let SERVER_STALE = false, AI_ON = false;
 function setSession(t){ SESSION = t||""; try{ if(t) localStorage.setItem(K_SESS2,t); else localStorage.removeItem(K_SESS2); }catch(e){} }
-try{ SESSION = localStorage.getItem(K_SESS2)||""; }catch(e){}
+try{ SESSION = GUEST ? "" : (localStorage.getItem(K_SESS2)||""); }catch(e){}
 function msgFor(e){
   e = String(e||"");
   if(e==="cooldown") return "استنى شوية قبل ما تطلب كود تاني.";
@@ -3896,7 +3918,7 @@ const splashHtml = () => `<div class="splash" role="status" aria-busy="true" ari
   /* أول ما الحساب يجهز ارسم الصفحة، من غير ما تستنى رد السيرفر */
   if(!painted){ route(true); painted = true; }
   const stale0 = SERVER_STALE, ai0 = AI_ON;
-  try{ await serverCheck(); }catch(e){}
+  if(!GUEST){ try{ await serverCheck(); }catch(e){} }
   if(SERVER_STALE !== stale0 || AI_ON !== ai0) route(true);
 })();
 
