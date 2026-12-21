@@ -2321,14 +2321,17 @@ function viewQuizChapters(id){
   if(!all.length) return `<h1>${esc(c.short)}</h1><p class="sub">لسه مفيش أسئلة محمّلة للمقرر ده.</p>
     <div class="card"><div class="empty">الأسئلة بتتحمّل من قاعدة البيانات أول ما تفتح التطبيق وانت داخل بحسابك. جرّب تحدّث الصفحة.</div></div>
     <a class="btn ghost" href="#/quiz">كل الاختبارات</a>`;
+  /* الفصول اللي مالهاش أسئلة مبتظهرش هنا — الفصل نفسه وبياناته وكل حاجة تانية زي ما هي */
   const rows = c.chapters.map((ch,i)=>{
     const n = chapterQs(id,i).length, d = chDone(id,i), pc = partCount(id,i);
+    if(!n) return "";
     return `<a class="row" href="#/quiz/${id}/${i}"><div class="ic" style="background:${c.color}1f;color:${c.color}">${i+1}</div>
-      <div class="t2"><b>${esc(ch)}</b><span>${n?n+" سؤال · "+pc+" "+(pc===1?"جزء":"أجزاء"):"مفيش أسئلة"}</span></div>
+      <div class="t2"><b>${esc(ch)}</b><span>${n+" سؤال · "+pc+" "+(pc===1?"جزء":"أجزاء")}</span></div>
       <span class="chip ${d?'g':''}">${d?"خلصت":"ابدأ"}</span></a>`;
-  }).join("");
+  }).filter(Boolean).join("");
+  const shown = c.chapters.filter((_,i)=>chapterQs(id,i).length).length;
   return `<div class="cbanner" style="--cc:${c.color}"><h1>${esc(c.short)}</h1><p>اختار الفصل — كل فصل بأسئلته لوحده</p></div>
-    <div class="card"><div class="h"><b>فصول المقرر</b><span class="num">${c.chapters.length}</span></div>${rows}</div>
+    <div class="card"><div class="h"><b>فصول المقرر</b><span class="num">${shown}</span></div>${rows || `<div class="empty">مفيش فصول فيها أسئلة لحد دلوقتي.</div>`}</div>
     ${ESSAY_MIDTERM[id] ? `<div class="card"><div class="h"><b>الجزء المقالي من الميد</b><span class="num">${ESSAY_MIDTERM[id].items.length}</span></div>
       <a class="row" href="#/essay/${id}"><div class="ic" style="background:${c.color}1f;color:${c.color}">${I("doc",19)}</div>
       <div class="t2"><b>أسئلة مقالية</b><span>من غير اختيارات ومن غير درجات</span></div><span class="go">${I("arrow",17)}</span></a></div>` : ""}
