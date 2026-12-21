@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>من الآخر — دخول الزائر</title>
+<script>
+/* لينك الزائر: بيفتح المنصة على طول في وضع الزائر (من غير تسجيل، ومن غير ترتيب). */
+(function(){
+  var h = location.hash;
+  if(!h || h === "#" || h === "#/" ) h = "#/home";
+  location.replace("index.html?guest=1" + h);
+})();
+</script>
+</head>
+<body style="font-family:system-ui,sans-serif;padding:24px;text-align:center">
+<p>بنجهّز صفحة الاختبارات…</p>
+<p><a href="index.html?guest=1#/home">افتح الاختبارات</a></p>
+</body>
+</html>
