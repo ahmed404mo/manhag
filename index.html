@@ -3182,6 +3182,28 @@ function pickState(){
            points:S.points||0, quizzes:S.quizzes||0, correct:S.correct||0, streak:S.streak||0,
            lastDay:S.lastDay||null, planStart:S.planStart||T_ISO, avatar:(S.avatar==null?null:S.avatar), chans:S.chans||{}, chat:(S.chat||[]).slice(-40) };
 }
+/* تنضيف التكرار: نفس العبارة في نفس الفصل تتحفظ مرة واحدة بس.
+   hydrate() بيمسح الأسئلة ويحمّلها من السيرفر، والحقن بيرجّع يضيف البنوك كل مرة،
+   فالنسخة اللي في الذاكرة كانت بتتكرر مع كل تحميل. الدالة دي بتشيل النسخ المكررة
+   بالظبط وبتسيب أول ظهور لكل عبارة، وبتنقل أي شرح (correction/why/section)
+   من النسخة المكررة للنسخة اللي فضلت. مفيش أي حاجة بتتغير في السيرفر ولا في التقدم. */
+function dedupeQuestions(){
+  const keep = ["correction","why","section"];
+  Object.keys(QUESTIONS).forEach(id=>{
+    const seen = new Map(), out = [];
+    (QUESTIONS[id]||[]).forEach(x=>{
+      if(!x || !x.q){ out.push(x); return; }
+      const k = (x.ch==null?"":x.ch)+"|"+x.q;
+      if(seen.has(k)){
+        const first = seen.get(k);
+        keep.forEach(f=>{ if(first[f]==null && x[f]!=null) first[f] = x[f]; });
+        return;
+      }
+      seen.set(k, x); out.push(x);
+    });
+    QUESTIONS[id] = out;
+  });
+}
 function hydrate(c){
   if(!c) return;
   if(c.courses && c.courses.length){ COURSES.length=0; c.courses.forEach(x=>COURSES.push(x)); }
@@ -3193,6 +3215,7 @@ function hydrate(c){
   injectMidterm3();
   injectMobileTF34();
   injectSahar();
+  dedupeQuestions();
 }
 function applyUser(j){
   S = Object.assign(fresh(), j.state||{});
@@ -3258,6 +3281,7 @@ injectMidterm2();
 injectMidterm3();
 injectMobileTF34();
 injectSahar();
+dedupeQuestions();
 
 async function apiSend(to, code, mode){
   if(!MAIL_API.url) return {demo:true};
