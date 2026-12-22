@@ -3114,6 +3114,9 @@ function startQuiz(id, ch, part){
   const rs = rsmGet(rk);
   if(rs && Array.isArray(rs.qs) && rs.qs.length===qs.length && rs.qs.every((x,i)=>x && typeof x.q==="string" && Array.isArray(x.opts) && x.opts.length===qs[i].opts.length)){
     qs = rs.qs.map(x=>({qi:x.qi, q:x.q, why:(x.why||""), opts:x.opts, ans:x.ans, pick:(x.pick==null?null:x.pick)}));
+    /* استكمال سبب السؤال لو النسخة المحفوظة من الاختبار قديمة وماكانش فيها سبب */
+    const _freshWhy = chapterQs(id,ch);
+    qs.forEach(x=>{ const f=_freshWhy[x.qi]; if(f && f.why && !String(x.why||"").trim()) x.why = f.why; });
     correct0 = Number(rs.correct)||0;
     startI = Math.max(0, Math.min(qs.length-1, Number(rs.i)||0));
     while(startI < qs.length && qs[startI].pick != null) startI++;
