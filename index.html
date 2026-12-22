@@ -2390,7 +2390,7 @@ function courseExtraQsCount(id){ let n=0; for(const i of extraChIdx(id)){ n += c
 function totalChaptersReq(){ let n=0; COURSES.forEach(c=>{ n += reqChIdx(c.id).length; }); return n; }
 
 const MAIL_API = { url: "https://script.google.com/macros/s/AKfycbwIlg5NuFXXPudVGPZ5b43roqXjVhatHwjpMV17hgSg-k6r9yu9OsjXt8hnC6tSMiTF/exec", token: "ahmed_404_ahmed_Panda" };
-const fresh = () => ({user:null, done:{}, awarded:{}, solved:{}, perfect:{}, best:{}, sv2:0, ptsFix2:0, points:0, quizzes:0, correct:0, streak:0, lastDay:null, planStart:T_ISO, chans:{}, chat:[]});
+const fresh = () => ({user:null, done:{}, awarded:{}, solved:{}, perfect:{}, best:{}, points:0, quizzes:0, correct:0, streak:0, lastDay:null, planStart:T_ISO, chans:{}, chat:[]});
 let S = fresh();
 /* ---------- وضع الزائر (لينك منفصل للطلبة) ----------
    الزائر بيدخل من guest.html أو من ?guest=1، بيلاقي المقررات والاختبارات على طول
@@ -2413,6 +2413,7 @@ function save(){
 function loadUser(acc){
   S = Object.assign(fresh(), lsGet(K_DATA+acc.mail, {}));
   S.user = {name:acc.name, email:acc.mail};
+  try{ const cr = creditLostPoints(); if(cr>0) setTimeout(()=>toast("عوّضناك "+cr+" نقطة كانت ضايعة من مشكلة حساب النقاط"),1500); }catch(e){}
   const ps = parse(S.planStart);
   if(isNaN(ps) || ps > TODAY) S.planStart = T_ISO;
   touchStreak(); save();
@@ -3952,7 +3953,7 @@ async function api(a, p){
 function pickState(){
   return { done:S.done||{}, awarded:S.awarded||{}, solved:S.solved||{}, perfect:S.perfect||{}, best:S.best||{}, parts:S.parts||{},
            points:S.points||0, quizzes:S.quizzes||0, correct:S.correct||0, streak:S.streak||0,
-           sv2:S.sv2||0, ptsFix2:S.ptsFix2||0, lastDay:S.lastDay||null, planStart:S.planStart||T_ISO, avatar:(S.avatar==null?null:S.avatar), chans:S.chans||{}, chat:(S.chat||[]).slice(-40) };
+           lastDay:S.lastDay||null, planStart:S.planStart||T_ISO, avatar:(S.avatar==null?null:S.avatar), chans:S.chans||{}, chat:(S.chat||[]).slice(-40) };
 }
 /* تنضيف التكرار: نفس العبارة في نفس الفصل تتحفظ مرة واحدة بس.
    hydrate() بيمسح الأسئلة ويحمّلها من السيرفر، والحقن بيرجّع يضيف البنوك كل مرة،
