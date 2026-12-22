@@ -3093,6 +3093,7 @@ function retakeChapter(id, ch){
 
 function startQuiz(id, ch, part){
   try{ if(migrateSolvedKeys()) save(); }catch(e){}
+  try{ creditLostPoints(); }catch(e){}
   const box0 = document.getElementById('qbox');
   const has = !(ch==null || ch==="" || isNaN(Number(ch)));
   if(!has){ if(box0) box0.innerHTML = quizMsg("اختار الفصل الأول", "كل اختبار بقى بالفصل. ارجع واختار الفصل اللي عايز تختبره.", id); return; }
@@ -3252,6 +3253,34 @@ function migrateSolvedKeys(){
     });
   });
   return added;
+}
+/* تعويض النقاط اللي ضاعت بسبب مفتاح النقاط القديم (course:qi من غير رقم الفصل).
+   بيحسب مرة واحدة بس لكل حساب، ومحروس بالعلم S.ptsFix2 عشان الريفريش ما يضيفش تاني. */
+function creditLostPoints(){
+  if(!S || S.ptsFix2) return 0;
+  S.ptsFix2 = 1;
+  let total = 0;
+  (COURSES||[]).forEach(c=>{
+    const id = c.id;
+    const done = (c.chapters||[]).map((_,ch)=>ch).filter(ch=>!isExtraChapter(id,ch) && chDone(id,ch));
+    if(!done.length) return;
+    const awarded = done[0];
+    let perfect = 0;
+    done.forEach(ch=>{
+      const nP = Math.max(1, partCount(id,ch));
+      let correct = 0;
+      for(let p=1;p<=nP;p++){
+        const pct = Number((S.parts||{})[id+"#"+ch+"#"+p] || 0);
+        const rg = partRange(id,ch,p); const len = Math.max(0, rg.end-rg.off);
+        correct += Math.round(pct*len/100);
+        if(pct>=100) perfect++;
+      }
+      if(ch !== awarded) total += correct*10;
+    });
+    if(perfect > 1) total += (perfect-1)*50;
+  });
+  if(total > 0) S.points = (S.points||0) + total;
+  return total;
 }
 function markDone(id,i){
   const key = id+":"+i;
@@ -3995,6 +4024,7 @@ function applyUser(j){
   if(S.avatar==null){ const v=lsGet(K_AV+S.user.email,null); if(v!=null) S.avatar=v; }
   ROLE = j.user.role || "student";
   hydrate(j.content);
+  try{ const cr = creditLostPoints(); if(cr>0) setTimeout(()=>toast("عوّضناك "+cr+" نقطة كانت ضايعة من مشكلة حساب النقاط"),1500); }catch(e){}
   if(j.board) SERVER_BOARD = j.board;
   touchStreak();
   PLAN = buildPlan();
