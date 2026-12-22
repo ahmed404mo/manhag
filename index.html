@@ -2798,6 +2798,8 @@ function viewRead(id,i){
         <a class="btn ghost" href="#/sum/${id}/${i}">${I("doc",16)} الملخص</a>
         <button class="btn g" data-act="textopen" data-id="${id}" data-i="${i}">${I("books",16)} اقرا الفصل</button>
       </div>
+
+      ${(id==="mobile" && i===1) ? `<div class="step"><span class="sn">3</span><div class="t2"><b>المبادئ الأساسية لتصميم واجهة التطبيق</b><span>${UI_PRIN.length} مبادئ بتفسير ومثال — مراجعة سريعة للامتحان</span></div><a class="chip" href="#/prin/${id}/${i}">افتح</a></div>` : ""}
       <div class="step"><span class="sn">1</span><div class="t2"><b>حل أسئلة الفصل</b><span>${chapterQs(id,i).length?chapterQs(id,i).length+" سؤال للفصل ده":"مفيش أسئلة للفصل ده لسه"}</span></div><a class="chip" href="#/quiz/${id}/${i}">ابدأ</a></div>
       <div class="step"><span class="sn">2</span><div class="t2"><b>علّمه كمقروء</b><span>بتاخد 5 نقاط أول مرة</span></div></div>
       <div style="padding:6px 18px 18px"><button class="btn ${d?'ghost':'g'}" style="margin:0" data-act="mark" data-id="${id}" data-i="${i}">${d?"رجّعه لغير مقروء":"✓ خلصت الفصل ده"}</button></div>
@@ -2806,6 +2808,56 @@ function viewRead(id,i){
     <button class="btn ghost" data-act="sumpdf" data-id="${id}">${I("doc",16)} ملخص المادة كامل (PDF)</button>
     <a class="btn ghost" href="#/course/${id}">كل فصول المقرر</a>`;
 }
+/* ---------- المبادئ الأساسية لتصميم واجهة تطبيق الهاتف (الفصل الثاني) ---------- */
+const UI_PRIN = [
+ {t:"البساطة (Simplicity)",
+  d:"قلّل ما لا يلزم وأبرز المهمة الرئيسة في الشاشة؛ البساطة ليست حذف معلومة مهمة، بل تأجيل التفاصيل الثانوية حتى يحتاجها المستخدم.",
+  e:"شاشة الدرس تعرض عنوان الدرس والمحتوى وزر التقدم، لا كل إعدادات التطبيق في الشاشة نفسها."},
+ {t:"الوضوح (Clarity)",
+  d:"كل تسمية تقول ما سيحدث فعلًا، والفرق بين الإجراء الرئيس والإجراء الثانوي يبان من الشكل والموضع.",
+  e:"«ابدأ الاختبار» و«حفظ» و«متابعة» أوضح من تسمية غامضة مثل «التالي» وهي في الحقيقة تُنهي المحاولة."},
+ {t:"الاتساق (Consistency)",
+  d:"القواعد ثابتة عبر الشاشات: اللون نفسه للإجراء الرئيس، والنمط نفسه لبطاقة السؤال والتغذية الراجعة، فيقلّ إعادة التعلم ويصبح السلوك متوقعًا.",
+  e:"زر «التالي» في كل الأسئلة بنفس المكان والشكل، والتغذية الراجعة تظهر دائمًا في المكان نفسه."},
+ {t:"الدلالة وقابلية الاكتشاف (Affordance & Signifiers)",
+  d:"العنصر القابل للضغط يبدو قابلًا للضغط، وغير النشط لا يبدو جاهزًا للتفاعل، والوظائف المهمة ليست مخفية في إيماءة أو قائمة بعيدة.",
+  e:"الزر المعطّل يظهر باهتًا، وبطاقة الدرس فيها سهم يدل على وجود شاشة تفاصيل خلفها."},
+ {t:"التسلسل الهرمي البصري (Visual Hierarchy)",
+  d:"الحجم والوزن واللون والمسافة توجه عين المستخدم: عنوان أولًا، ثم المحتوى، ثم إجراء رئيس واحد بارز. الشاشة التي تتساوى فيها كل العناصر لا ترشد إلى شيء.",
+  e:"عنوان الدرس أكبر من النص، وزر «ابدأ النشاط» هو الأبرز في الشاشة."},
+ {t:"التغذية الراجعة (Feedback)",
+  d:"كل فعل له استجابة فورية تقول للمستخدم: تم، أو لم يتم، أو جارٍ التنفيذ؛ بلا ذلك يظن أن التطبيق لم يستجب ويعيد المحاولة.",
+  e:"بعد اختيار الإجابة تظهر علامة صح مع سبب الإجابة، وأثناء الحفظ يتحول الزر إلى مؤشر تحميل."},
+ {t:"منع الأخطاء (Error Prevention)",
+  d:"امنع الخطأ قبل وقوعه بدل معاقبة المستخدم عليه، واطلب تأكيدًا للإجراءات التي لا رجعة فيها فقط.",
+  e:"زر «التالي» يظل معطّلًا حتى تُختار إجابة، وزر «إنهاء المحاولة» يفتح رسالة تأكيد قبل الإرسال."},
+ {t:"حجم هدف اللمس والمسافات (Touch Targets & Spacing)",
+  d:"الإصبع ليس مؤشر فأرة: هدف اللمس يجب أن يكون مريحًا (نحو 48 بكسل منطقيًا في Android و44 نقطة في iOS بحسب إرشادات المنصة)، والمسافات متسقة من مقياس ثابت مثل 8 و12 و16 و24.",
+  e:"خيارات السؤال متباعدة بما يمنع اللمس الخاطئ، والمسافة بين عنوان الدرس ووصفه أصغر من المسافة بين المجموعات."},
+ {t:"أنماط التنقل (Navigation Patterns)",
+  d:"3 إلى 5 أقسام رئيسة في شريط سفلي، ورجوع واضح في كل شاشة، وتجنّب المسارات العميقة والوظائف الأساسية المدفونة في قوائم بعيدة.",
+  e:"«تعلم · اختبارات · تقدم» في الشريط السفلي، وسهم رجوع ظاهر في شاشة السؤال."},
+ {t:"الإتاحة (Accessibility)",
+  d:"الواجهة تعمل لمن لديه ضعف بصر أو حركة أو سمع أو اختلاف إدراكي: تباين كافٍ (4.5:1 للنص العادي في WCAG AA)، ونص يقبل التكبير، ووصف لقارئ الشاشة، ولا اعتماد على اللون وحده.",
+  e:"الإجابة الصحيحة تُعلَّم بأيقونة ونص «إجابة صحيحة» لا باللون الأخضر وحده."},
+ {t:"اصطلاحات المنصة (Platform Conventions)",
+  d:"احترم ما تعلّمه المستخدم من نظام هاتفه: Material Design في Android وHuman Interface Guidelines في iOS؛ فالسهم يعود، والتبويبات في الأسفل، والإيماءات في مكانها المتوقع.",
+  e:"لا تجعل السحب من الحافة يرجع للخلف في iOS ثم تمنع الإيماءة نفسها في Android."},
+];
+function viewPrinciples(id,i){
+  const c = course(id); i = Number(i);
+  if(!c || !Number.isInteger(i) || i<0 || i>=c.chapters.length) return viewBooks();
+  const rows = UI_PRIN.map((p,n)=>`<div class="card"><div class="h"><b>${n+1}. ${esc(p.t)}</b><span class="num">${n+1}</span></div>
+    <div style="padding:2px 18px 14px"><p style="margin:0 0 7px;line-height:1.8">${esc(p.d)}</p>
+    <p style="margin:0;color:#5b6773;font-size:13.5px;line-height:1.7">مثال: ${esc(p.e)}</p></div></div>`).join("");
+  return `<div class="cbanner" style="--cc:${c.color}"><h1>المبادئ الأساسية لتصميم واجهة تطبيق الهاتف</h1><p>${esc(c.chapters[i]||"")} · ${esc(c.name)} · ${UI_PRIN.length} مبادئ</p></div>
+    <div class="card"><div class="h"><b>قبل ما تذاكر</b><span class="num">${UI_PRIN.length}</span></div>
+      <div style="padding:2px 18px 16px"><p style="margin:0;line-height:1.8">هذه القائمة تجمع المبادئ التي بُنيت في الفصل (٢٫١٢ – ٢٫٢٦) في صورة واحدة تُذاكر للامتحان: المبدأ، ثم تفسيره في سطر، ثم مثال تطبيقي. لو جاء السؤال «اذكر المبادئ الأساسية لتصميم الواجهة» أو «طبّقها على شاشة»، اذكر المبدأ وفسّره ثم اضرب مثالًا من تطبيق تعليمي.</p></div></div>
+    ${rows}
+    <div class="nav-pn"><a class="btn ghost" href="#/read/${id}/${i}">${I("arrowR",16)} ارجع للفصل</a><a class="btn ghost" href="#/sum/${id}/${i}">${I("doc",16)} ملخص الفصل</a></div>
+    <a class="btn ghost" href="#/course/${id}">كل فصول المقرر</a>`;
+}
+
 /* ---------- شاشة الملخص ---------- */
 const SUM_CACHE = {};
 function sumBlocks(s){
@@ -3937,6 +3989,7 @@ function route(keepScroll){
     case "books": inner = viewBooks(); break;
     case "course": inner = viewCourse(p[1]); active="#/books"; extra="course"; break;
     case "read": inner = viewRead(p[1], p[2]); extra="wide"; break;
+    case "prin": inner = viewPrinciples(p[1], p[2]); extra="wide"; break;
     case "sum": inner = viewSum(p[1], p[2], p[3]); active="#/books"; extra="wide"; break;
     case "quiz": inner = p[1] ? viewQuiz(p[1], p[2], p[3]) : viewQuizList(); break;
     case "essay": inner = viewEssay(p[1]); active="#/books"; break;
