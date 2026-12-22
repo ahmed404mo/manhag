@@ -2799,9 +2799,10 @@ function viewRead(id,i){
         <button class="btn g" data-act="textopen" data-id="${id}" data-i="${i}">${I("books",16)} اقرا الفصل</button>
       </div>
 
-      ${(id==="mobile" && i===1) ? `<div class="step"><span class="sn">3</span><div class="t2"><b>المبادئ الأساسية لتصميم واجهة التطبيق</b><span>${UI_PRIN.length} مبادئ بتفسير ومثال — مراجعة سريعة للامتحان</span></div><a class="chip" href="#/prin/${id}/${i}">افتح</a></div>` : ""}
       <div class="step"><span class="sn">1</span><div class="t2"><b>حل أسئلة الفصل</b><span>${chapterQs(id,i).length?chapterQs(id,i).length+" سؤال للفصل ده":"مفيش أسئلة للفصل ده لسه"}</span></div><a class="chip" href="#/quiz/${id}/${i}">ابدأ</a></div>
       <div class="step"><span class="sn">2</span><div class="t2"><b>علّمه كمقروء</b><span>بتاخد 5 نقاط أول مرة</span></div></div>
+      ${(id==="mobile" && i===1) ? `<div class="step"><span class="sn">3</span><div class="t2"><b>المبادئ الأساسية لتصميم واجهة التطبيق</b><span>${UI_PRIN.length} مبادئ بتفسير ومثال — مراجعة سريعة للامتحان</span></div><a class="chip" href="#/prin/${id}/${i}">افتح</a></div>` : ""}
+
       <div style="padding:6px 18px 18px"><button class="btn ${d?'ghost':'g'}" style="margin:0" data-act="mark" data-id="${id}" data-i="${i}">${d?"رجّعه لغير مقروء":"✓ خلصت الفصل ده"}</button></div>
     </div>
     <div class="nav-pn">${prev}${next}</div>
