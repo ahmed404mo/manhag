@@ -2801,7 +2801,7 @@ function viewRead(id,i){
 
       <div class="step"><span class="sn">1</span><div class="t2"><b>حل أسئلة الفصل</b><span>${chapterQs(id,i).length?chapterQs(id,i).length+" سؤال للفصل ده":"مفيش أسئلة للفصل ده لسه"}</span></div><a class="chip" href="#/quiz/${id}/${i}">ابدأ</a></div>
       <div class="step"><span class="sn">2</span><div class="t2"><b>علّمه كمقروء</b><span>بتاخد 5 نقاط أول مرة</span></div></div>
-      ${(id==="mobile" && i===1) ? `<div class="step"><span class="sn">3</span><div class="t2"><b>المبادئ الأساسية لتصميم واجهة التطبيق</b><span>${UI_PRIN.length} مبادئ بتفسير ومثال — مراجعة سريعة للامتحان</span></div><a class="chip" href="#/prin/${id}/${i}">افتح</a></div>` : ""}
+      ${(id==="mobile" && i===1) ? `<div class="step"><span class="sn">3</span><div class="t2"><b>مبادئ تصميم الواجهة — بطاقات مذاكرة</b><span>${UI_PRIN.length} بطاقات: المبدأ وتفسيره ومثال — تجميع للمذاكرة</span></div><a class="chip" href="#/prin/${id}/${i}">افتح</a></div>` : ""}
 
       <div style="padding:6px 18px 18px"><button class="btn ${d?'ghost':'g'}" style="margin:0" data-act="mark" data-id="${id}" data-i="${i}">${d?"رجّعه لغير مقروء":"✓ خلصت الفصل ده"}</button></div>
     </div>
@@ -2851,9 +2851,9 @@ function viewPrinciples(id,i){
   const rows = UI_PRIN.map((p,n)=>`<div class="card"><div class="h"><b>${n+1}. ${esc(p.t)}</b><span class="num">${n+1}</span></div>
     <div style="padding:2px 18px 14px"><p style="margin:0 0 7px;line-height:1.8">${esc(p.d)}</p>
     <p style="margin:0;color:#5b6773;font-size:13.5px;line-height:1.7">مثال: ${esc(p.e)}</p></div></div>`).join("");
-  return `<div class="cbanner" style="--cc:${c.color}"><h1>المبادئ الأساسية لتصميم واجهة تطبيق الهاتف</h1><p>${esc(c.chapters[i]||"")} · ${esc(c.name)} · ${UI_PRIN.length} مبادئ</p></div>
+  return `<div class="cbanner" style="--cc:${c.color}"><h1>مبادئ تصميم واجهة التطبيق — بطاقات مذاكرة</h1><p>${esc(c.chapters[i]||"")} · ${esc(c.name)} · ${UI_PRIN.length} بطاقة مذاكرة</p></div>
     <div class="card"><div class="h"><b>قبل ما تذاكر</b><span class="num">${UI_PRIN.length}</span></div>
-      <div style="padding:2px 18px 16px"><p style="margin:0;line-height:1.8">هذه القائمة تجمع المبادئ التي بُنيت في الفصل (٢٫١٢ – ٢٫٢٦) في صورة واحدة تُذاكر للامتحان: المبدأ، ثم تفسيره في سطر، ثم مثال تطبيقي. لو جاء السؤال «اذكر المبادئ الأساسية لتصميم الواجهة» أو «طبّقها على شاشة»، اذكر المبدأ وفسّره ثم اضرب مثالًا من تطبيق تعليمي.</p></div></div>
+      <div style="padding:2px 18px 16px"><p style="margin:0;line-height:1.8">الكتاب يعدّد في ٢٫١٢ ثلاثة مبادئ صريحة بالترتيب: البساطة، ثم الوضوح، ثم الاتساق. وباقي البطاقات هنا تجمع مبادئ وردت في الفصل نفسه: الألفة والدلالة والاكتشاف (٢٫١٣)، والتسلسل الهرمي البصري (٢٫١٤)، والتغذية الراجعة ومنع الأخطاء (٢٫٢١)، والإتاحة (٢٫٢٥). فالمجموع ${UI_PRIN.length} بطاقة مذاكرة، وليس عددًا رسميًا للمبادئ. ولو جاء السؤال «اذكر المبادئ» فاذكر المبدأ وفسّره ثم اضرب مثالًا.</p></div></div>
     ${rows}
     <div class="nav-pn"><a class="btn ghost" href="#/read/${id}/${i}">${I("arrowR",16)} ارجع للفصل</a><a class="btn ghost" href="#/sum/${id}/${i}">${I("doc",16)} ملخص الفصل</a></div>
     <a class="btn ghost" href="#/course/${id}">كل فصول المقرر</a>`;
