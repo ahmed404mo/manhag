@@ -2390,7 +2390,7 @@ function courseExtraQsCount(id){ let n=0; for(const i of extraChIdx(id)){ n += c
 function totalChaptersReq(){ let n=0; COURSES.forEach(c=>{ n += reqChIdx(c.id).length; }); return n; }
 
 const MAIL_API = { url: "https://script.google.com/macros/s/AKfycbwIlg5NuFXXPudVGPZ5b43roqXjVhatHwjpMV17hgSg-k6r9yu9OsjXt8hnC6tSMiTF/exec", token: "ahmed_404_ahmed_Panda" };
-const fresh = () => ({user:null, done:{}, awarded:{}, solved:{}, perfect:{}, best:{}, points:0, quizzes:0, correct:0, streak:0, lastDay:null, planStart:T_ISO, chans:{}, chat:[]});
+const fresh = () => ({user:null, done:{}, awarded:{}, solved:{}, perfect:{}, best:{}, sv2:0, ptsFix2:0, points:0, quizzes:0, correct:0, streak:0, lastDay:null, planStart:T_ISO, chans:{}, chat:[]});
 let S = fresh();
 /* ---------- وضع الزائر (لينك منفصل للطلبة) ----------
    الزائر بيدخل من guest.html أو من ?guest=1، بيلاقي المقررات والاختبارات على طول
@@ -3094,6 +3094,7 @@ function retakeChapter(id, ch){
 
 function startQuiz(id, ch, part){
   try{ if(migrateSolvedKeys()) save(); }catch(e){}
+  try{ creditLostPoints(); }catch(e){}
   const box0 = document.getElementById('qbox');
   const has = !(ch==null || ch==="" || isNaN(Number(ch)));
   if(!has){ if(box0) box0.innerHTML = quizMsg("اختار الفصل الأول", "كل اختبار بقى بالفصل. ارجع واختار الفصل اللي عايز تختبره.", id); return; }
@@ -3253,6 +3254,34 @@ function migrateSolvedKeys(){
     });
   });
   return added;
+}
+/* تعويض النقاط اللي ضاعت بسبب مفتاح النقاط القديم (course:qi من غير رقم الفصل).
+   بيشتغل لكل حساب من بياناته هو، مرة واحدة بس، ومحروس بالعلم S.ptsFix2 عشان الريفريش ما يضيفش تاني. */
+function creditLostPoints(){
+  if(!S || S.ptsFix2) return 0;
+  S.ptsFix2 = 1;
+  let total = 0;
+  (COURSES||[]).forEach(c=>{
+    const id = c.id;
+    const done = (c.chapters||[]).map((_,ch)=>ch).filter(ch=>!isExtraChapter(id,ch) && chDone(id,ch));
+    if(!done.length) return;
+    const awarded = done[0];
+    let perfect = 0;
+    done.forEach(ch=>{
+      const nP = Math.max(1, partCount(id,ch));
+      let correct = 0;
+      for(let p=1;p<=nP;p++){
+        const pct = Number((S.parts||{})[id+"#"+ch+"#"+p] || 0);
+        const rg = partRange(id,ch,p); const len = Math.max(0, rg.end-rg.off);
+        correct += Math.round(pct*len/100);
+        if(pct>=100) perfect++;
+      }
+      if(ch !== awarded) total += correct*10;
+    });
+    if(perfect > 1) total += (perfect-1)*50;
+  });
+  if(total > 0) S.points = (S.points||0) + total;
+  return total;
 }
 function markDone(id,i){
   const key = id+":"+i;
@@ -3953,7 +3982,7 @@ async function api(a, p){
 function pickState(){
   return { done:S.done||{}, awarded:S.awarded||{}, solved:S.solved||{}, perfect:S.perfect||{}, best:S.best||{}, parts:S.parts||{},
            points:S.points||0, quizzes:S.quizzes||0, correct:S.correct||0, streak:S.streak||0,
-           lastDay:S.lastDay||null, planStart:S.planStart||T_ISO, avatar:(S.avatar==null?null:S.avatar), chans:S.chans||{}, chat:(S.chat||[]).slice(-40) };
+           sv2:S.sv2||0, ptsFix2:S.ptsFix2||0, lastDay:S.lastDay||null, planStart:S.planStart||T_ISO, avatar:(S.avatar==null?null:S.avatar), chans:S.chans||{}, chat:(S.chat||[]).slice(-40) };
 }
 /* تنضيف التكرار: نفس العبارة في نفس الفصل تتحفظ مرة واحدة بس.
    hydrate() بيمسح الأسئلة ويحمّلها من السيرفر، والحقن بيرجّع يضيف البنوك كل مرة،
@@ -3996,6 +4025,7 @@ function applyUser(j){
   if(S.avatar==null){ const v=lsGet(K_AV+S.user.email,null); if(v!=null) S.avatar=v; }
   ROLE = j.user.role || "student";
   hydrate(j.content);
+  try{ const cr = creditLostPoints(); if(cr>0) setTimeout(()=>toast("عوّضناك "+cr+" نقطة كانت ضايعة من مشكلة حساب النقاط"),1500); }catch(e){}
   if(j.board) SERVER_BOARD = j.board;
   touchStreak();
   PLAN = buildPlan();
