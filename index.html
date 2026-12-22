@@ -2845,15 +2845,16 @@ const UI_PRIN = [
   d:"احترم ما تعلّمه المستخدم من نظام هاتفه: Material Design في Android وHuman Interface Guidelines في iOS؛ فالسهم يعود، والتبويبات في الأسفل، والإيماءات في مكانها المتوقع.",
   e:"لا تجعل السحب من الحافة يرجع للخلف في iOS ثم تمنع الإيماءة نفسها في Android."},
 ];
+const UI_SRC = ["٢٫١٢","٢٫١٢","٢٫١٢","٢٫١٣","٢٫١٤","٢٫٢١","٢٫٢١","٢٫١٩ · ٢٫١٥","٢٫٢٠","٢٫٢٥","٢٫١٢"];
 function viewPrinciples(id,i){
   const c = course(id); i = Number(i);
   if(!c || !Number.isInteger(i) || i<0 || i>=c.chapters.length) return viewBooks();
-  const rows = UI_PRIN.map((p,n)=>`<div class="card"><div class="h"><b>${n+1}. ${esc(p.t)}</b><span class="num">${n+1}</span></div>
+  const rows = UI_PRIN.map((p,n)=>`<div class="card"><div class="h"><b>${n+1}. ${esc(p.t)}</b><span class="num">من الفصل ${UI_SRC[n]}</span></div>
     <div style="padding:2px 18px 14px"><p style="margin:0 0 7px;line-height:1.8">${esc(p.d)}</p>
     <p style="margin:0;color:#5b6773;font-size:13.5px;line-height:1.7">مثال: ${esc(p.e)}</p></div></div>`).join("");
   return `<div class="cbanner" style="--cc:${c.color}"><h1>مبادئ تصميم واجهة التطبيق — بطاقات مذاكرة</h1><p>${esc(c.chapters[i]||"")} · ${esc(c.name)} · ${UI_PRIN.length} بطاقة مذاكرة</p></div>
     <div class="card"><div class="h"><b>قبل ما تذاكر</b><span class="num">${UI_PRIN.length}</span></div>
-      <div style="padding:2px 18px 16px"><p style="margin:0;line-height:1.8">الكتاب يعدّد في ٢٫١٢ ثلاثة مبادئ صريحة بالترتيب: البساطة، ثم الوضوح، ثم الاتساق. وباقي البطاقات هنا تجمع مبادئ وردت في الفصل نفسه: الألفة والدلالة والاكتشاف (٢٫١٣)، والتسلسل الهرمي البصري (٢٫١٤)، والتغذية الراجعة ومنع الأخطاء (٢٫٢١)، والإتاحة (٢٫٢٥). فالمجموع ${UI_PRIN.length} بطاقة مذاكرة، وليس عددًا رسميًا للمبادئ. ولو جاء السؤال «اذكر المبادئ» فاذكر المبدأ وفسّره ثم اضرب مثالًا.</p></div></div>
+      <div style="padding:2px 18px 16px"><p style="margin:0;line-height:1.8">الكتاب يعدّد في ٢٫١٢ ثلاثة مبادئ صريحة بالترتيب: البساطة، ثم الوضوح، ثم الاتساق. وباقي البطاقات هنا تجمع مبادئ وردت في الفصل نفسه: الألفة والدلالة والاكتشاف (٢٫١٣)، والتسلسل الهرمي البصري (٢٫١٤)، والتغذية الراجعة ومنع الأخطاء (٢٫٢١)، والإتاحة (٢٫٢٥). ومكتوب على كل بطاقة القسم اللي جت منه. فالمجموع ${UI_PRIN.length} بطاقة مذاكرة، وليس عددًا رسميًا للمبادئ. ولو جاء السؤال «اذكر المبادئ» فاذكر المبدأ وفسّره ثم اضرب مثالًا.</p></div></div>
     ${rows}
     <div class="nav-pn"><a class="btn ghost" href="#/read/${id}/${i}">${I("arrowR",16)} ارجع للفصل</a><a class="btn ghost" href="#/sum/${id}/${i}">${I("doc",16)} ملخص الفصل</a></div>
     <a class="btn ghost" href="#/course/${id}">كل فصول المقرر</a>`;
