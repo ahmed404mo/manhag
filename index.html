@@ -1643,8 +1643,24 @@ const MIDTERM3 = [
  {q:"يُعد مدى ارتباط التكنولوجيا بالأهداف التعليمية... من أهم المعايير التي ينبغي البدء بها عند اختيار التكنولوجيا المناسبة للتعلم.", o:["صواب","خطأ"], a:0},
  {q:"ترغب معلمة رياض أطفال في تنفيذ نشاط لغوي باستخدام الأجهزة المحمولة، وتعاني المؤسسة من ضعف الاتصال بالإنترنت... فإن : تجهيز الصور والتسجيلات مسبقًا واستخدام تطبيق يسمح بالعمل دون اتصال عند توافر هذه الخاصية، مع إعداد بديل تعليمي...يُعد القرار الأكثر ملاءمة من الناحية التربوية والتكنولوجية.", o:["صواب","خطأ"], a:0}
 ];
+const MIDTERM4_TITLE = "امتحان الميد — الوسائط الثقافية للأطفال";
+/* أسئلة ميد الوسائط الثقافية للأطفال — 10 أسئلة صواب/خطأ منقولة حرفيًا من ملف الميد،
+   بنفس ترتيبها. الإجابات: 1 خطأ، 2 صواب، 3 صواب، 4 صواب، 5 صواب، 6 خطأ، 7 صواب،
+   8 خطأ، 9 خطأ، 10 صواب. */
+const MIDTERM4 = [
+ {q:"مراعاة الفروق الفردية يصعب تحققها لأن جميع الأطفال يتعلمون بنفس السرعة وبدون تغذية راجعة.", o:["صواب","خطأ"], a:1},
+ {q:"تشير خاصية «الرقمنة» إلى تحويل المحتوى بواسطة عمليات حاسوبية ومنطقية مثل الحذف والزيادة والاستبدال والترتيب.", o:["صواب","خطأ"], a:0},
+ {q:"تركز الأسس الاجتماعية لبناء المناهج والوسائط الرقمية على إعداد الطفل للاندماج في المجتمع وتنمية روح التعاون والمشاركة.", o:["صواب","خطأ"], a:0},
+ {q:"يُعتبر مفهوم «الإعلام الجديد» مترادفًا للتعريف الإعلامي للوسائط الرقمية التي تتسم بالتفاعلية والسرعة وتتحرر من قيود الزمان والمكان.", o:["صواب","خطأ"], a:0},
+ {q:"يُعرف التثقيف في معجم اللغة العربية المعاصر بأنه التعلم والتزود بفروع من المعرفة.", o:["صواب","خطأ"], a:0},
+ {q:"يقتصر مفهوم «التكامل» في خصائص الوسائط الثقافية الرقمية على دمج النصوص المكتوبة مع الروابط التشعبية فقط دون الحاجة لعناصر الصوت أو الصورة.", o:["صواب","خطأ"], a:1},
+ {q:"يعتمد التعريف التقني للوسائط الرقمية على معالجة البيانات وتوزيعها في شكل شفرات ثنائية إلكترونية (الأصفار والآحاد)، وتُستعرض حصرًا عبر أجهزة المعالجة الرقمية.", o:["صواب","خطأ"], a:0},
+ {q:"تؤدي وسائط الأدب الرقمي إلى جعل الطفل متلقيًا سلبيًا يقبل كل ما يُعرض أمامه دون قدرة على التمييز أو النقد.", o:["صواب","خطأ"], a:1},
+ {q:"يركز «التعلم العكسي» كاتجاه تربوي حديث في عصر الرقمنة على تلقين الطفل القواعد الجاهزة لتجنب الوقوع في الخطأ نهائيًا أثناء التجريب.", o:["صواب","خطأ"], a:1},
+ {q:"يتفق كافة العلماء والباحثين في تعريفاتهم للوسائط الرقمية على الدمج بين عنصرين أساسيين هما: الوسائط المتعددة (Multimedia) والوسائط الفائقة (Hypermedia).", o:["صواب","خطأ"], a:0}
+];
 /* الفصول دي اختبارات مستقلة مش فصول كتاب: مبتدخلش خطة المذاكرة ولا نسبة التقدم */
-function isMidtermChapter(id,i){ const c = course(id); const t = c && c.chapters[i]; return !!(t && (t === MIDTERM_TITLE || t === MIDTERM2_TITLE || t === MIDTERM3_TITLE || t === SAHAR_TITLE)); }
+function isMidtermChapter(id,i){ const c = course(id); const t = c && c.chapters[i]; return !!(t && (t === MIDTERM_TITLE || t === MIDTERM2_TITLE || t === MIDTERM3_TITLE || t === MIDTERM4_TITLE || t === SAHAR_TITLE)); }
 function injectMidterm(){
   const c = course("smart"); if(!c) return;
   if(!QUESTIONS["smart"]) QUESTIONS["smart"] = [];
@@ -1670,6 +1686,15 @@ function injectMidterm3(){
   let idx = c.chapters.indexOf(MIDTERM3_TITLE);
   if(idx < 0){ c.chapters.push(MIDTERM3_TITLE); idx = c.chapters.length-1; }
   MIDTERM3.forEach(x=>{ QUESTIONS["elearn"].push({q:x.q, o:x.o.slice(), a:x.a, ch:idx, midterm3:true}); });
+  TOTAL_CH = COURSES.reduce((n,cc)=>n+cc.chapters.length,0);
+}
+function injectMidterm4(){
+  const c = course("media"); if(!c) return;
+  if(!QUESTIONS["media"]) QUESTIONS["media"] = [];
+  if(QUESTIONS["media"].some(x=>x && x.midterm4)) return;
+  let idx = c.chapters.indexOf(MIDTERM4_TITLE);
+  if(idx < 0){ c.chapters.push(MIDTERM4_TITLE); idx = c.chapters.length-1; }
+  MIDTERM4.forEach(x=>{ QUESTIONS["media"].push({q:x.q, o:x.o.slice(), a:x.a, ch:idx, midterm4:true}); });
   TOTAL_CH = COURSES.reduce((n,cc)=>n+cc.chapters.length,0);
 }
 
@@ -4100,6 +4125,7 @@ function hydrate(c){
   injectMidterm();
   injectMidterm2();
   injectMidterm3();
+  injectMidterm4();
   injectMobileTF34();
   injectSahar();
   dedupeQuestions();
@@ -4167,6 +4193,7 @@ applyOverrides();
 injectMidterm();
 injectMidterm2();
 injectMidterm3();
+injectMidterm4();
 injectMobileTF34();
 injectSahar();
 dedupeQuestions();
